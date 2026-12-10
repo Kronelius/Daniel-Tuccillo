@@ -269,3 +269,8 @@ html:not(.js) .rise, html:not(.js) .hero-name .w, html:not(.js) .stage .wc { opa
   .stage { height: 64vw; }
 }
 @media (max-width: 720px) { .stage .s-main .split > section { padding-right: .9em; } }
+
+/* Codex phone renders */
+.phone-shot { margin: 0 auto; max-width: 440px; }
+.phone-shot img { width: 100%; height: auto; border-radius: 1.6rem; border: 1px solid var(--line); box-shadow: var(--shadow-win); }
+.phone-shot figcaption { font-size: .72rem; color: var(--muted); text-align: center; letter-spacing: .04em; margin-top: .4rem; }
