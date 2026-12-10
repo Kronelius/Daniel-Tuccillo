@@ -4,322 +4,431 @@
   <meta charset="UTF-8" />
   <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daniel Tuccillo — Freelance builder. Apps and automation for service businesses.</title>
-  <meta name="description" content="I'm Daniel, a Seattle freelance builder. I make custom apps and automation for service businesses, and I build my own products. Here are the pieces I'm proudest of." />
+  <title>Daniel Tuccillo | Freelance builder. Apps and automation for service businesses.</title>
+  <meta name="description" content="I'm Daniel, a Seattle freelance builder. I make custom apps and automation for service businesses, and I build my own products. These are the pieces I'm proudest of." />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Daniel Tuccillo, freelance builder" />
   <meta property="og:description" content="Custom apps and automation for service businesses, plus the products I build myself." />
   <meta property="og:image" content="assets/img/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#F6F2E8" />
-
-  <!-- Inline SVG favicon: Daylight Gilt "DT" mark -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C9A84C'/%3E%3Cpath d='M17 6 9 18h5l-1 8 8-12h-5z' fill='%23241B04'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#F4EBD8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B1407'/%3E%3Cpath d='M17 6 9 18h5l-1 8 8-12h-5z' fill='%23E7C766'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Abril+Fatface&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
-  <!-- ===================== HEADER ===================== -->
   <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Daniel Tuccillo home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="#C9A84C"/><path d="M17 6 9 18h5l-1 8 8-12h-5z" fill="#241B04"/></svg>
-        </span>
-        <span class="brand-text">Daniel&nbsp;Tuccillo</span>
-      </a>
-
-      <nav class="nav" aria-label="Primary">
-        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-          <span></span><span></span><span></span>
-        </button>
-        <ul class="nav-menu" id="nav-menu">
-          <li><a href="#work">Work</a></li>
-                    <li><a href="#approach">What I do</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact" class="btn btn-sm btn-primary nav-cta">Say hi</a></li>
-        </ul>
+    <div class="wrap header-inner">
+      <a href="#top" class="brand">Daniel Tuccillo</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#how">How I work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- ===================== HERO ===================== -->
+    <!-- ================= HERO ================= -->
     <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <span class="badge"><span class="dot"></span> Taking on freelance projects</span>
-          <h1>I build the <span class="gild">apps and automation</span> a service business runs on, as a <span class="gild">freelancer</span>.</h1>
-          <p class="hero-lead">
-            I'm Daniel, a Seattle builder. I spent 11+ years running and selling inside service businesses
-            before I started building for them, so I start from how the work really flows. You get a custom app,
-            a cleaner stack or an automation that takes the busywork off your team, built by one person you talk to directly.
-          </p>
-          <div class="hero-actions">
-            <a href="#work" class="btn btn-primary btn-lg">See the work</a>
-            <a href="#contact" class="btn btn-glass btn-lg">Hire me</a>
+      <div class="wrap">
+        <h1 class="hero-name" aria-label="Daniel Tuccillo"><span class="w">Daniel</span> <span class="w">Tuccillo</span></h1>
+        <div class="hero-line rise" style="--d:.5s">
+          <p>Freelance builder in Seattle. I make <em>custom apps and automation</em> for service businesses.</p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#work">See the work</a>
+            <a class="btn btn-line" href="#contact">Hire me</a>
           </div>
-          <p class="hero-trust">
-            <strong>11+ years in the operator's chair</strong> · Freelance from Greater Seattle, working remotely across the U.S.
-          </p>
         </div>
+      </div>
 
-        <aside class="hero-aside">
-          <div class="hero-photo">
-            <!-- Add your portrait: replace this whole .hero-photo-ph block with
-                 <img src="assets/img/daniel.jpg" alt="Daniel Tuccillo" /> -->
-            <div class="hero-photo-ph" aria-hidden="true">
-              <svg class="sil" viewBox="0 0 100 120" preserveAspectRatio="xMidYMax meet"><circle cx="50" cy="40" r="19"/><path d="M50 63 C30 63 18 82 18 112 L82 112 C82 82 70 63 50 63Z"/></svg>
-              <span class="ph-cap">Add your photo<small>assets/img/daniel.jpg</small></span>
+      <div class="wrap">
+        <div class="stage parallax" aria-hidden="true">
+          <!-- PolishPoint (left) -->
+          <div class="wc s-left" data-depth="-.05" style="--d:.7s"><div class="win">
+            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>Schedule</b></div>
+            <div class="win-body">
+              <div class="row"><span class="t serif">Week of March 17</span></div>
+              <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:.4em;margin-top:.4em">
+                <div class="m" style="text-align:center">Mon</div><div class="m" style="text-align:center">Tue</div><div class="m" style="text-align:center">Wed</div><div class="m" style="text-align:center">Thu</div><div class="m" style="text-align:center">Fri</div>
+                <div class="chip blk" style="padding:1em .4em">Rivera</div><div class="chip blk ok" style="padding:1.6em .4em">Lakeside</div><div class="chip blk" style="padding:1em .4em">Patel</div><div class="chip blk warn" style="padding:2em .4em">Cedar</div><div class="chip blk ok" style="padding:1.2em .4em">Hart</div>
+                <div></div><div class="chip blk" style="padding:1em .4em">Moss</div><div class="chip blk ok" style="padding:.8em .4em">Rivera</div><div></div><div class="chip blk" style="padding:1em .4em">Lakeside</div>
+              </div>
             </div>
-            <div class="hero-shipped">
-              <div class="hs-title">Trophy builds</div>
-              <div class="hs-row"><span class="dot"></span> Forge <em>My own</em></div>
-              <div class="hs-row"><span class="dot"></span> PolishPoint <em>Product</em></div>
-              <div class="hs-row"><span class="dot"></span> ReciFeast <em>Live</em></div>
-              <div class="hs-row"><span class="dot"></span> LeadStart <em>Live</em></div>
+          </div></div>
+          <!-- Forge (center) -->
+          <div class="wc s-main" data-depth="-.02" style="--d:.55s"><div class="win">
+            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>Forge</b><small>Sessions</small></div>
+            <div class="split">
+              <aside>
+                <div class="side-h">Repos</div>
+                <div class="row on"><span class="ic"></span><span class="t">Forge</span></div>
+                <div class="row"><span class="ic r"></span><span>PolishPoint</span></div>
+                <div class="row"><span class="ic d"></span><span>ReciFeast</span></div>
+                <div class="row"><span class="ic"></span><span>LeadStart</span></div>
+              </aside>
+              <section>
+                <div class="cta-in">New session</div>
+                <div class="side-h" style="margin-top:.9em">Today</div>
+                <div class="row on"><span class="dot g"></span><span class="grow"><span class="t">Draft the Friday report</span><span class="m">In progress</span></span></div>
+                <div class="row"><span class="dot o"></span><span class="grow"><span class="t">Fix the phone keyboard gap</span><span class="m">Review</span></span></div>
+                <div class="row"><span class="dot x"></span><span class="grow"><span class="t">Queue: three ideas building</span><span class="m">2 in the queue</span></span></div>
+              </section>
             </div>
-          </div>
-        </aside>
+          </div></div>
+          <!-- phone mirror -->
+          <div class="wc s-phone" data-depth=".03" style="--d:.9s"><div class="phone"><div class="phone-in">
+            <span class="serif">Sessions</span>
+            <div class="row on"><span class="dot g"></span><span class="grow"><span class="t">Friday report</span></span></div>
+            <div class="row"><span class="dot o"></span><span class="grow"><span class="t">Keyboard gap</span></span></div>
+            <div class="row"><span class="dot x"></span><span class="grow"><span class="t">Ideas queue</span></span></div>
+            <div style="margin-top:auto" class="cta-in">Merge</div>
+          </div></div></div>
+          <!-- ReciFeast (right) -->
+          <div class="wc s-right" data-depth="-.05" style="--d:.75s"><div class="win">
+            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>Meal plan</b></div>
+            <div class="win-body">
+              <div class="row"><span class="t serif">March 17 to 23</span></div>
+              <div class="row"><span class="ic"></span><span class="grow"><span class="t">Lemon herb chicken</span><span class="m">Mon</span></span></div>
+              <div class="row"><span class="ic r"></span><span class="grow"><span class="t">Brown rice bowl</span><span class="m">Tue</span></span></div>
+              <div class="row"><span class="ic d"></span><span class="grow"><span class="t">Kale pasta</span><span class="m">Wed</span></span></div>
+              <div class="cta-in" style="margin-top:.6em">Send to groceries</div>
+            </div>
+          </div></div>
+        </div>
       </div>
     </section>
 
-    <!-- ===================== CLIENT WORK ===================== -->
+    <!-- ================= WORK ================= -->
     <section class="section" id="work">
-      <div class="container">
-        <div class="section-head" data-reveal>
+      <div class="wrap">
+        <div class="rule rise"><div>
           <span class="eyebrow">Selected work</span>
-          <h2 class="display">The builds I'm proudest of</h2>
-          <p class="section-sub">One I made for myself, then the products and client builds that show what I can do for you.</p>
-        </div>
+          <h2 class="h2">The builds I'm proudest of</h2>
+        </div></div>
+        <p class="lede rise">One tool I made for myself, then the products and client builds that show what I can make for you. Every screen below is drawn with sample data.</p>
 
-        <article class="feature card-gold" data-reveal>
-          <div class="inner">
-            <div class="thumb">
-              <img src="assets/img/work/forge.jpg" alt="Illustration of a desktop workspace mirrored on a phone" loading="lazy" />
-            </div>
-            <div class="feature-body">
-              <p class="proj-meta">My own tool · In daily use</p>
+        <div class="work">
+
+          <!-- 01 Forge -->
+          <article class="piece lead">
+            <div class="piece-text rise">
+              <span class="no">01</span>
               <h3>Forge</h3>
-              <p>A desktop app I built to run my own work: AI coding sessions, a queue of ideas that build themselves, a studio for making images and video, and a phone view so it all keeps going when I'm away from the desk. Most of what's below was built with it.</p>
-              <ul class="tags"><li>Electron</li><li>TypeScript</li><li>Claude Code</li><li>Phone and desktop</li></ul>
-              <span class="proj-link">Private tool, demo on request</span>
+              <p class="what">The tool I build everything else in.</p>
+              <p>A desktop app that runs my AI coding sessions, a queue of ideas that build themselves, and a studio for pictures and video. It mirrors to my phone, so the work keeps moving when I'm away from the desk.</p>
+              <p class="stack"><span>Electron</span><span>TypeScript</span><span>Claude Code</span><span>Codex</span></p>
+              <span class="go none">Private tool. Demo on request.</span>
             </div>
-          </div>
-        </article>
+            <div class="piece-art rise">
+              <div class="big-stage" aria-hidden="true">
+                <div class="wc a"><div class="win">
+                  <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>Forge</b><small>Sessions</small></div>
+                  <div class="split">
+                    <aside>
+                      <div class="side-h">Repos</div>
+                      <div class="row on"><span class="ic"></span><span class="t">Forge</span></div>
+                      <div class="row"><span class="ic r"></span><span>PolishPoint</span></div>
+                      <div class="row"><span class="ic d"></span><span>ReciFeast</span></div>
+                      <div class="row"><span class="ic"></span><span>LeadStart</span></div>
+                      <div class="row"><span class="ic r"></span><span>Clean Corner</span></div>
+                    </aside>
+                    <section>
+                      <div class="cta-in">New session</div>
+                      <div class="side-h" style="margin-top:.9em">Today</div>
+                      <div class="row on"><span class="dot g"></span><span class="grow"><span class="t">Draft the Friday report</span><span class="m">In progress</span></span><span class="chip">Opus</span></div>
+                      <div class="row"><span class="dot o"></span><span class="grow"><span class="t">Fix the phone keyboard gap</span><span class="m">Waiting in Review</span></span><span class="chip warn">Review</span></div>
+                      <div class="row"><span class="dot g"></span><span class="grow"><span class="t">Cut the load time on the Studio page</span><span class="m">Building</span></span><span class="chip ok">Queue</span></div>
+                      <div class="row"><span class="dot x"></span><span class="grow"><span class="t">Weekly review email</span><span class="m">Done</span></span><span class="chip dim">Done</span></div>
+                      <div class="side-h" style="margin-top:.9em">Ship queue</div>
+                      <div class="bar"><i style="width:64%"></i></div>
+                      <div class="m" style="margin-top:.4em">Checking, then merging, then live</div>
+                    </section>
+                  </div>
+                </div></div>
+                <div class="wc b"><div class="phone"><div class="phone-in">
+                  <span class="serif">Sessions</span>
+                  <div class="row on"><span class="dot g"></span><span class="grow"><span class="t">Friday report</span></span></div>
+                  <div class="row"><span class="dot o"></span><span class="grow"><span class="t">Keyboard gap</span></span></div>
+                  <div class="row"><span class="dot g"></span><span class="grow"><span class="t">Studio page</span></span></div>
+                  <div class="row"><span class="dot x"></span><span class="grow"><span class="t">Review email</span></span></div>
+                  <div style="margin-top:auto" class="cta-in">Merge</div>
+                </div></div></div>
+              </div>
+            </div>
+          </article>
 
-        <div class="product-grid">
-          <a class="product-card panel" href="https://polishpointdev.com/demo" target="_blank" rel="noopener" data-reveal>
-            <div class="thumb"><img src="assets/img/work/polishpoint.jpg" alt="Illustration of a cleaning business dashboard" loading="lazy" /></div>
-            <div class="product-body">
-              <p class="proj-meta">Product · Live demo</p>
+          <!-- 02 PolishPoint -->
+          <article class="piece">
+            <div class="piece-text rise">
+              <span class="no">02</span>
               <h3>PolishPoint</h3>
-              <p>All-in-one software for cleaning businesses: scheduling, invoicing, CRM, field ops and HR, built once and owned outright instead of rented monthly. The live demo runs on sample data.</p>
-              <ul class="tags"><li>Scheduling</li><li>Invoicing</li><li>CRM</li><li>Field ops</li></ul>
-              <span class="proj-link">Try the demo &rarr;</span>
+              <p class="what">Software for cleaning businesses that you own.</p>
+              <p>Scheduling, invoicing, CRM, field ops and HR in one app, built once and owned outright instead of rented every month. The live demo runs on sample data.</p>
+              <p class="stack"><span>Scheduling</span><span>Invoicing</span><span>CRM</span><span>Field ops</span></p>
+              <a class="go" href="https://polishpointdev.com/demo" target="_blank" rel="noopener">Try the demo &rarr;</a>
             </div>
-          </a>
+            <div class="piece-art rise" aria-hidden="true"><div class="wc"><div class="win">
+              <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>PolishPoint</b><small>Schedule</small></div>
+              <div class="split">
+                <aside>
+                  <div class="side-h">Today</div>
+                  <div class="row on"><span class="dot g"></span><span class="grow"><span class="t">8:00 Rivera</span></span></div>
+                  <div class="row"><span class="dot"></span><span class="grow"><span class="t">10:30 Lakeside</span></span></div>
+                  <div class="row"><span class="dot o"></span><span class="grow"><span class="t">1:00 Patel</span></span></div>
+                  <div class="row"><span class="dot x"></span><span class="grow"><span class="t">3:30 Cedar</span></span></div>
+                </aside>
+                <section>
+                  <div class="row"><span class="t serif">Week of March 17</span><span class="chip" style="margin-left:auto">12 jobs</span></div>
+                  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:.4em;margin-top:.5em">
+                    <div class="m" style="text-align:center">Mon</div><div class="m" style="text-align:center">Tue</div><div class="m" style="text-align:center">Wed</div><div class="m" style="text-align:center">Thu</div><div class="m" style="text-align:center">Fri</div>
+                    <div class="chip blk" style="padding:1.1em .4em">Rivera</div><div class="chip blk ok" style="padding:1.8em .4em">Lakeside</div><div class="chip blk" style="padding:1.1em .4em">Patel</div><div class="chip blk warn" style="padding:2.2em .4em">Cedar</div><div class="chip blk ok" style="padding:1.4em .4em">Hart</div>
+                    <div></div><div class="chip blk" style="padding:1.1em .4em">Moss</div><div class="chip blk ok" style="padding:.9em .4em">Rivera</div><div></div><div class="chip blk" style="padding:1.1em .4em">Lakeside</div>
+                  </div>
+                  <div class="row on" style="margin-top:.7em"><span class="t">Invoice 1042</span><span class="m">Rivera Home</span><span class="chip ok" style="margin-left:auto">Paid</span></div>
+                </section>
+              </div>
+            </div></div></div>
+          </article>
 
-          <article class="product-card panel static" data-reveal>
-            <div class="thumb"><img src="assets/img/work/gld.jpg" alt="Illustration of a habit and fitness tracker" loading="lazy" /></div>
-            <div class="product-body">
-              <p class="proj-meta">Personal product</p>
+          <!-- 03 GLD -->
+          <article class="piece">
+            <div class="piece-text rise">
+              <span class="no">03</span>
               <h3>GLD</h3>
-              <p>A habit and fitness tracker I built for daily use: streaks with real stakes, workout logging and mood-versus-habit insights. The warm gold look of this site comes from it.</p>
-              <ul class="tags"><li>PWA</li><li>React</li><li>Supabase</li><li>Mobile</li></ul>
-              
+              <p class="what">A habit and fitness tracker I use every day.</p>
+              <p>Streaks with real stakes, workout logging, and mood set against habits. It's where the gold on this site comes from.</p>
+              <p class="stack"><span>PWA</span><span>React</span><span>Supabase</span><span>Mobile</span></p>
+              <span class="go none">Personal product</span>
             </div>
+            <div class="piece-art rise" aria-hidden="true"><div class="wc"><div class="win">
+              <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>GLD</b><small>Today</small></div>
+              <div class="win-body" style="display:grid;grid-template-columns:1fr 1.2fr;gap:1em;align-items:center">
+                <div style="text-align:center">
+                  <svg viewBox="0 0 64 80" width="30%" style="margin:0 auto" aria-hidden="true"><path d="M32 4c4 14 20 22 20 42a20 20 0 0 1-40 0c0-10 6-14 8-22 4 4 6 8 6 12 6-8 8-20 6-32z" fill="#D9A93A"/><path d="M32 40c3 7 10 10 10 18a10 10 0 0 1-20 0c0-6 5-9 10-18z" fill="#F4DC8B"/></svg>
+                  <div class="serif" style="font-size:2.4em;line-height:1">41</div>
+                  <div class="m">day streak</div>
+                </div>
+                <div>
+                  <div class="t">This week</div>
+                  <div style="display:flex;gap:.4em;margin:.5em 0 .9em"><span class="dot g" style="width:1.3em;height:1.3em"></span><span class="dot g" style="width:1.3em;height:1.3em"></span><span class="dot g" style="width:1.3em;height:1.3em"></span><span class="dot g" style="width:1.3em;height:1.3em"></span><span class="dot g" style="width:1.3em;height:1.3em"></span><span class="dot" style="width:1.3em;height:1.3em;background:var(--gold-soft)"></span><span class="dot" style="width:1.3em;height:1.3em;background:var(--gold-soft)"></span></div>
+                  <div class="row on"><span class="ic"></span><span class="grow"><span class="t">Upper body</span><span class="m">45 min, 5 lifts</span></span><span class="chip ok">Done</span></div>
+                  <div class="m" style="margin:.8em 0 .2em">Mood against habits</div>
+                  <svg viewBox="0 0 200 50" width="100%" aria-hidden="true"><path d="M0 40 C25 38 30 18 55 22 S95 36 120 20 S170 6 200 12" fill="none" stroke="#B8902F" stroke-width="3" stroke-linecap="round"/><path d="M0 40 C25 38 30 18 55 22 S95 36 120 20 S170 6 200 12 V50 H0Z" fill="#B8902F" opacity=".14"/></svg>
+                </div>
+              </div>
+            </div></div></div>
           </article>
 
-          <article class="product-card panel static" data-reveal>
-            <div class="thumb"><img src="assets/img/work/cleancorner.jpg" alt="Illustration of a cleaning crew operations hub" loading="lazy" /></div>
-            <div class="product-body">
-              <p class="proj-meta">Client build</p>
+          <!-- 04 Clean Corner -->
+          <article class="piece">
+            <div class="piece-text rise">
+              <span class="no">04</span>
               <h3>Clean Corner</h3>
-              <p>An operations app for a commercial cleaning company: checklists, inspections, alerts and a hub that ties its locations together.</p>
-              <ul class="tags"><li>Operations</li><li>Checklists</li><li>Inspections</li><li>Alerts</li></ul>
-              
+              <p class="what">Operations for a commercial cleaning company.</p>
+              <p>Checklists, inspections and alerts across locations, so a missed task shows up on a screen before the client calls.</p>
+              <p class="stack"><span>Checklists</span><span>Inspections</span><span>Alerts</span><span>Hub</span></p>
+              <span class="go none">Client build</span>
             </div>
+            <div class="piece-art rise" aria-hidden="true"><div class="wc"><div class="win">
+              <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>Hub</b><small>Inspections</small></div>
+              <div class="split">
+                <aside>
+                  <div class="side-h">Locations</div>
+                  <div class="row on"><span class="dot g"></span><span class="t">Lakeside</span></div>
+                  <div class="row"><span class="dot o"></span><span>Cedar</span></div>
+                  <div class="row"><span class="dot g"></span><span>Harbor</span></div>
+                  <div class="row"><span class="dot g"></span><span>Summit</span></div>
+                </aside>
+                <section>
+                  <div class="row"><span class="t serif">Lakeside, evening checklist</span></div>
+                  <div class="row"><span class="dot g"></span><span class="grow"><span>Restrooms restocked</span></span><span class="chip ok">Done</span></div>
+                  <div class="row"><span class="dot g"></span><span class="grow"><span>Floors mopped</span></span><span class="chip ok">Done</span></div>
+                  <div class="row on"><span class="dot o"></span><span class="grow"><span class="t">Trash out, level 2</span></span><span class="chip warn">Late</span></div>
+                  <div class="row"><span class="dot x"></span><span class="grow"><span>Lock up</span></span><span class="chip dim">Open</span></div>
+                  <div class="m" style="margin:.6em .4em .3em">Inspection score</div>
+                  <div class="bar"><i style="width:92%"></i></div>
+                </section>
+              </div>
+            </div></div></div>
           </article>
 
-          <article class="product-card panel static" data-reveal>
-            <div class="thumb"><img src="assets/img/work/concordia.jpg" alt="Illustration of flooring samples and a quote sheet" loading="lazy" /></div>
-            <div class="product-body">
-              <p class="proj-meta">Client build</p>
+          <!-- 05 Concordia -->
+          <article class="piece">
+            <div class="piece-text rise">
+              <span class="no">05</span>
               <h3>Concordia Floors</h3>
-              <p>A custom CRM for a flooring business: quoting, orders and supplier automation, skinned to the client and built on the shell I use for service businesses.</p>
-              <ul class="tags"><li>CRM</li><li>Quoting</li><li>Orders</li><li>Automation</li></ul>
-              
+              <p class="what">A CRM built for a flooring business.</p>
+              <p>Quotes, orders and supplier automation, skinned to the client on the shell I use for service businesses.</p>
+              <p class="stack"><span>CRM</span><span>Quoting</span><span>Orders</span><span>Automation</span></p>
+              <span class="go none">Client build</span>
             </div>
+            <div class="piece-art rise" aria-hidden="true"><div class="wc"><div class="win">
+              <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>Concordia</b><small>Quote 2087</small></div>
+              <div class="win-body">
+                <div style="display:flex;gap:.5em;margin-bottom:.7em"><span class="chip">Quoted</span><span class="chip ok">Ordered</span><span class="chip dim">Delivered</span></div>
+                <div class="row"><span class="ic" style="background:#D9B98A"></span><span class="grow"><span class="t">Oak plank, 5 inch</span><span class="m">640 sq ft</span></span><span class="t">$4,480</span></div>
+                <div class="row"><span class="ic" style="background:#BFB9A8"></span><span class="grow"><span class="t">Slate tile, entry</span><span class="m">85 sq ft</span></span><span class="t">$1,190</span></div>
+                <div class="row"><span class="ic" style="background:#8E6B47"></span><span class="grow"><span class="t">Install and trim</span><span class="m">2 days</span></span><span class="t">$2,400</span></div>
+                <div class="row on" style="margin-top:.4em"><span class="t serif">Total</span><span class="t serif" style="margin-left:auto">$8,070</span></div>
+                <div class="m" style="margin-top:.6em">Supplier order sent, delivery in 6 days</div>
+              </div>
+            </div></div></div>
           </article>
 
-          <a class="product-card panel" href="https://recifeast.com" target="_blank" rel="noopener" data-reveal>
-            <div class="thumb"><img src="assets/img/work/recifeast.jpg" alt="Illustration of a recipe and grocery plan" loading="lazy" /></div>
-            <div class="product-body">
-              <p class="proj-meta">Personal product · Live</p>
+          <!-- 06 ReciFeast -->
+          <article class="piece">
+            <div class="piece-text rise">
+              <span class="no">06</span>
               <h3>ReciFeast</h3>
-              <p>A recipe and meal-planning app: save and share recipes, plan the week and send the ingredients straight to a grocery order. Web today, native apps in progress.</p>
-              <ul class="tags"><li>Full-stack</li><li>Meal planning</li><li>Groceries</li><li>Mobile</li></ul>
-              <span class="proj-link">Visit site &rarr;</span>
+              <p class="what">Recipes to groceries, planned for the week.</p>
+              <p>Save and share recipes, plan meals, and send the ingredients to a grocery order. The web app is live and native apps are on the way.</p>
+              <p class="stack"><span>Full-stack</span><span>Meal planning</span><span>Groceries</span><span>Mobile</span></p>
+              <a class="go" href="https://recifeast.com" target="_blank" rel="noopener">Visit recifeast.com &rarr;</a>
             </div>
-          </a>
+            <div class="piece-art rise" aria-hidden="true"><div class="wc"><div class="win">
+              <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>ReciFeast</b><small>Plan</small></div>
+              <div class="split">
+                <aside>
+                  <div class="side-h">Grocery list</div>
+                  <div class="row"><span class="dot"></span><span>Lemons</span></div>
+                  <div class="row"><span class="dot"></span><span>Brown rice</span></div>
+                  <div class="row"><span class="dot"></span><span>Kale</span></div>
+                  <div class="row"><span class="dot"></span><span>Tofu</span></div>
+                </aside>
+                <section>
+                  <div class="row"><span class="t serif">March 17 to 23</span></div>
+                  <div class="row on"><span class="ic" style="background:#E9C77B"></span><span class="grow"><span class="t">Lemon herb chicken</span><span class="m">Monday, 35 min</span></span></div>
+                  <div class="row"><span class="ic r" style="background:#C9D8A8"></span><span class="grow"><span class="t">Brown rice bowl</span><span class="m">Tuesday, 25 min</span></span></div>
+                  <div class="row"><span class="ic d" style="background:#EBB69A"></span><span class="grow"><span class="t">Kale and sausage pasta</span><span class="m">Wednesday, 30 min</span></span></div>
+                  <div class="cta-in" style="margin-top:.7em">Send to groceries</div>
+                </section>
+              </div>
+            </div></div></div>
+          </article>
 
-          <a class="product-card panel" href="https://www.leadstart.io" target="_blank" rel="noopener" data-reveal>
-            <div class="thumb"><img src="assets/img/work/leadstart.jpg" alt="Illustration of an outbound lead funnel" loading="lazy" /></div>
-            <div class="product-body">
-              <p class="proj-meta">Founder · Live</p>
+          <!-- 07 LeadStart -->
+          <article class="piece">
+            <div class="piece-text rise">
+              <span class="no">07</span>
               <h3>LeadStart</h3>
-              <p>Outbound lead generation for B2B companies: custom cold email, verified lists and exclusive territory, run from a dashboard I built for sequences, warm-up and replies.</p>
-              <ul class="tags"><li>Cold email</li><li>Lead gen</li><li>Next.js</li><li>Supabase</li></ul>
-              <span class="proj-link">Visit site &rarr;</span>
+              <p class="what">Outbound that books intro calls.</p>
+              <p>Custom cold email, verified lists and exclusive territory, run from a dashboard I built for sequences, warm-up and replies.</p>
+              <p class="stack"><span>Cold email</span><span>Lead gen</span><span>Next.js</span><span>Supabase</span></p>
+              <a class="go" href="https://www.leadstart.io" target="_blank" rel="noopener">Visit leadstart.io &rarr;</a>
             </div>
-          </a>
+            <div class="piece-art rise" aria-hidden="true"><div class="wc"><div class="win">
+              <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>LeadStart</b><small>Replies</small></div>
+              <div class="split">
+                <aside>
+                  <div class="side-h">Sequence</div>
+                  <div class="m" style="margin:.2em .4em">Sent</div><div class="bar"><i style="width:100%"></i></div>
+                  <div class="m" style="margin:.6em .4em .2em">Opened</div><div class="bar"><i style="width:62%"></i></div>
+                  <div class="m" style="margin:.6em .4em .2em">Replied</div><div class="bar"><i style="width:18%"></i></div>
+                  <div class="m" style="margin:.6em .4em .2em">Booked</div><div class="bar"><i style="width:7%"></i></div>
+                </aside>
+                <section>
+                  <div class="row"><span class="t serif">Inbox</span></div>
+                  <div class="row on"><span class="dot g"></span><span class="grow"><span class="t">Can you do Thursday at 2?</span><span class="m">Cleaning company, Tacoma</span></span><span class="chip ok">Interested</span></div>
+                  <div class="row"><span class="dot x"></span><span class="grow"><span class="t">Out of office until Monday</span><span class="m">Property manager, Everett</span></span><span class="chip dim">Auto</span></div>
+                  <div class="row"><span class="dot o"></span><span class="grow"><span class="t">Send me pricing first</span><span class="m">Landscaper, Renton</span></span><span class="chip warn">Review</span></div>
+                </section>
+              </div>
+            </div></div></div>
+          </article>
 
         </div>
       </div>
     </section>
 
-    <!-- ===================== WHAT I DO ===================== -->
-    <section class="section section-line" id="approach">
-      <div class="container">
-        <div class="section-head center" data-reveal>
+    <!-- ================= HOW I WORK ================= -->
+    <section class="section" id="how" style="padding-top:0">
+      <div class="wrap">
+        <div class="rule rise"><div>
+          <span class="eyebrow">How I work</span>
+          <h2 class="h2">From a conversation to something live</h2>
+        </div></div>
+        <ol class="flow rise">
+          <li><b>1</b><h3>Listen</h3><p>I start with how the work really flows, not with a tool list.</p></li>
+          <li><b>2</b><h3>Map</h3><p>A short plan of what changes, what it costs and how long it takes.</p></li>
+          <li><b>3</b><h3>Build</h3><p>Small pieces you can use as they land, not one big reveal.</p></li>
+          <li><b>4</b><h3>Ship</h3><p>Live for your team, with the handover done.</p></li>
+          <li><b>5</b><h3>Keep going</h3><p>I stay on it after launch and fix what real use turns up.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= WHAT I DO ================= -->
+    <section class="section" id="approach" style="padding-top:0">
+      <div class="wrap">
+        <div class="rule rise"><div>
           <span class="eyebrow">What I do</span>
-          <h2 class="display">How I can help</h2>
-          <p class="section-sub">Most freelance projects are one of these. If any of it sounds like your week, let's talk.</p>
+          <h2 class="h2">Where I can help</h2>
+        </div></div>
+        <div class="do rise">
+          <div><h3>Custom apps you own</h3><p>Scheduling, CRM, checklists, quoting and client portals built around how your business works, so you stop renting a tool that almost fits.</p></div>
+          <div><h3>Automation for the busywork</h3><p>Missed-call text-back, follow-ups, reminders and invoicing wired together, so the routine work runs while you're on the job.</p></div>
+          <div><h3>A cleaner software stack</h3><p>Paying for ServiceTitan or GoHighLevel features you never touch? I trim the stack, connect what's left, or replace it.</p></div>
         </div>
-
-        <div class="caps">
-          <div class="cap panel" data-reveal>
-            <h3>Custom apps you own</h3>
-            <p>Scheduling, CRM, checklists, quoting and client portals built around how your business works, so you stop renting a tool that almost fits.</p>
-          </div>
-          <div class="cap panel" data-reveal>
-            <h3>Automation for the busywork</h3>
-            <p>Scheduling, dispatch reminders, invoicing, estimate follow-ups, review requests — wired together so the routine stuff runs itself while you're on the job.</p>
-          </div>
-          <div class="cap panel" data-reveal>
-            <h3>Lead capture and follow-up</h3>
-            <p>Missed-call text-back, website chat, cold email and replies handled in seconds, so you stop losing work to whoever called back first.</p>
-          </div>
-          <div class="cap panel" data-reveal>
-            <h3>Software clean-up</h3>
-            <p>Paying for ServiceTitan or GoHighLevel features you never touch? I right-size the stack, connect what is left, or replace it. I fix how the work flows before I automate it.</p>
-          </div>
-        </div>
-
-        <p class="works-with" data-reveal>
-          <strong>Works with</strong> ServiceTitan, Jobber, HouseCall&nbsp;Pro, GoHighLevel, Zapier&nbsp;/&nbsp;Make, Twilio &amp; QuickBooks.
-        </p>
+        <p class="works-with rise"><strong>Works with</strong> ServiceTitan, Jobber, HouseCall&nbsp;Pro, GoHighLevel, Zapier&nbsp;/&nbsp;Make, Twilio and QuickBooks.</p>
       </div>
     </section>
 
-    <!-- ===================== NOW ===================== -->
-    <!-- Keep this fresh — edit it every month or two. It's what makes the site feel alive. -->
-    <section class="section" id="now">
-      <div class="container">
-        <div class="section-head" data-reveal>
+    <!-- ================= NOW + ABOUT ================= -->
+    <section class="section" id="about" style="padding-top:0">
+      <div class="wrap now">
+        <div class="rise">
           <span class="eyebrow">Now</span>
-          <h2 class="display">What I'm building right now</h2>
-        </div>
-        <div class="now-card panel" data-reveal>
-          <p class="now-updated">Updated December 2026</p>
+          <h2 class="h2" style="margin-bottom:1.4rem">What I'm building</h2>
+          <p class="updated">Updated December 2026</p>
           <ul class="now-list">
             <li>Forge, the tool I build everything else in, gets new pieces every week.</li>
             <li>PolishPoint demos for cleaning companies, and the operations app behind Clean Corner.</li>
             <li>ReciFeast's native apps and LeadStart's outreach channels.</li>
           </ul>
-          <p class="now-foot">Taking on freelance projects. Tell me what you need.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- ===================== ABOUT ===================== -->
-    <section class="section section-line" id="about">
-      <div class="container about-grid">
-        <div class="about-photo panel" data-reveal>
-          <!-- Replace with: <img src="assets/img/daniel.jpg" alt="Daniel Tuccillo" /> -->
-          <div class="thumb"><span class="thumb-label">Add a photo<small>assets/img/daniel.jpg</small></span></div>
-        </div>
-        <div class="about-copy" data-reveal>
+        <div class="about rise">
           <span class="eyebrow">About</span>
-          <h2 class="display">The person behind the work</h2>
-          <p>
-            I'm Daniel Tuccillo. Before I wrote a line of automation, I spent 11+ years managing and selling
-            inside service-driven businesses — long enough to feel every missed call, every bit of double-entry,
-            and every software bill that crept up another notch each quarter. I was even a licensed real estate
-            broker here in Washington. So when I build for a home service company, I'm building from inside the
-            operator's chair, not guessing from a spec sheet.
-          </p>
-          <p>
-            These days I freelance. I build custom apps and automation for service businesses, such as cleaners,
-            flooring, plumbers and HVAC, and I build my own products alongside: PolishPoint, ReciFeast, GLD and the
-            tool I build them in, Forge.
-          </p>
-          <p>
-            I care about work that's honest and human. No spammy mass-texting, no "AI slop," nothing that puts
-            you on the wrong side of TCPA. Automation should handle the busywork so your team can handle the
-            relationship. I'm based in the Greater Seattle area and work with service businesses remotely across
-            the U.S.
-          </p>
-          <ul class="chips">
+          <h2 class="h2" style="font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:.6rem">The person behind the work</h2>
+          <p>I'm Daniel Tuccillo. Before I wrote a line of automation, I spent 11+ years managing and selling inside service businesses. Long enough to feel every missed call, every bit of double entry, and every software bill that crept up another notch each quarter. I was even a licensed real estate broker in Washington.</p>
+          <p>So when I build for a home service company, I'm building from the operator's chair, not guessing from a spec sheet. Now I freelance: custom apps and automation for cleaners, flooring, plumbers and HVAC, plus my own products on the side.</p>
+          <p>I care about work that's honest and human. No spammy mass-texting, nothing that puts you on the wrong side of TCPA. Automation should take the busywork so your team can handle the relationship. I'm in the Greater Seattle area and work with service businesses remotely across the U.S.</p>
+          <ul class="facts">
             <li>Greater Seattle Area</li>
-            <li>11+ yrs operator</li>
+            <li>11+ years operator</li>
             <li>Former WA broker</li>
             <li>Freelance, remote across the U.S.</li>
           </ul>
+          <!-- Portrait: drop assets/img/daniel.jpg in and it shows here; until then nothing is drawn. -->
+          <img class="portrait" src="assets/img/daniel.jpg" alt="Daniel Tuccillo" width="320" height="400" loading="lazy" onerror="this.remove()" style="width:min(320px,100%);height:auto;border-radius:1.2rem;margin-top:1rem" />
         </div>
       </div>
     </section>
 
-    <!-- ===================== CONTACT ===================== -->
-    <section class="section" id="contact">
-      <div class="container contact-grid">
-        <div class="contact-copy" data-reveal>
-          <span class="eyebrow">Contact</span>
-          <h2 class="display">Got something you want made? Let's talk.</h2>
-          <p class="section-sub">
-            Email me what you're building or where the time's going, and I'll reply within a business
-            day. No pitch, no funnel, just a real reply.
-          </p>
-          <p><a class="btn btn-primary btn-lg" href="mailto:daniel.tuccillo92@gmail.com?subject=A%20project%20for%20you">Email Daniel</a></p>
-          <ul class="contact-direct">
-            <li><a href="mailto:daniel.tuccillo92@gmail.com">daniel.tuccillo92@gmail.com</a></li>
-            <li><a href="https://www.linkedin.com/in/danieltuccillo/" target="_blank" rel="noopener">LinkedIn &rarr;</a></li>
-            <li><a href="https://github.com/Kronelius" target="_blank" rel="noopener">GitHub &rarr;</a></li>
-          </ul>
+    <!-- ================= CONTACT ================= -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <span class="eyebrow">Contact</span>
+        <h2>Got something you want made?</h2>
+        <p>Email me what you're building or where the time is going, and I'll reply within a business day. No pitch, no funnel, just a real reply.</p>
+        <a class="btn btn-gold" href="mailto:daniel.tuccillo92@gmail.com?subject=A%20project%20for%20you">Email Daniel</a>
+        <div class="links">
+          <a href="mailto:daniel.tuccillo92@gmail.com">daniel.tuccillo92@gmail.com</a>
+          <a href="https://www.linkedin.com/in/danieltuccillo/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/Kronelius" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ===================== FOOTER ===================== -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="24" height="24"><rect width="32" height="32" rx="8" fill="#C9A84C"/><path d="M17 6 9 18h5l-1 8 8-12h-5z" fill="#241B04"/></svg>
-        </span>
-        <span>Daniel Tuccillo</span>
-      </div>
-      <p class="footer-tag">Freelance builder in the Greater Seattle Area: apps and automation for service businesses.</p>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="#work">Work</a>
-        <a href="#approach">What I do</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <nav class="footer-social" aria-label="Social">
-        <a href="https://www.linkedin.com/in/danieltuccillo/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/Kronelius" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:daniel.tuccillo92@gmail.com">Email</a>
-      </nav>
-      <p class="footer-copy">&copy; <span id="year">2026</span> Daniel Tuccillo.</p>
-    </div>
+  <footer class="footer">
+    <div class="wrap"><span>Freelance builder in the Greater Seattle Area</span><span>&copy; <span id="year">2026</span> Daniel Tuccillo</span></div>
   </footer>
 
   <script src="assets/js/main.js"></script>
