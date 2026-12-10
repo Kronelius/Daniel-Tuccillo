@@ -27,21 +27,6 @@
   window.addEventListener('scroll', onScrollHeader, { passive: true });
   onScrollHeader();
 
-  // Hero name: split into letters for the entrance
-  var name = document.querySelector('.hero-name');
-  if (name && !reduce) {
-    var i = 0;
-    name.querySelectorAll('.w').forEach(function (word) {
-      var text = word.textContent;
-      word.textContent = '';
-      Array.prototype.forEach.call(text, function (ch) {
-        var s = document.createElement('span');
-        s.className = 'l'; s.style.setProperty('--i', String(i++)); s.setAttribute('aria-hidden', 'true');
-        s.textContent = ch; word.appendChild(s);
-      });
-    });
-  }
-
   // Flow line: the travelling dot needs the line's real width
   function sizeFlow() {
     var flow = document.querySelector('.flow');
