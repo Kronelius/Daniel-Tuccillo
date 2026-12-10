@@ -1,7 +1,6 @@
 # Daniel Tuccillo — Personal Site
 
-A fast, zero-build personal **creator site** — "here's me and the things I build,"
-not an agency funnel. Plain HTML/CSS/JS, no framework, no build step. Deploys free
+A fast, zero-build personal **freelance portfolio** — "here's me and the builds I'm proudest of." Plain HTML/CSS/JS, no framework, no build step. Deploys free
 on GitHub Pages (or Netlify/Vercel).
 
 Visual system is **"Daylight Gilt"** — the warm, gold-on-cream light theme borrowed
@@ -20,8 +19,8 @@ assets/img/work/        Project screenshots (see that folder's README)
 
 ## Page structure
 
-Hero → **Client work** (Rainier) → **Products I ship** (LeadStart AI, SaaSassins,
-GLD, ReciPal) → **What I do** (capabilities) → **Now** → **About** → **Contact**.
+Hero → **Selected work** (Forge, PolishPoint, GLD, Clean Corner, Concordia Floors, ReciFeast,
+LeadStart) → **What I do** → **Now** → **About** → **Contact**.
 
 ## Run it locally
 
@@ -36,11 +35,10 @@ npx serve .          # then open the printed localhost URL
 Everything is plain text in `index.html`:
 
 - **Hero headline & intro** — `<section class="hero">`.
-- **Client work** — the `.feature` card in `<section id="work">`.
-- **Products** — the four `.product-card` blocks in `<section id="products">`.
+- **Selected work** — the `.feature` card (Forge) and the `.product-card` blocks in `<section id="work">`.
 - **What I do** — the `.cap` blocks in `<section id="approach">`.
 - **Now** — `<section id="now">`. **Keep this fresh** — edit it every month or two
-  and update the "Updated June 2026" line; it's what makes the site feel alive.
+  and update the "Updated December 2026" line; it's what makes the site feel alive.
 - **About** — `<section id="about">`.
 - **Contact / links** — `<section id="contact">` and the footer.
 
@@ -78,3 +76,14 @@ git add .
 git commit -m "Update site"
 git push
 ```
+
+## Refresh, December 2026 (Super Clippy's idea #1399)
+
+- Freelance-first hero and pitch; Now (December 2026), About and the footer updated.
+- Selected work is now the seven showcase pieces: cards in `index.html`'s `#work`. Cards with a public link point at it
+  (PolishPoint demo, ReciFeast, LeadStart); Forge, GLD, Clean Corner and Concordia Floors have none, so they are plain
+  cards (`.static`).
+- The SaaSassins and ReciPal cards and the old Rainier feature were removed, and the dead leadstartai.com link
+  now points at leadstart.io. The contact form posted to a placeholder Formspree id, so it was replaced by an email button.
+- Card pictures (`assets/img/work/*.jpg`) and `assets/img/og-image.jpg` (1200x630) were drawn with GPT Image 2 through Codex.
+- Still to add: `assets/img/daniel.jpg` (the hero and About portrait slots).

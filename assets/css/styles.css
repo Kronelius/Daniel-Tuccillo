@@ -366,3 +366,7 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
   .nav-menu a { display: block; padding: .9rem 0; }
   .nav-cta { text-align: center; }
 }
+
+/* Cards with no public link: no lift on hover, so nothing looks pressable. */
+.product-card.static:hover { transform: none; box-shadow: var(--sh-1); border-color: var(--card-border); }
+.feature.card-gold:not(a):hover { transform: none; box-shadow: var(--sh-2); }
