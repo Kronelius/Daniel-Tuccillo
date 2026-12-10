@@ -268,3 +268,4 @@ html:not(.js) .rise, html:not(.js) .hero-name .w, html:not(.js) .stage .wc { opa
   .hero-sel span { font-size: 2.2rem; }
   .stage { height: 64vw; }
 }
+@media (max-width: 720px) { .stage .s-main .split > section { padding-right: .9em; } }
