@@ -17,6 +17,7 @@ assets/img/forge/       Forge icon, desktop dashboard and five phone screenshots
 assets/img/polishpoint/ PolishPoint icon, office record, customer timeline and checklist
 assets/img/shots/       GLD, ReciFeast, the other desktop captures and the separate hero images
 assets/img/             og-image.jpg, and an optional daniel.jpg
+scripts/                The site's checks (npm test); package.json only runs them
 ```
 
 ## Page structure
@@ -46,6 +47,11 @@ Concordia Floors, ReciFeast, LeadStart), How I work, What I do, Now and About, C
 ```bash
 python3 -m http.server 8766   # then open http://localhost:8766
 ```
+
+## Checks
+
+`npm test` (on a Mac, nothing to install) reads every screenshot the page shows and fails on a faint card edge or
+line inside one. The [capture guide](assets/img/README.md#contrast-inside-a-picture) says how to retake one.
 
 ## Redesign, December 2026 (Super Clippy's idea #1399)
 
