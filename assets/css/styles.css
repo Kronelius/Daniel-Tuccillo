@@ -777,6 +777,34 @@ html:has(.viewer[open]) { overflow: hidden; }
 .hero::before { z-index: 0; }
 .hero .wrap { position: relative; }
 
+/* A single pass through the open sky above the name. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    top: 76px;
+    left: 55%;
+    width: clamp(54px, 7vw, 104px);
+    height: 16px;
+    opacity: 0;
+    background:
+      radial-gradient(circle at 8px 50%, white 0 1px, #bee0ff 1.4px, #8abaff55 3px, transparent 8px),
+      linear-gradient(90deg, #f0f8ff, #9ecbff88 31%, transparent) 8px center / calc(100% - 8px) 1px no-repeat;
+    transform-origin: 8px 50%;
+    animation: shooting-star 1.45s linear 1.2s;
+  }
+  @media (max-width: 700px) {
+    .hero::after { top: 39px; }
+  }
+  @keyframes shooting-star {
+    from { opacity: 0; transform: rotate(-13deg) translateX(0); }
+    18% { opacity: .8; }
+    65% { opacity: .56; }
+    to { opacity: 0; transform: rotate(-13deg) translateX(clamp(-400px, -24vw, -152px)); }
+  }
+}
+
 .work .piece-text h3, .work .gallery h3 { letter-spacing: -.048em; }
 .gallery .story .overline { color: var(--accent); }
 .gallery .scene p, .piece-text p { text-wrap: pretty; }
