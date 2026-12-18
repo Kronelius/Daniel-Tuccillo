@@ -15,6 +15,7 @@ assets/css/styles.css   Design tokens in :root at the top
 assets/js/main.js       Menu, entrance, scroll reveals, parallax and project galleries
 assets/img/forge/       Forge icon, desktop dashboard and five phone screenshots
 assets/img/polishpoint/ PolishPoint icon, office record, customer timeline and checklist
+assets/img/shots/       GLD, ReciFeast, the other desktop captures and the separate hero images
 assets/img/             og-image.jpg, and an optional daniel.jpg
 ```
 
@@ -33,9 +34,9 @@ Concordia Floors, ReciFeast, LeadStart), How I work, What I do, Now and About, C
   customer's timeline and checklist for the same visit. Tap either screen to enlarge it, then tap
   again or press Escape to return. Both galleries share their layout and controls. Each keeps its
   own place. The PolishPoint image at the top of the page is separate.
-- **An app window** is a `.wc > .win` block inside its `.piece`. It is drawn with sample data in `em` units, so it
-  scales with its container. A new window reuses the classes at the top of the "Windows" part of `styles.css`
-  (`.row`, `.chip`, `.dot`, `.bar`, `.split`, `.phone`).
+- **Screenshot sizing** follows the [capture guide](assets/img/README.md#selected-work). GLD and ReciFeast
+  share the galleries’ phone frame. Clean Corner, Concordia Floors and LeadStart use a `.win.shot`
+  window. Keep the source viewport width in mind when replacing a capture.
 - **A piece's link** is the `.go` line in its text. Pieces with no public link say so in a `.go.none` line.
 - **Now** is `#about`'s left column. Keep it fresh, and update its "Updated" line.
 - **Contact** is an email button. There is no form to set up.
@@ -49,6 +50,5 @@ python3 -m http.server 8766   # then open http://localhost:8766
 ## Redesign, December 2026 (Super Clippy's idea #1399)
 
 The first refresh of this site (earlier in December) was rebuilt as the Gilt Editorial direction. Three directions
-were drawn first with GPT Image 2 through Codex, and the Gilt Editorial one was picked. The app windows are built in
-code rather than drawn as pictures, since no real screenshots exist for several of the apps and a picture of a window
-comes out with garbled text.
+were drawn first with GPT Image 2 through Codex, and the Gilt Editorial one was picked. The original design used
+illustrations. All seven projects in Selected work now show real screenshots with sample data.
