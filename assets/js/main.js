@@ -69,30 +69,36 @@
   }
 })();
 
-// The screenshot strip is the only moving part of the Forge showcase.
-(function () {
+// Each project keeps its own selected screen, captions and input state.
+document.querySelectorAll('.gallery .showcase').forEach(function (showcase) {
   'use strict';
-  const showcase = document.querySelector('#forge .showcase');
-  if (!showcase) return;
-
-  const track = showcase.querySelector('#forge-screens');
+  const track = showcase.querySelector('.screens');
   const shots = [...track.children];
+  const desktop = showcase.querySelector('button.desktop');
   const scenes = showcase.querySelectorAll('.scene');
   const index = showcase.querySelector('.index');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = n => Math.max(0, Math.min(shots.length - 1, n));
   const width = () => shots[0].getBoundingClientRect().width;
-  const nearest = () => clamp(Math.round(track.scrollLeft / width()));
   const number = n => String(n).padStart(2, '0');
   showcase.querySelector('.position span:last-child').textContent = number(shots.length);
 
   let current = 0;
   let target = null;
   let settle;
+  function nearest() {
+    const size = width();
+    return size ? clamp(Math.round(track.scrollLeft / size)) : current;
+  }
   function show(n) {
     if (current === n) return;
+    if (shots.includes(document.activeElement)) {
+      shots[n].setAttribute('aria-hidden', 'false');
+      shots[n].focus({ preventScroll: true });
+    }
     current = n;
     shots.forEach((shot, i) => {
+      if (shot.matches('button')) shot.tabIndex = i === n ? 0 : -1;
       shot.setAttribute('aria-hidden', String(i !== n));
       scenes[i].setAttribute('aria-hidden', String(i !== n));
     });
@@ -110,7 +116,7 @@
   let lastWidth = width();
   function resize() {
     const nextWidth = width();
-    if (nextWidth === lastWidth) return;
+    if (!nextWidth || nextWidth === lastWidth) return;
     lastWidth = nextWidth;
     snap(target ?? current);
   }
@@ -150,7 +156,12 @@
   showcase.querySelector('.next').addEventListener('click', () => step(1));
   showcase.addEventListener('keydown', event => {
     if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    if (event.key === 'ArrowRight') step(1);
+    if (event.key === 'Escape' && showcase.dataset.large) {
+      const active = showcase.dataset.large === 'desktop' ? desktop : shots[current];
+      expand(null);
+      active.focus({ preventScroll: true });
+    } else if (showcase.dataset.large === 'desktop') return;
+    else if (event.key === 'ArrowRight') step(1);
     else if (event.key === 'ArrowLeft') step(-1);
     else if (event.key === 'Home') move(0);
     else if (event.key === 'End') move(shots.length - 1);
@@ -202,4 +213,35 @@
       step(direction);
     }
   }, { passive: false });
-})();
+
+  // Only PolishPoint has buttons for enlarging the screenshots.
+  if (!desktop) return;
+  const buttons = [desktop, ...shots];
+  const labels = buttons.map(button => button.getAttribute('aria-label'));
+  function expand(mode) {
+    if (mode) showcase.dataset.large = mode;
+    else delete showcase.dataset.large;
+    buttons.forEach((button, i) => {
+      const enlarged = mode === (button === desktop ? 'desktop' : 'phone');
+      button.setAttribute('aria-expanded', String(enlarged));
+      button.setAttribute('aria-label', enlarged ? 'Return to both screens' : labels[i]);
+    });
+    if (mode !== 'desktop') snap(current);
+    const area = mode ? showcase : showcase.closest('article');
+    const bounds = area.getBoundingClientRect();
+    if (bounds.top < 68 || bounds.bottom > window.innerHeight) {
+      area.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'instant' : 'smooth' });
+    }
+  }
+  desktop.addEventListener('click', () => expand(showcase.dataset.large ? null : 'desktop'));
+
+  // Native swipes cancel the pointer. Mouse drags can still dispatch a click.
+  let down;
+  track.addEventListener('pointerdown', event => { down = { x: event.clientX, y: event.clientY }; });
+  track.addEventListener('pointercancel', () => { down = null; });
+  track.addEventListener('click', event => {
+    if (event.detail && (!down || Math.hypot(event.clientX - down.x, event.clientY - down.y) > 6)) return;
+    down = null;
+    expand(showcase.dataset.large ? null : 'phone');
+  });
+});

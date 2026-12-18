@@ -12,8 +12,9 @@ transform and opacity only, and it all stands down for `prefers-reduced-motion`.
 ```
 index.html              The whole page (all copy and every app window lives here)
 assets/css/styles.css   Design tokens in :root at the top
-assets/js/main.js       Menu, hero entrance, scroll reveals, hero parallax, Forge carousel
+assets/js/main.js       Menu, entrance, scroll reveals, parallax and project galleries
 assets/img/forge/       Forge icon, desktop dashboard and five phone screenshots
+assets/img/polishpoint/ PolishPoint icon, office record, customer timeline and checklist
 assets/img/             og-image.jpg, and an optional daniel.jpg
 ```
 
@@ -28,6 +29,10 @@ Concordia Floors, ReciFeast, LeadStart), How I work, What I do, Now and About, C
   [the phone strip](index.html#forge) and their captions in the same order. All five phone captures use
   the same 402 × 874 viewport at double resolution. The arrow buttons cycle through them. A swipe,
   drag, wheel gesture or arrow key also changes screens. The hero uses its own illustrations.
+- **[PolishPoint in Selected work](index.html#polishpoint)** pairs the office time entries with the
+  customer's timeline and checklist for the same visit. Tap either screen to enlarge it, then tap
+  again or press Escape to return. Both galleries share their layout and controls. Each keeps its
+  own place. The PolishPoint image at the top of the page is separate.
 - **An app window** is a `.wc > .win` block inside its `.piece`. It is drawn with sample data in `em` units, so it
   scales with its container. A new window reuses the classes at the top of the "Windows" part of `styles.css`
   (`.row`, `.chip`, `.dot`, `.bar`, `.split`, `.phone`).
