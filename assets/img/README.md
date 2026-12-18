@@ -19,10 +19,15 @@ scale as the other screens, even when more projects appear below the fold. Use t
 Classic Super Clippy, and no Focus selections. The Repos capture uses an idle list without status badges.
 
 The [PolishPoint images](polishpoint/) show a single sample visit to Flagler Townhomes in the offline
-demo. The 2844 × 1842 office record includes all five clock entries. The [schedule](polishpoint/schedule.webp)
-and [dashboard](polishpoint/dashboard.webp) use the same size. The 804 × 1748 customer screens
-show the same crew's arrival, checkout and completed checklist. Capture both at 402 × 874 at double
+demo. The 2844 × 1842 office record includes all five clock entries. The [schedule](polishpoint/schedule.webp),
+[dashboard](polishpoint/dashboard.webp) and [customers](polishpoint/customers.webp) use the same size.
+The 804 × 1748 customer screens show the same crew's arrival, checkout and completed checklist. Capture both at 402 × 874 at double
 resolution and keep the demo banners out of the captures.
+
+The [office dashboard on the phone](polishpoint/dashboard-phone.webp) uses the same mobile dimensions.
+
+The [DealMate Portal images](dealmate/) come from the sample seller account. Keep the account switcher
+out of the shots. Home, Offers, Compare and Messages use the same order on desktop and phone.
 
 The [GLD images](gld/) come from GLD's sandbox (`vite --mode sandbox`, the made-up user Sam Rivera) in the dark
 look, at 402 × 874 CSS pixels and double resolution (804 × 1748), with the clock set to Thursday, December 17,

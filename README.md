@@ -3,9 +3,9 @@
 A fast, zero-build freelance portfolio. Plain HTML, CSS and JS, no framework, no build step. Deploys from `main` on
 GitHub Pages.
 
-The design uses Forge’s Magnificence theme and locally hosted Poppins. The opening and contact sections keep the
-night sky. The rest of the page follows the visitor’s light or dark appearance setting. The galleries and in-page
-links respect reduced motion.
+The page stays dark in both system appearances. It uses Forge’s Magnificence sky, cobalt lighting and
+locally hosted Poppins. The galleries and in-page links respect reduced motion. The Halo effect is on
+the outside of each screen, including the expanded Forge viewer. The captures retain the app’s own colors.
 
 ## Files
 
@@ -16,8 +16,9 @@ assets/js/main.js       Mobile navigation, scrolling header and project gallerie
 assets/fonts/           Poppins Latin weights 400 to 700 and the SIL Open Font License
 assets/img/magnificence/ Forge sky artwork for desktop and phone
 assets/img/forge/       Forge icon, three desktop and five phone screenshots
-assets/img/polishpoint/ PolishPoint icon, three office and two customer screenshots
+assets/img/polishpoint/ PolishPoint icon, four desktop and three phone screenshots
 assets/img/gld/         GLD icon and six phone screenshots
+assets/img/dealmate/    DealMate Portal icon, four desktop and four phone screenshots
 assets/img/shots/       ReciFeast and the other desktop captures
 assets/img/             og-image.jpg for shared links
 scripts/                The site's checks (npm test); package.json only runs them
@@ -26,7 +27,7 @@ scripts/                The site's checks (npm test); package.json only runs the
 ## Page structure
 
 Opening (name, introduction and link to work) then Selected work (Forge, PolishPoint, GLD, Clean Corner,
-Concordia Floors, ReciFeast, LeadStart), How I work, What I do, Now and About, Contact.
+Concordia Floors, ReciFeast, LeadStart and DealMate Portal), How I work, What I do, Now and About, Contact.
 
 ## Editing
 
@@ -43,8 +44,8 @@ Concordia Floors, ReciFeast, LeadStart), How I work, What I do, Now and About, C
   reveals the surrounding app and **Close-up** returns to the requests waiting for review.
   Press Escape, click outside the viewer or use the close button to return to the selected
   screenshot. On phones, tapping Sessions still switches views in the same frame.
-- **[PolishPoint](index.html#polishpoint)** shows the office record, schedule and dashboard alongside
-  the customer’s timeline and checklist. Tap the middle of either display to enlarge it. Tap again
+- **[PolishPoint](index.html#polishpoint)** shows the office record, schedule, dashboard and customers.
+  The phone shows a visit, its checklist and the office dashboard. Tap the middle of either display to enlarge it. Tap again
   or press Escape to return. Both enlarged displays retain their own navigation.
 - **[GLD](index.html#gld)** pairs the caption with six phone screens covering Today, a habit’s month,
   Workouts, the coach, Travel Mode and the Google connection.
@@ -52,6 +53,8 @@ Concordia Floors, ReciFeast, LeadStart), How I work, What I do, Now and About, C
   have three desktop screenshots. See the [capture guide](assets/img/README.md#selected-work) for
   viewport sizes and arrow colors.
 - **A piece's link** is the `.go` line in its text. Pieces with no public link say so in a `.go.none` line.
+- **[DealMate Portal](index.html#dealmate)** follows one seller through Home, Offers, Compare and
+  Messages on desktop and phone. Both galleries use sample data and advance independently.
 - **Now** is `#about`'s left column. Keep it fresh, and update its "Updated" line.
 - **Contact** is an email button. There is no form to set up.
 
@@ -71,4 +74,4 @@ own borders, dividers and colors.
 
 The first refresh of this site (earlier in December) was rebuilt as the Gilt Editorial direction. Three directions
 were drawn first with GPT Image 2 through Codex, and the Gilt Editorial one was picked. The original design used
-illustrations. All seven projects in Selected work now show real screenshots with sample data.
+illustrations. All eight projects in Selected work now show real screenshots with sample data.
