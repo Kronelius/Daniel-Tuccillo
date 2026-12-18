@@ -367,6 +367,25 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
   .deck:is(.device, .solo) .slide-nav .lens { width: clamp(23px, 14cqw, 34px); }
 }
 
+/* The original Sessions image is 2844 × 1842. Frame the panel starting at
+   (886, 178), spanning 1800 source pixels. The existing deck sets the ratio. */
+.forge .session-detail {
+  position: relative; padding: 0; border: 0; overflow: hidden; background: var(--bg);
+  cursor: zoom-out; touch-action: pan-x pan-y pinch-zoom;
+}
+.forge .session-detail img {
+  position: absolute; max-width: none; width: calc(100% * 2844 / 1800); height: auto;
+  left: calc(-100% * 886 / 1800); top: calc(-100% * 178 * 2844 / 1800 / 1842);
+}
+.forge .session-detail[data-full] { cursor: zoom-in; }
+.forge .session-detail[data-full] img { left: 0; top: 0; width: 100%; }
+.forge .session-detail:focus-visible { outline: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .forge .session-detail img {
+    transition: width 240ms var(--ease), left 240ms var(--ease), top 240ms var(--ease);
+  }
+}
+
 .forge .island, .forge .indicator {
   position: absolute; background: black; border-radius: 999px; pointer-events: none;
 }

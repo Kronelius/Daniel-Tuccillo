@@ -46,6 +46,7 @@ document.querySelectorAll('.deck').forEach(function (deck) {
   const shots = [...track.children];
   if (shots.length < 2) return;
   const showcase = deck.closest('.showcase');
+  const detail = track.querySelector('.session-detail');
   const isPhone = !!deck.querySelector('.glass');
   const kind = isPhone ? 'phone' : 'desktop';
   const scenes = isPhone && showcase ? showcase.querySelectorAll('.scene') : [];
@@ -107,7 +108,8 @@ document.querySelectorAll('.deck').forEach(function (deck) {
     if (current === n) return;
     if (shots.includes(document.activeElement)) {
       shots[n].setAttribute('aria-hidden', 'false');
-      shots[n].focus({ preventScroll: true });
+      const nextFocus = shots[n].matches('button') ? shots[n] : track;
+      nextFocus.focus({ preventScroll: true });
     }
     current = n;
     shots.forEach((shot, i) => {
@@ -167,7 +169,9 @@ document.querySelectorAll('.deck').forEach(function (deck) {
   function step(direction) { move((target ?? current) + direction); }
   deck.addEventListener('keydown', event => {
     if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    if (event.key === 'Escape' && showcase?.dataset.large) {
+    if (event.key === 'Escape' && shots[current] === detail && detail.hasAttribute('data-full')) {
+      toggleDetail();
+    } else if (event.key === 'Escape' && showcase?.dataset.large) {
       const active = shots[current];
       expand(null);
       active.focus({ preventScroll: true });
@@ -224,8 +228,12 @@ document.querySelectorAll('.deck').forEach(function (deck) {
     }
   }, { passive: false });
 
-  // Only PolishPoint's screens are buttons. The navigation is outside the zoom target.
-  if (!shots[0].matches('button')) return;
+  // Forge changes the framing of one slide. PolishPoint expands an entire display.
+  if (!detail && !shots[0].matches('button')) return;
+  function toggleDetail() {
+    const full = detail.toggleAttribute('data-full');
+    detail.setAttribute('aria-label', full ? 'Show close-up of Forge Sessions' : 'Show full Forge Sessions window');
+  }
   const labels = shots.map(button => button.getAttribute('aria-label'));
   function expand(mode) {
     if (mode) showcase.dataset.large = mode;
@@ -247,6 +255,10 @@ document.querySelectorAll('.deck').forEach(function (deck) {
   track.addEventListener('click', event => {
     if (event.detail && (!down || Math.hypot(event.clientX - down.x, event.clientY - down.y) > 6)) return;
     down = null;
-    expand(showcase.dataset.large ? null : kind);
+    if (detail) {
+      if (shots[current] === detail) toggleDetail();
+    } else {
+      expand(showcase.dataset.large ? null : kind);
+    }
   });
 });

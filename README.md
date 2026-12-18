@@ -38,6 +38,8 @@ Concordia Floors, ReciFeast, LeadStart), How I work, What I do, Now and About, C
   focus keeps the controls visible. On touchscreens, swipe or tap the arrows below each display.
   You can also drag, use the arrow keys, or scroll through a phone with the mouse wheel.
 - **[Forge](index.html#forge)** pairs the dashboard, Sessions and Work with five phone screens.
+  Sessions starts with a close-up of the requests waiting for review. Click or tap the center
+  to see the full window in the same frame. Click again or press Escape to return to the close-up.
 - **[PolishPoint](index.html#polishpoint)** shows the office record, schedule and dashboard alongside
   the customer’s timeline and checklist. Tap the middle of either display to enlarge it. Tap again
   or press Escape to return. Both enlarged displays retain their own navigation.
