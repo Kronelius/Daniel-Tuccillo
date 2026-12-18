@@ -3,27 +3,29 @@
 A fast, zero-build freelance portfolio. Plain HTML, CSS and JS, no framework, no build step. Deploys from `main` on
 GitHub Pages.
 
-Direction "Gilt Editorial": cream paper, a huge serif name, and stylized app windows as the visual anchor. Two
-typefaces (Playfair Display, Plus Jakarta Sans), one accent (gold). No blur filters and no fixed backgrounds: motion is
-transform and opacity only, and it all stands down for `prefers-reduced-motion`.
+The design uses Forge’s Magnificence theme and locally hosted Poppins. The opening and contact sections keep the
+night sky. The rest of the page follows the visitor’s light or dark appearance setting. The galleries and in-page
+links respect reduced motion.
 
 ## Files
 
 ```
 index.html              The whole page (all copy and every app window lives here)
 assets/css/styles.css   Design tokens in :root at the top
-assets/js/main.js       Menu, entrance, scroll reveals, parallax and project galleries
+assets/js/main.js       Mobile navigation, scrolling header and project galleries
+assets/fonts/           Poppins Latin weights 400 to 700 and the SIL Open Font License
+assets/img/magnificence/ Forge sky artwork for desktop and phone
 assets/img/forge/       Forge icon, desktop dashboard and five phone screenshots
 assets/img/polishpoint/ PolishPoint icon, office record, customer timeline and checklist
 assets/img/gld/         GLD icon and six phone screenshots
-assets/img/shots/       ReciFeast, the other desktop captures and the separate hero images
-assets/img/             og-image.jpg, and an optional daniel.jpg
+assets/img/shots/       ReciFeast and the other desktop captures
+assets/img/             og-image.jpg for shared links
 scripts/                The site's checks (npm test); package.json only runs them
 ```
 
 ## Page structure
 
-Hero (name, one line, two buttons, three windows) then Selected work (Forge, PolishPoint, GLD, Clean Corner,
+Opening (name, introduction and link to work) then Selected work (Forge, PolishPoint, GLD, Clean Corner,
 Concordia Floors, ReciFeast, LeadStart), How I work, What I do, Now and About, Contact.
 
 ## Editing
@@ -31,11 +33,11 @@ Concordia Floors, ReciFeast, LeadStart), How I work, What I do, Now and About, C
 - **Forge in Selected work** pairs one dashboard capture with a phone carousel. Keep the images in
   [the phone strip](index.html#forge) and their captions in the same order. All five phone captures use
   the same 402 × 874 viewport at double resolution. The arrow buttons cycle through them. A swipe,
-  drag, wheel gesture or arrow key also changes screens. The hero uses its own illustrations.
+  drag, wheel gesture or arrow key also changes screens.
 - **[PolishPoint in Selected work](index.html#polishpoint)** pairs the office time entries with the
   customer's timeline and checklist for the same visit. Tap either screen to enlarge it, then tap
   again or press Escape to return. Both galleries share their layout and controls. Each keeps its
-  own place. The PolishPoint image at the top of the page is separate.
+  own place.
 - **[GLD in Selected work](index.html#gld)** is a gallery with no desktop picture: six phone screens (Today, a
   habit's month, Workouts, the coach, Travel Mode and the Google connection) with the caption and arrows beside
   the phone. It shares the galleries' controls.

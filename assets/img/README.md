@@ -1,8 +1,8 @@
 # Images
 
-- `og-image.jpg` (1200 x 630): the picture shown when the link is shared. It is a capture of the top of the page.
-- `daniel.jpg` (optional, about 320 x 400): drop a portrait here and it shows in the About section. Until it exists,
-  nothing is drawn.
+- `og-image.jpg` (1200 × 630) is the existing link preview. It stays separate from the page artwork.
+- The [Magnificence artwork](magnificence/) comes from Forge. The opening and contact sections use
+  the left and right sky images on desktop and the phone image at widths up to 700 CSS pixels.
 
 ## Selected work
 
@@ -20,8 +20,7 @@ Classic Super Clippy, and no Focus selections. The Repos capture uses an idle li
 The [PolishPoint images](polishpoint/) show a single sample visit to Flagler Townhomes in the offline
 demo. The 2844 × 1842 office record includes all five clock entries. The 804 × 1748 customer screens
 show the same crew's arrival, checkout and completed checklist. Capture both at 402 × 874 at double
-resolution and keep the demo banners out of the captures. The hero uses [its own image](shots/polishpoint.webp): the
-demo's dashboard at 1200 × 760 CSS pixels and 1.25 resolution (1500 × 950), also without the banner.
+resolution and keep the demo banners out of the captures.
 
 The [GLD images](gld/) come from GLD's sandbox (`vite --mode sandbox`, the made-up user Sam Rivera) in the dark
 look, at 402 × 874 CSS pixels and double resolution (804 × 1748), with the clock set to Thursday, December 17,
@@ -52,9 +51,9 @@ edge or line at least 160 pixels long, saying where it is.
 - Drawn art that the scan reads as lines is named in the check's `ART` list, with its picture's fingerprint and the
   area it covers: today GLD's Today, whose coach card has rows of tiles in the habit's colour. Only lines wholly
   inside that area are left out, and a retake is scanned whole again.
-- The site shows each picture smaller than it was taken (the office record at about 0.6 of its size on a Mac, the
-  PolishPoint window at the top of the page at about 0.4 of its 1200 CSS pixels), which softens thin lines. The
-  window's edges are 2 CSS pixels wide for that reason. Read on the live site on 2026-12-18, the PolishPoint
+- The site shows the office record at about 0.6 of its captured size on a Mac, which softens thin lines.
+  The [former opening image](shots/polishpoint.webp) used 2 CSS pixel edges because it appeared even smaller.
+  Read on the live site on 2026-12-18, the PolishPoint
   retakes' thin lines came to 2.1 to 2.9 to 1 in places, where 3 CSS pixel lines held 3 to 1; Daniel kept the thin
   lines (his pick, 2026-12-18).
 - The other five projects' pictures are held as they are (Daniel's pick, 2026-12-18: "PolishPoint only"). The check
