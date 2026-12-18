@@ -106,51 +106,78 @@
         <div class="work">
 
           <!-- 01 Forge -->
-          <article class="piece lead">
-            <div class="piece-text rise">
-              <span class="no">01</span>
-              <h3>Forge</h3>
-              <p class="what">The tool I build everything else in.</p>
-              <p>A desktop app that runs my AI coding sessions, a queue of ideas that build themselves, and a studio for pictures and video. It mirrors to my phone, so the work keeps moving when I'm away from the desk.</p>
-              <p class="stack"><span>Electron</span><span>TypeScript</span><span>Claude Code</span><span>Codex</span></p>
-              <span class="go none">Private tool. Demo on request.</span>
-            </div>
-            <div class="piece-art rise">
-              <div class="big-stage" aria-hidden="true">
-                <div class="wc a"><div class="win">
-                  <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>Forge</b><small>Sessions</small></div>
-                  <div class="split">
-                    <aside>
-                      <div class="side-h">Repos</div>
-                      <div class="row on"><span class="ic"></span><span class="t">Forge</span></div>
-                      <div class="row"><span class="ic r"></span><span>PolishPoint</span></div>
-                      <div class="row"><span class="ic d"></span><span>ReciFeast</span></div>
-                      <div class="row"><span class="ic"></span><span>LeadStart</span></div>
-                      <div class="row"><span class="ic r"></span><span>Clean Corner</span></div>
-                    </aside>
-                    <section>
-                      <div class="cta-in">New session</div>
-                      <div class="side-h" style="margin-top:.9em">Today</div>
-                      <div class="row on"><span class="dot g"></span><span class="grow"><span class="t">Draft the Friday report</span><span class="m">In progress</span></span><span class="chip">Opus</span></div>
-                      <div class="row"><span class="dot o"></span><span class="grow"><span class="t">Fix the phone keyboard gap</span><span class="m">Waiting in Review</span></span><span class="chip warn">Review</span></div>
-                      <div class="row"><span class="dot g"></span><span class="grow"><span class="t">Cut the load time on the Studio page</span><span class="m">Building</span></span><span class="chip ok">Queue</span></div>
-                      <div class="row"><span class="dot x"></span><span class="grow"><span class="t">Weekly review email</span><span class="m">Done</span></span><span class="chip dim">Done</span></div>
-                      <div class="side-h" style="margin-top:.9em">Ship queue</div>
-                      <div class="bar"><i style="width:64%"></i></div>
-                      <div class="m" style="margin-top:.4em">Checking, then merging, then live</div>
-                    </section>
+          <article id="forge" class="piece forge" aria-labelledby="forge-title">
+            <header class="intro">
+              <div class="identity">
+                <img class="mark" src="assets/img/forge/mark.webp" loading="lazy" width="60" height="60" alt="">
+                <h3 id="forge-title">Forge</h3>
+              </div>
+              <div class="pitch">
+                <strong>The tool I build everything else in.</strong>
+                <p>When I leave my desk, I can still see what’s running and what needs me.</p>
+              </div>
+            </header>
+
+            <div class="showcase" role="group" aria-roledescription="carousel" aria-label="Forge on my phone">
+              <img class="desktop" src="assets/img/forge/desktop.webp" loading="lazy" alt="The Forge dashboard on my Mac. Five sessions are in progress. The booking form is in review." width="3013" height="1953" draggable="false">
+
+              <div class="device">
+                <div class="frame">
+                  <div class="glass">
+                    <div id="forge-screens" tabindex="0" role="group" aria-label="Phone screens. Swipe or use the left and right arrows.">
+                      <img src="assets/img/forge/overview.webp" fetchpriority="low" aria-hidden="false" alt="The phone Overview shows four items for today, three unread messages, and a raised hand on Work." width="804" height="1748" draggable="false">
+                      <img src="assets/img/forge/call.webp" fetchpriority="low" aria-hidden="true" alt="Super Clippy answers a voice call and says the booking form is ready for review." width="804" height="1748" draggable="false">
+                      <img src="assets/img/forge/panel.webp" fetchpriority="low" aria-hidden="true" alt="Super Clippy’s panel shows the booking form waiting on me while Forge writes follow-ups." width="804" height="1748" draggable="false">
+                      <img src="assets/img/forge/sessions.webp" fetchpriority="low" aria-hidden="true" alt="The session summary lists the same eleven sessions as the desktop, including the booking form in review." width="804" height="1748" draggable="false">
+                      <img src="assets/img/forge/repos.webp" fetchpriority="low" aria-hidden="true" alt="The Repos tab shows Clean Corner, Forge, GLD and other projects at normal phone size. The list continues below." width="804" height="1748" draggable="false">
+                    </div>
+                    <div class="island" aria-hidden="true"></div>
+                    <div class="indicator" aria-hidden="true"></div>
                   </div>
-                </div></div>
-                <div class="wc b"><div class="phone"><div class="phone-in">
-                  <span class="serif">Sessions</span>
-                  <div class="row on"><span class="dot g"></span><span class="grow"><span class="t">Friday report</span></span></div>
-                  <div class="row"><span class="dot o"></span><span class="grow"><span class="t">Keyboard gap</span></span></div>
-                  <div class="row"><span class="dot g"></span><span class="grow"><span class="t">Studio page</span></span></div>
-                  <div class="row"><span class="dot x"></span><span class="grow"><span class="t">Review email</span></span></div>
-                  <div style="margin-top:auto" class="cta-in">Merge</div>
-                </div></div></div>
+                </div>
+              </div>
+
+              <div class="story">
+                <p class="overline">On my phone</p>
+                <div class="captions" aria-live="polite" aria-atomic="true">
+                  <section class="scene" aria-hidden="false">
+                    <h4>See what’s waiting</h4>
+                    <p>I tap the bottom middle button to open Overview. The hand on Work flags a job for me.</p>
+                  </section>
+                  <section class="scene" aria-hidden="true">
+                    <h4>Call Super Clippy</h4>
+                    <p>I hold that same button and ask what needs my attention. The booking form is ready for review.</p>
+                  </section>
+                  <section class="scene" aria-hidden="true">
+                    <h4>Check the queue</h4>
+                    <p>I tap Super Clippy at the top. The form needs my review, and Forge is writing follow-ups.</p>
+                  </section>
+                  <section class="scene" aria-hidden="true">
+                    <h4>Scan my sessions</h4>
+                    <p>I open Sessions to see the same work that’s on my Mac. I can pick up the booking form right here.</p>
+                  </section>
+                  <section class="scene" aria-hidden="true">
+                    <h4>Open the repo tray</h4>
+                    <p>I tap Clean Corner to see its two sessions, the booking form and quote reminders.</p>
+                  </section>
+                </div>
+              </div>
+
+              <div class="controls">
+                <button type="button" class="prev" aria-label="Previous phone screen" aria-controls="forge-screens">
+                  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+                </button>
+                <div class="position"><span class="index">01</span><i aria-hidden="true"></i><span class="sr"> of </span><span>05</span></div>
+                <button type="button" class="next" aria-label="Next phone screen" aria-controls="forge-screens">
+                  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                </button>
               </div>
             </div>
+
+            <footer class="details">
+              <p>Electron <b>·</b> TypeScript <b>·</b> Claude Code <b>·</b> Codex</p>
+              <p>Sample data <b>·</b> Private tool. Demo on request.</p>
+            </footer>
           </article>
 
           <!-- 02 PolishPoint -->

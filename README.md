@@ -12,7 +12,8 @@ transform and opacity only, and it all stands down for `prefers-reduced-motion`.
 ```
 index.html              The whole page (all copy and every app window lives here)
 assets/css/styles.css   Design tokens in :root at the top
-assets/js/main.js       Menu, hero entrance, scroll reveals, hero parallax
+assets/js/main.js       Menu, hero entrance, scroll reveals, hero parallax, Forge carousel
+assets/img/forge/       Forge icon, desktop dashboard and five phone screenshots
 assets/img/             og-image.jpg, and an optional daniel.jpg
 ```
 
@@ -23,6 +24,10 @@ Concordia Floors, ReciFeast, LeadStart), How I work, What I do, Now and About, C
 
 ## Editing
 
+- **Forge in Selected work** pairs one dashboard capture with a phone carousel. Keep the images in
+  [the phone strip](index.html#forge) and their captions in the same order. All five phone captures use
+  the same 402 × 874 viewport at double resolution. The arrow buttons cycle through them. A swipe,
+  drag, wheel gesture or arrow key also changes screens. The hero uses its own illustrations.
 - **An app window** is a `.wc > .win` block inside its `.piece`. It is drawn with sample data in `em` units, so it
   scales with its container. A new window reuses the classes at the top of the "Windows" part of `styles.css`
   (`.row`, `.chip`, `.dot`, `.bar`, `.split`, `.phone`).

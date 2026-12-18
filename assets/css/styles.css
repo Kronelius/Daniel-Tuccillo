@@ -159,12 +159,141 @@ ul, ol { padding: 0; list-style: none; }
 .piece-art .wc .win { transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
 .piece:hover .piece-art .wc .win { transform: translateY(-6px) rotate(-.4deg); }
 .piece-art .note { font-size: .72rem; color: var(--muted); margin-top: .9rem; letter-spacing: .04em; }
-.piece.lead { grid-template-columns: 1fr; gap: 2.2rem; }
-.piece.lead .piece-text { max-width: 46rem; }
-.piece.lead .piece-art { display: grid; grid-template-columns: minmax(0, 1fr); }
-.big-stage { position: relative; }
-.big-stage .wc.a { width: 78%; }
-.big-stage .wc.b { position: absolute; right: 3%; top: 14%; width: 17%; }
+/* Forge in Selected work. The desktop stays put as the phone changes screens. */
+.piece.forge {
+  display: block; min-width: 0; scroll-margin-top: 16px;
+  --sub: #655738;
+  --rule: #bcaa7f;
+  --shadow-phone: 0 2px 4px #39220455, 0 20px 36px -13px #38220d59;
+}
+.forge .intro, .forge .identity, .forge .details, .forge .controls, .forge .position, .forge .overline {
+  display: flex; align-items: center;
+}
+.forge .intro { gap: clamp(22px, 3vw, 40px); margin-bottom: clamp(22px, 2.5vw, 32px); }
+.forge .identity { gap: 16px; }
+.forge .mark { width: clamp(46px, 5vw, 60px); height: auto; border-radius: 24%; }
+.forge h3, .forge h4 { margin: 0; font: 600 clamp(2rem, 4vw, 3rem)/1.26 var(--serif); color: var(--ink); letter-spacing: -.02em; }
+.forge h4 { font-size: clamp(1.48rem, 2.35vw, 1.9rem); }
+.forge .pitch { padding-left: clamp(20px, 3vw, 40px); border-left: 1px solid var(--rule); font-size: 1rem; }
+.forge .pitch strong { display: block; font-size: 1.125rem; font-weight: 700; color: var(--ink); }
+.forge .showcase {
+  display: grid; grid-template-columns: minmax(0, 3.23fr) minmax(0, 1fr);
+  grid-template-areas: "desk phone" "story buttons";
+  column-gap: clamp(24px, 3.4vw, 42px); row-gap: clamp(23px, 2.5vw, 32px); align-items: center;
+}
+.forge .desktop {
+  grid-area: desk; width: 100%; height: auto; border-radius: clamp(8px, 1.4vw, 18px);
+  box-shadow: var(--shadow-win); outline: 1px solid #ffffff28; outline-offset: -1px;
+}
+.forge .device { grid-area: phone; width: 100%; min-width: 0; }
+.forge .frame {
+  position: relative; padding: 3.7%; border-radius: 16.4% / 7.85%;
+  background: linear-gradient(108deg, #a29f99, #ede7df 11%, #756e68 23%, #c1bbb3 62%, #817b76 83%, #e5ded7 97%);
+  box-shadow: inset 0 0 0 1px #514d4a, var(--shadow-phone);
+}
+.forge .frame::before {
+  content: ''; position: absolute; inset: .53% 1.13%; background: #040405;
+  border-radius: 15.8% / 7.5%; box-shadow: 0 0 0 1px #181818aa;
+}
+.forge .glass { position: relative; aspect-ratio: 402 / 874; border-radius: 13.75% / 6.32%; overflow: hidden; background: #080416; }
+#forge-screens {
+  display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  -webkit-user-select: none; user-select: none; cursor: grab; outline: none;
+}
+#forge-screens::-webkit-scrollbar { display: none; }
+#forge-screens:active { cursor: grabbing; }
+#forge-screens img {
+  width: 100%; height: 100%; object-fit: contain; flex: 0 0 100%; min-width: 0;
+  scroll-snap-align: start; scroll-snap-stop: always; pointer-events: none;
+}
+.forge .island, .forge .indicator { position: absolute; background: black; border-radius: 999px; pointer-events: none; }
+.forge .island { top: 1.05%; height: 4%; left: 34.5%; width: 31%; box-shadow: 0 0 0 1px #151222; }
+.forge .island::after {
+  content: ''; position: absolute; top: 31%; right: 9%; aspect-ratio: 1; height: 38%; border-radius: 50%;
+  background: radial-gradient(ellipse at 36% 30%, #443e69, #141324 40%, #050406); outline: 1px solid #14121a;
+}
+.forge .indicator { bottom: 1.14%; left: 33.5%; width: 33%; height: .55%; background: #fffd; }
+.forge .frame:has(:focus-visible), .forge button:focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 4px; }
+.forge .story { grid-area: story; }
+.forge .overline {
+  font-weight: 700; color: var(--gold-deep); text-transform: uppercase; font-size: .8125rem;
+  line-height: 1.6; letter-spacing: .16em; gap: 12px; margin-bottom: 4px;
+}
+.forge .overline::before { content: ''; height: 1px; width: 32px; background: var(--gold); }
+/* Stack the captions so the longest one reserves room for every slide. */
+.forge .captions { display: grid; }
+.forge .scene { grid-area: 1 / 1; min-width: 0; transition: opacity .21s var(--ease), visibility .21s; }
+.forge .scene[aria-hidden="true"] { opacity: 0; visibility: hidden; pointer-events: none; }
+.forge .scene p { margin-top: 5px; max-width: 46rem; text-wrap: pretty; font-size: 1rem; line-height: 1.58; }
+.forge .controls { grid-area: buttons; justify-content: center; gap: clamp(10px, 1.45vw, 20px); }
+.forge .position { gap: 9px; font-size: .9375rem; line-height: 1.6; color: var(--sub); font-variant-numeric: tabular-nums; font-weight: 600; }
+.forge .position span:not(.sr) { width: 2.3ch; text-align: center; }
+.forge .index { color: var(--ink); font-weight: 700; }
+.forge .position i { height: 1px; width: 22px; background: var(--gold); }
+.forge button {
+  cursor: pointer; display: grid; place-items: center; flex: none;
+  width: 50px; height: 50px; border: 1px solid var(--gold-deep); border-radius: 50%; padding: 0;
+  background: transparent; color: var(--ink); transition: background-color .18s, color .18s, transform .16s var(--ease);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.forge button svg { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.forge .next { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+@media (hover: hover) {
+  .forge button:hover { color: var(--paper); background: var(--gold-deep); border-color: var(--gold-deep); }
+}
+.forge button:active { transform: scale(.95); }
+.forge .details {
+  justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; color: var(--sub); font-size: .875rem; font-weight: 600;
+  margin-top: clamp(22px, 2.5vw, 32px); padding-top: 17px; border-top: 1px solid var(--line);
+}
+.forge .details b { padding: 0 .28em; color: var(--gold-deep); }
+@media (max-width: 1040px) {
+  .forge .controls { gap: 10px; }
+  .forge .position { gap: 6px; font-size: .875rem; }
+  .forge .position i { width: 14px; }
+}
+@media (max-width: 960px) {
+  .forge .showcase { grid-template-columns: minmax(0, 2.92fr) minmax(0, 1fr); column-gap: 24px; }
+  .forge button { width: 44px; height: 44px; }
+  .forge .pitch, .forge .scene p { font-size: .9375rem; }
+  .forge .pitch strong { font-size: 1.0625rem; }
+}
+@media (max-width: 790px) {
+  .forge .intro { display: grid; gap: 10px; }
+  .forge .identity { gap: 12px; }
+  .forge .pitch { border: none; padding: 0; }
+  .forge .pitch strong { display: inline; margin-right: 4px; }
+  .forge .pitch p { display: inline; }
+  .forge .showcase {
+    grid-template-columns: minmax(0, 1fr) 34%; grid-template-areas: "desk phone" "story phone" "buttons phone";
+    gap: 20px 24px; align-items: start;
+  }
+  .forge .controls { justify-content: flex-start; gap: 20px; align-self: end; }
+  .forge .details { margin-top: 24px; }
+}
+@media (max-width: 575px) {
+  .forge .showcase { grid-template-columns: minmax(0, 1fr) 42%; gap: 16px; }
+  .forge .mark { width: 42px; }
+  .forge .intro { margin-bottom: 20px; }
+  .forge .overline { font-size: .75rem; letter-spacing: .115em; gap: 8px; }
+  .forge .overline::before { width: 17px; }
+  .forge h4 { font-size: 1.34rem; text-wrap: balance; }
+  .forge .scene p { font-size: .9375rem; line-height: 1.5; margin-top: 8px; }
+  .forge .controls { justify-content: space-between; gap: 4px; max-width: 194px; width: 100%; }
+  .forge .details { margin-top: 22px; font-size: .8125rem; gap: 3px; padding-top: 14px; }
+  .forge .details b { padding: 0 .12em; }
+}
+@media (max-width: 375px) {
+  .forge .showcase { gap: 13px; }
+  .forge .position { gap: 3px; }
+  .forge .position i { width: 7px; }
+  .forge .scene p, .forge .pitch { font-size: .875rem; }
+  .forge .pitch strong { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forge .scene, .forge button { transition: none; }
+}
 
 /* flow */
 .flow { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.4rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
@@ -232,8 +361,6 @@ html:not(.js) .rise, html:not(.js) .hero-name .w, html:not(.js) .stage .wc { opa
   .do { grid-template-columns: 1fr; }
   .do > div, .do > div + div { padding: 1.5rem 0; border-left: 0; border-bottom: 1px solid var(--line); }
   .now { grid-template-columns: 1fr; }
-  .big-stage .wc.a { width: 100%; }
-  .big-stage .wc.b { position: relative; right: auto; top: auto; width: 46%; margin: -3% 0 0 auto; }
 }
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 2.2rem); }

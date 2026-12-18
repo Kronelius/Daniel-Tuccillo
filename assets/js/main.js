@@ -68,3 +68,138 @@
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   }
 })();
+
+// The screenshot strip is the only moving part of the Forge showcase.
+(function () {
+  'use strict';
+  const showcase = document.querySelector('#forge .showcase');
+  if (!showcase) return;
+
+  const track = showcase.querySelector('#forge-screens');
+  const shots = [...track.children];
+  const scenes = showcase.querySelectorAll('.scene');
+  const index = showcase.querySelector('.index');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = n => Math.max(0, Math.min(shots.length - 1, n));
+  const width = () => shots[0].getBoundingClientRect().width;
+  const nearest = () => clamp(Math.round(track.scrollLeft / width()));
+  const number = n => String(n).padStart(2, '0');
+  showcase.querySelector('.position span:last-child').textContent = number(shots.length);
+
+  let current = 0;
+  let target = null;
+  let settle;
+  function show(n) {
+    if (current === n) return;
+    current = n;
+    shots.forEach((shot, i) => {
+      shot.setAttribute('aria-hidden', String(i !== n));
+      scenes[i].setAttribute('aria-hidden', String(i !== n));
+    });
+    index.textContent = number(n + 1);
+  }
+
+  function snap(n) {
+    clearTimeout(settle);
+    target = null;
+    track.scrollTo({ left: n * width(), behavior: 'instant' });
+    show(n);
+  }
+
+  // Preserve the selected screen when the phone frame changes size.
+  let lastWidth = width();
+  function resize() {
+    const nextWidth = width();
+    if (nextWidth === lastWidth) return;
+    lastWidth = nextWidth;
+    snap(target ?? current);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(track);
+  else window.addEventListener('resize', resize);
+
+  // Native swipes and trackpad scrolling can end between two scroll events.
+  function settleSoon() {
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      target = null;
+      show(nearest());
+    }, 160);
+  }
+  track.addEventListener('scroll', () => {
+    const n = nearest();
+    if (target === null || target === n) show(n);
+    settleSoon();
+  }, { passive: true });
+
+  function move(n) {
+    const to = (n + shots.length) % shots.length;
+    if (reduced.matches || Math.abs(to - current) > 1) {
+      // Skip intermediate screenshots on wraparound and Home/End.
+      if (!reduced.matches && track.animate) {
+        track.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 210, easing: 'ease-out' });
+      }
+      snap(to);
+    } else {
+      target = to;
+      track.scrollTo({ left: to * width(), behavior: 'smooth' });
+      settleSoon();
+    }
+  }
+  function step(direction) { move((target ?? current) + direction); }
+  showcase.querySelector('.prev').addEventListener('click', () => step(-1));
+  showcase.querySelector('.next').addEventListener('click', () => step(1));
+  showcase.addEventListener('keydown', event => {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    if (event.key === 'ArrowRight') step(1);
+    else if (event.key === 'ArrowLeft') step(-1);
+    else if (event.key === 'Home') move(0);
+    else if (event.key === 'End') move(shots.length - 1);
+    else return;
+    event.preventDefault();
+  });
+
+  // Touch uses the native scroller. Give a mouse drag the same one-screen step.
+  let drag;
+  track.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag = { x: event.clientX, left: track.scrollLeft, slide: current };
+    track.setPointerCapture(event.pointerId);
+    track.style.scrollSnapType = 'none';
+  });
+  track.addEventListener('pointermove', event => {
+    if (drag && event.pointerType === 'mouse') track.scrollLeft = drag.left + drag.x - event.clientX;
+  });
+  function finishDrag(event) {
+    if (!drag || event.pointerType !== 'mouse') return;
+    const dx = drag.x - event.clientX;
+    const advance = event.type === 'pointerup' && Math.abs(dx) > Math.min(44, width() * .18);
+    const to = clamp(drag.slide + (advance ? Math.sign(dx) : 0));
+    drag = null;
+    track.style.removeProperty('scroll-snap-type');
+    move(to);
+  }
+  track.addEventListener('pointerup', finishDrag);
+  track.addEventListener('pointercancel', finishDrag);
+  track.addEventListener('lostpointercapture', finishDrag);
+
+  // One slide per vertical wheel gesture. Let the page scroll past either end.
+  let momentum = 0, lastWheel = 0, locked = false;
+  track.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    const direction = Math.sign(event.deltaY);
+    const now = performance.now();
+    if (now - lastWheel > 180 || direction !== Math.sign(momentum)) {
+      locked = false;
+      momentum = 0;
+    }
+    lastWheel = now;
+    if (!locked && clamp(current + direction) === current) return;
+    event.preventDefault();
+    if (locked) return;
+    momentum += event.deltaY * (event.deltaMode ? 32 : 1);
+    if (Math.abs(momentum) >= 24) {
+      locked = true;
+      step(direction);
+    }
+  }, { passive: false });
+})();
