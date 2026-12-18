@@ -236,7 +236,7 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
 
 /* Screenshot galleries in Selected work. The desktop stays put as the phone changes screens. */
 .piece.gallery { display: block; min-width: 0; scroll-margin-top: 16px; }
-.gallery .intro, .gallery .identity, .gallery .details, .gallery .controls, .gallery .position, .gallery .overline {
+.gallery .intro, .gallery .identity, .gallery .details, .gallery .overline {
   display: flex; align-items: center;
 }
 .gallery .intro { gap: clamp(22px, 3vw, 40px); margin-bottom: clamp(22px, 2.5vw, 32px); }
@@ -250,13 +250,17 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
 .gallery .pitch strong { display: block; font-size: 1.125rem; font-weight: 700; color: var(--fg); }
 .gallery .showcase {
   display: grid; grid-template-columns: minmax(0, 1fr) var(--phone-width);
-  grid-template-areas: 'desk phone' 'story buttons'; column-gap: var(--screen-gap);
+  grid-template-areas: 'desk phone' 'story story'; column-gap: var(--screen-gap);
   row-gap: clamp(23px, 2.5vw, 32px); align-items: center;
 }
 .gallery .desktop {
-  grid-area: desk; width: 100%; height: auto; border-radius: clamp(8px, 1.4vw, 18px);
+  grid-area: desk; width: 100%; height: auto;
+}
+.gallery .desktop .screens {
+  border-radius: clamp(8px, 1.4vw, 18px);
   box-shadow: var(--shadow-win); outline: 1px solid #ffffff28; outline-offset: -1px;
 }
+.gallery .desktop .screens > *, .gallery .desktop .screen img { border-radius: inherit; }
 .gallery .device { grid-area: phone; width: 100%; min-width: 0; }
 .work .frame {
   position: relative; padding: 3.7%; border-radius: 16.4% / 7.85%;
@@ -271,18 +275,98 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
   position: relative; aspect-ratio: 402 / 874; border-radius: 13.75% / 6.32%; overflow: hidden;
   background: #080416;
 }
-.gallery .screens {
-  display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
-  overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-user-select: none;
-  user-select: none; cursor: grab; outline: none;
+/* A deck belongs to one display. On touch screens its controls occupy a row of their own. */
+.deck {
+  min-width: 0; position: relative; container-type: inline-size;
+  --strip-size: 1.35; --strip-hover: 22%; --arrow-weight: 4.25; --arrow-inset: 8%;
 }
-.gallery .screens::-webkit-scrollbar { display: none; }
-.gallery .screens:active { cursor: grabbing; }
-.gallery .screens > * {
-  width: 100%; height: 100%; flex: 0 0 100%; min-width: 0; scroll-snap-align: start;
-  scroll-snap-stop: always;
+.deck .screens {
+  display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  -webkit-user-select: none; user-select: none; cursor: grab;
 }
-.gallery .screens img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.deck .screens::-webkit-scrollbar { display: none; }
+.deck .screens:active { cursor: grabbing; }
+.deck .screens > * {
+  display: block; width: 100%; height: 100%; min-width: 0; flex: 0 0 100%;
+  scroll-snap-align: start; scroll-snap-stop: always;
+}
+.deck .screens img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.deck.desktop .screens { height: auto; aspect-ratio: 1422 / 921; }
+.deck.desktop .screens:focus-visible, .deck .screens:has(:focus-visible),
+.deck:has(.screens:focus-visible) .frame { outline: 3px solid var(--accent); outline-offset: 3px; }
+.deck .glass .screens { outline: none; }
+.deck .slide-nav {
+  display: flex; justify-content: center; align-items: center; gap: 12px;
+  margin-top: 12px; line-height: 1; color: var(--fg); font: 500 14px/1.4 var(--sans);
+}
+.slide-nav .count { display: flex; gap: 8px; align-items: center; font-variant-numeric: tabular-nums; }
+.slide-nav .count i { width: 14px; height: 1px; background: var(--fg-muted); }
+.slide-nav .count span:last-child { color: var(--fg-muted); }
+.slide-nav button {
+  color: var(--fg); display: grid; place-items: center; width: 44px; height: 44px;
+  flex: none; background: transparent; border: 0; padding: 0; border-radius: 50%;
+}
+.slide-nav .lens {
+  display: grid; place-items: center; background: var(--soft); border-radius: 50%;
+  width: 40px; height: 40px; transition: transform .16s var(--ease);
+}
+.slide-nav .next .lens { color: white; background: var(--brand); }
+.slide-nav svg { stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
+.slide-nav button:active .lens { transform: scale(.92); }
+@container (max-width: 191px) {
+  .deck .slide-nav { gap: 5px; }
+  .slide-nav .count i { width: 6px; }
+  .slide-nav .count { gap: 4px; }
+}
+@container (max-width: 157px) {
+  .slide-nav .count { position: absolute; opacity: 0; pointer-events: none; }
+  .deck .slide-nav { gap: 10px; }
+}
+
+/* On desktop both edges are buttons. Keep the phone bezel and window title clear. */
+.deck .point { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .deck .slide-nav {
+    position: absolute; inset: 0; gap: 0; margin: 0; overflow: hidden;
+    justify-content: space-between; pointer-events: none; opacity: 0;
+    transition: opacity .22s ease; z-index: 2;
+  }
+  .desktop.deck .slide-nav { border-radius: clamp(8px, 1.4vw, 18px); }
+  .deck.wc .slide-nav {
+    inset: auto 1px 1px; aspect-ratio: 1500 / 950;
+    border-radius: 0 0 calc(3.19cqw - 1px) calc(3.19cqw - 1px);
+  }
+  .deck:is(.device, .solo) .slide-nav { inset: 3.7cqw; border-radius: 13.75% / 6.32%; }
+  .polishpoint .device .slide-nav { border-radius: 10% / 4.6%; }
+  .deck .slide-nav .count { position: absolute; opacity: 0; pointer-events: none; }
+  .deck.is-active .slide-nav, .deck:has(:focus-visible) .slide-nav { opacity: 1; }
+  .deck.is-active .slide-nav button, .deck:has(:focus-visible) .slide-nav button { pointer-events: auto; }
+  .deck .slide-nav button {
+    --arrow-ink: white;
+    width: calc(clamp(48px, 8.5cqw, 72px) * var(--strip-size)); height: 100%; border-radius: 0;
+    background: rgb(0 0 0 / 8%); transition: background-color .16s ease;
+  }
+  .deck .slide-nav button:is(:hover, :focus-visible) { background: rgb(0 0 0 / var(--strip-hover)); }
+  .deck .slide-nav .lens {
+    color: var(--arrow-ink); width: clamp(30px, 6cqw, 44px); height: auto; background: none;
+    position: relative; opacity: .66; border-radius: 0;
+  }
+  .deck:has([data-ink="dark"]) .slide-nav button, .deck:has([data-ink="split"]) .next { --arrow-ink: #100f22; }
+  .deck .slide-nav .lens > svg { display: none; }
+  .deck .slide-nav .lens .point {
+    display: block; width: 100%; height: auto; stroke-width: var(--arrow-weight); stroke: currentColor;
+    filter: drop-shadow(0 1px 1.6px #04041961);
+  }
+  .deck .prev .lens { left: var(--arrow-inset); }
+  .deck .next .lens { right: var(--arrow-inset); }
+  .deck .prev .point { transform: scaleX(-1); }
+  .deck .slide-nav button:focus-visible { outline: none; }
+  .deck .slide-nav button:focus-visible .lens { opacity: 1; outline: 2px solid var(--arrow-ink); outline-offset: -2px; }
+  .deck:is(.device, .solo) .slide-nav button { width: max(44px, min(36%, clamp(44px, 19cqw, 54px) * var(--strip-size))); }
+  .deck:is(.device, .solo) .slide-nav .lens { width: clamp(23px, 14cqw, 34px); }
+}
+
 .forge .island, .forge .indicator {
   position: absolute; background: black; border-radius: 999px; pointer-events: none;
 }
@@ -293,7 +377,7 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
   outline: 1px solid #14121a;
 }
 .forge .indicator { bottom: 1.14%; left: 33.5%; width: 33%; height: 0.55%; background: #fffd; }
-.gallery .frame:has(:focus-visible), .gallery .controls button:focus-visible {
+.gallery .frame:has(:focus-visible) {
   outline: 3px solid var(--accent); outline-offset: 4px;
 }
 .gallery .story { grid-area: story; }
@@ -308,42 +392,14 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
 .gallery .scene { grid-area: 1 / 1; min-width: 0; transition: opacity 0.21s var(--ease), visibility 0.21s; }
 .gallery .scene[aria-hidden='true'] { opacity: 0; visibility: hidden; pointer-events: none; }
 .gallery .scene p { margin-top: 5px; max-width: 46rem; text-wrap: pretty; font-size: 1rem; line-height: 1.58; }
-.gallery .controls { grid-area: buttons; justify-content: center; gap: clamp(10px, 1.45vw, 20px); }
-.gallery .position {
-  gap: 9px; font-size: max(0.875rem, 14px); line-height: 1.6; color: var(--fg-3);
-  font-variant-numeric: tabular-nums; font-weight: 600;
-}
-.gallery .position span:not(.sr) { width: 2.3ch; text-align: center; }
-.gallery .index { color: var(--fg); font-weight: 700; }
-.gallery .position i { height: 1px; width: 22px; background: var(--accent); }
-.gallery .controls button {
-  cursor: pointer; display: grid; place-items: center; flex: none; width: 50px; height: 50px;
-  border: 1px solid transparent; border-radius: 14px; padding: 0; background: var(--soft); color: var(--fg);
-  transition: background-color 0.18s, color 0.18s, transform 0.16s var(--ease);
-  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
-}
-.gallery .controls button svg {
-  fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
-}
-.gallery .controls .next { color: #fff; background: var(--brand); border-color: var(--fg); }
-@media (hover: hover) {
-  .gallery .controls button:hover { color: var(--bg); background: var(--accent); border-color: var(--accent); }
-}
-.gallery .controls button:active { transform: scale(0.95); }
 .gallery .details {
   justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; color: var(--fg-3);
   font-size: max(0.875rem, 14px); font-weight: 400; margin-top: clamp(22px, 2.5vw, 32px); padding-top: 17px;
   border-top: 1px solid var(--line);
 }
 .gallery .details b { padding: 0 0.28em; color: var(--accent); }
-@media (max-width: 1040px) {
-  .gallery .controls { gap: 10px; }
-  .gallery .position { gap: 6px; }
-  .gallery .position i { width: 14px; }
-}
 @media (max-width: 960px) {
   .work { --desktop-ratio: 2.92; --screen-gap: 24px; }
-  .gallery .controls button { width: 44px; height: 44px; }
   .gallery .pitch, .gallery .scene p { font-size: 0.9375rem; }
   .gallery .pitch strong { font-size: 1.0625rem; }
 }
@@ -358,11 +414,10 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
   .gallery .pitch strong { display: inline; margin-right: 4px; }
   .gallery .pitch p { display: inline; }
   .gallery .showcase {
-    grid-template-areas: 'desk desk' 'story phone' 'buttons phone'; grid-template-rows: auto 1fr auto;
+    grid-template-areas: 'desk desk' 'story phone'; grid-template-rows: auto auto;
     gap: 20px 24px; align-items: start;
   }
   .gallery .story { align-self: center; }
-  .gallery .controls { justify-content: flex-start; gap: 20px; align-self: start; }
   .gallery .details { margin-top: 24px; }
 }
 @media (max-width: 575px) {
@@ -378,7 +433,6 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
   .gallery .overline::before { width: 17px; }
   .gallery h4 { font-size: 1.34rem; text-wrap: balance; }
   .gallery .scene p { font-size: 0.9375rem; line-height: 1.5; margin-top: 8px; }
-  .gallery .controls { justify-content: space-between; gap: 4px; max-width: 194px; width: 100%; }
   .gallery .details { margin-top: 22px; gap: 3px; padding-top: 14px; }
   .gallery .details b { padding: 0 0.12em; }
 }
@@ -386,31 +440,26 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
   .piece:has(.solo) .piece-text, .piece:has(.solo) .go { font-size: 0.875rem; }
   .piece:has(.solo) h3 { font-size: 1.47rem; }
   .gallery .showcase { gap: 13px; }
-  .gallery .position { gap: 3px; }
-  .gallery .position i { width: 7px; }
   .gallery .scene p, .gallery .pitch { font-size: 0.875rem; }
   .gallery .pitch strong { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gallery .scene, .gallery .controls button { transition: none; }
+  .gallery .scene, .deck .slide-nav, .deck .slide-nav .lens, .deck .slide-nav button { transition: none; }
 }
 
-/* PolishPoint pairs one office record with the customer's view of that visit. */
-.polishpoint .desktop, .polishpoint .screen {
+/* Both PolishPoint galleries can be enlarged in place. */
+.polishpoint .screen {
   appearance: none; padding: 0; border: 0; display: block; min-width: 0; background: transparent;
   cursor: zoom-in; -webkit-tap-highlight-color: transparent;
 }
-.polishpoint .desktop img { width: 100%; height: auto; border-radius: inherit; pointer-events: none; }
 .polishpoint .glass { border-radius: 10% / 4.6%; background: var(--card); }
 .polishpoint .screen:focus { outline: none; }
 
-/* Focus is drawn on the phone frame. */
-.polishpoint .desktop:focus-visible, .polishpoint .go:focus-visible {
+.polishpoint .go:focus-visible {
   outline: 3px solid var(--accent); outline-offset: 4px;
 }
 .polishpoint [aria-expanded='true'] { cursor: zoom-out; }
 .polishpoint .scene[aria-hidden='true'] { transition: none; }
-.polishpoint .controls { min-width: 0; }
 .polishpoint .details { padding-top: 12px; }
 .polishpoint .try { display: flex; gap: 20px; align-items: center; }
 .polishpoint .details .go {
@@ -421,14 +470,11 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
 .polishpoint .showcase[data-large] {
   display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px;
 }
-.polishpoint [data-large='desktop'] :is(.device, .story, .controls), .polishpoint [data-large='phone'] .desktop {
+.polishpoint [data-large='desktop'] :is(.device, .story), .polishpoint [data-large='phone'] .desktop {
   display: none;
 }
 .polishpoint [data-large='phone'] .device {
   max-width: 402px; max-width: clamp(252px, calc((100svh - 112px) * 0.47), 402px);
-}
-.polishpoint [data-large='phone'] .controls {
-  order: 1; align-self: center; justify-content: center; gap: 16px; max-width: 100%;
 }
 .polishpoint [data-large='phone'] .story { order: 2; max-width: 42rem; text-align: center; }
 .polishpoint [data-large='phone'] .overline { justify-content: center; }
@@ -439,34 +485,28 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
   .polishpoint .details .go { font-size: 0.9375rem; }
 }
 @media (max-width: 355px) {
-  .gallery .overline::before, .gallery .position i { display: none; }
-  .gallery .position .index::after { content: '·'; padding-left: 2px; }
-  .gallery .position .index:not(.sr) { width: auto; }
+  .gallery .overline::before { display: none; }
   .gallery .overline { letter-spacing: 0.04em; }
 }
 
-/* GLD has no desktop picture: its caption and arrows sit beside the phone, drawn in toward it. */
+/* GLD pairs a phone with its caption. */
 .gld .showcase {
-  grid-template-areas: ". phone" "story phone" "buttons phone" ". phone";
-  grid-template-rows: 1fr auto auto 1fr; row-gap: 26px;
+  grid-template-areas: "story phone";
+  grid-template-rows: auto;
   grid-template-columns: minmax(0, 36rem) var(--phone-width); justify-content: center; column-gap: clamp(40px, 8vw, 110px);
 }
-.gld .story { align-self: end; }
-.gld .controls { justify-content: flex-start; align-self: start; }
 .gld .scene p { max-width: 34rem; }
 @media (max-width: 790px) {
   .gld .showcase {
-    grid-template-areas: "story phone" "buttons phone"; grid-template-rows: 1fr auto;
     grid-template-columns: minmax(0, 1fr) var(--phone-width); column-gap: 24px;
   }
-  .gld .story { align-self: center; }
 }
 
 @media (max-width: 920px) {
   .piece, .piece:nth-child(even) { grid-template-columns: 1fr; }
   .piece:nth-child(even) .piece-text { order: 0; }
 }
-.win.shot img { width: 100%; height: auto; display: block; background: var(--card-2); border-radius: 0 0 1em 1em; }
+.deck .win.shot .screens { height: auto; aspect-ratio: 1500 / 950; background: var(--card-2); }
 .work .piece-text h3, .work .gallery :is(h3, h4) {
   color: var(--fg); letter-spacing: -0.042em; line-height: 1.2; font-weight: 600;
 }
@@ -476,7 +516,6 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
 .work .piece-text .go, .work .details a { color: var(--accent); font-weight: 500; }
 .work .piece-text .go.none { color: var(--fg-muted); }
 .work .go:hover { color: var(--fg); }
-.gallery .controls button:hover { background: var(--accent); color: var(--bg); }
 .gallery .overline { font-weight: 500; letter-spacing: 0.09em; }
 .work .piece + .piece { padding-top: clamp(44px, 6vw, 90px); border-top: 1px solid var(--line); }
 #work .gallery .showcase { scroll-margin-top: 12px; }
@@ -585,7 +624,6 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
   .work .piece-text h3 { font-size: clamp(26px, 7vw, 36px); }
   .work .piece:has(.solo) h3 { font-size: clamp(22px, 6.15vw, 32px); }
   .work .piece:has(.solo) .piece-text { overflow-wrap: break-word; }
-  .gallery .controls button { border-radius: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

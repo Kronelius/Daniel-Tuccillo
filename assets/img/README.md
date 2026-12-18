@@ -12,13 +12,15 @@ five dashboard tiles across. Leave the rest of the list below the fold. The [lay
 sizes Clean Corner, Concordia Floors and LeadStart for their 1200-pixel windows so controls appear
 at the same scale on desktop. Narrow screens give each desktop capture a full row.
 
-The [Forge dashboard](forge/desktop.webp) uses the base Forge theme in dark mode. Keep the space
+The Forge [dashboard](forge/desktop.webp), [Sessions](forge/sessions-desktop.webp) and [Work](forge/work-desktop.webp)
+use the base Forge theme in dark mode. Keep the space
 theme on all five [phone screens](forge/), each 804 × 1748 pixels. Keep the Repos view at the same
 scale as the other screens, even when more projects appear below the fold. Use the current GLD mark,
 Classic Super Clippy, and no Focus selections. The Repos capture uses an idle list without status badges.
 
 The [PolishPoint images](polishpoint/) show a single sample visit to Flagler Townhomes in the offline
-demo. The 2844 × 1842 office record includes all five clock entries. The 804 × 1748 customer screens
+demo. The 2844 × 1842 office record includes all five clock entries. The [schedule](polishpoint/schedule.webp)
+and [dashboard](polishpoint/dashboard.webp) use the same size. The 804 × 1748 customer screens
 show the same crew's arrival, checkout and completed checklist. Capture both at 402 × 874 at double
 resolution and keep the demo banners out of the captures.
 
@@ -31,8 +33,16 @@ card's top, Travel Mode (the plane button beside + Add on Today) and Profile's G
 emulate Google, so that capture comes from a scratch copy of GLD whose sandbox answers Connected as
 sam.rivera@gmail.com, with Tasks and Calendar on.
 
-[ReciFeast’s planner](shots/reci-phone.webp) uses the same 402 × 874 phone frame as the galleries. Fit each
-screenshot inside the frame at its original aspect ratio.
+ReciFeast’s [planner](shots/reci-phone.webp) and [recipe feed](shots/reci-recipes.webp) use the same
+402 × 874 phone frame as the other galleries. Preserve the original aspect ratio.
+
+The [desktop windows](shots/) use 1500 × 950 images from a 1200 × 760 viewport. Clean Corner shows the
+hub, inspections and checklist. Concordia Floors shows the app, quotes and calendar. LeadStart shows the
+overview, planner and inbox.
+
+Check the edges of each screenshot where the desktop arrows appear. The arrows default to white over
+dark backgrounds. On the `.screens` element, use `data-ink="dark"` for two light edges or
+`data-ink="split"` for a dark sidebar and a light right edge.
 
 ## App styling
 

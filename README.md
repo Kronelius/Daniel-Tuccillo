@@ -15,8 +15,8 @@ assets/css/styles.css   Design tokens in :root at the top
 assets/js/main.js       Mobile navigation, scrolling header and project galleries
 assets/fonts/           Poppins Latin weights 400 to 700 and the SIL Open Font License
 assets/img/magnificence/ Forge sky artwork for desktop and phone
-assets/img/forge/       Forge icon, desktop dashboard and five phone screenshots
-assets/img/polishpoint/ PolishPoint icon, office record, customer timeline and checklist
+assets/img/forge/       Forge icon, three desktop and five phone screenshots
+assets/img/polishpoint/ PolishPoint icon, three office and two customer screenshots
 assets/img/gld/         GLD icon and six phone screenshots
 assets/img/shots/       ReciFeast and the other desktop captures
 assets/img/             og-image.jpg for shared links
@@ -30,20 +30,22 @@ Concordia Floors, ReciFeast, LeadStart), How I work, What I do, Now and About, C
 
 ## Editing
 
-- **Forge in Selected work** pairs one dashboard capture with a phone carousel. Keep the images in
-  [the phone strip](index.html#forge) and their captions in the same order. All five phone captures use
-  the same 402 × 874 viewport at double resolution. The arrow buttons cycle through them. A swipe,
-  drag, wheel gesture or arrow key also changes screens.
-- **[PolishPoint in Selected work](index.html#polishpoint)** pairs the office time entries with the
-  customer's timeline and checklist for the same visit. Tap either screen to enlarge it, then tap
-  again or press Escape to return. Both galleries share their layout and controls. Each keeps its
-  own place.
-- **[GLD in Selected work](index.html#gld)** is a gallery with no desktop picture: six phone screens (Today, a
-  habit's month, Workouts, the coach, Travel Mode and the Google connection) with the caption and arrows beside
-  the phone. It shares the galleries' controls.
-- **Screenshot sizing** follows the [capture guide](assets/img/README.md#selected-work). ReciFeast
-  shares the galleries’ phone frame. Clean Corner, Concordia Floors and LeadStart use a `.win.shot`
-  window. Keep the source viewport width in mind when replacing a capture.
+- **Galleries** use one `.deck` per display. Keep the screenshots in its `.screens` element, give
+  each strip a unique ID and label, and put any phone captions in the same order. The script adds
+  the controls and counts the slides. Each display keeps its place independently.
+- **Desktop navigation** appears inside a display when the pointer moves over it. Click anywhere in
+  either shaded strip. The strips fade when the pointer leaves or rests for two seconds. Keyboard
+  focus keeps the controls visible. On touchscreens, swipe or tap the arrows below each display.
+  You can also drag, use the arrow keys, or scroll through a phone with the mouse wheel.
+- **[Forge](index.html#forge)** pairs the dashboard, Sessions and Work with five phone screens.
+- **[PolishPoint](index.html#polishpoint)** shows the office record, schedule and dashboard alongside
+  the customer’s timeline and checklist. Tap the middle of either display to enlarge it. Tap again
+  or press Escape to return. Both enlarged displays retain their own navigation.
+- **[GLD](index.html#gld)** pairs the caption with six phone screens covering Today, a habit’s month,
+  Workouts, the coach, Travel Mode and the Google connection.
+- **ReciFeast** shows two phone screens. **Clean Corner**, **Concordia Floors** and **LeadStart** each
+  have three desktop screenshots. See the [capture guide](assets/img/README.md#selected-work) for
+  viewport sizes and arrow colors.
 - **A piece's link** is the `.go` line in its text. Pieces with no public link say so in a `.go.none` line.
 - **Now** is `#about`'s left column. Keep it fresh, and update its "Updated" line.
 - **Contact** is an email button. There is no form to set up.

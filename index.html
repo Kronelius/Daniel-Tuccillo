@@ -64,13 +64,19 @@
               </div>
             </header>
 
-            <div class="showcase" role="group" aria-roledescription="carousel" aria-label="Forge on my phone">
-              <img class="desktop" src="assets/img/forge/desktop.webp" loading="lazy" alt="The Forge dashboard on my Mac. Five sessions are in progress. The booking form is in review." width="2844" height="1842" draggable="false">
+            <div class="showcase">
+              <div class="desktop deck">
+                <div class="screens" id="forge-desktop-screens" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Forge desktop">
+                  <img aria-hidden="false" src="assets/img/forge/desktop.webp" loading="lazy" alt="The Forge dashboard on my Mac. Five sessions are in progress. The booking form is in review." width="2844" height="1842" draggable="false">
+                  <img aria-hidden="true" loading="lazy" src="assets/img/forge/sessions-desktop.webp" width="2844" height="1842" draggable="false" alt="The Sessions view groups work in progress and work ready for review.">
+                  <img aria-hidden="true" loading="lazy" src="assets/img/forge/work-desktop.webp" width="2844" height="1842" draggable="false" alt="The Work view shows assignments and the next items in the queue.">
+                </div>
+              </div>
 
-              <div class="device">
+              <div class="device deck">
                 <div class="frame">
                   <div class="glass">
-                    <div class="screens" id="forge-screens" tabindex="0" role="group" aria-label="Phone screens. Swipe or use the left and right arrows.">
+                    <div class="screens" id="forge-screens" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Forge phone">
                       <img src="assets/img/forge/overview.webp" fetchpriority="low" aria-hidden="false" alt="The phone Overview shows four items for today, three unread messages, and a raised hand on Work." width="804" height="1748" draggable="false">
                       <img src="assets/img/forge/call.webp" fetchpriority="low" aria-hidden="true" alt="Super Clippy answers a voice call and says the booking form is ready for review." width="804" height="1748" draggable="false">
                       <img src="assets/img/forge/panel.webp" fetchpriority="low" aria-hidden="true" alt="Super Clippy’s panel shows the booking form waiting on me while Forge writes follow-ups." width="804" height="1748" draggable="false">
@@ -108,16 +114,6 @@
                   </section>
                 </div>
               </div>
-
-              <div class="controls">
-                <button type="button" class="prev" aria-label="Previous phone screen" aria-controls="forge-screens">
-                  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-                </button>
-                <div class="position"><span class="index">01</span><i aria-hidden="true"></i><span class="sr"> of </span><span>05</span></div>
-                <button type="button" class="next" aria-label="Next phone screen" aria-controls="forge-screens">
-                  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-                </button>
-              </div>
             </div>
 
             <footer class="details">
@@ -138,14 +134,24 @@
                 <p>I built PolishPoint so the office can check a crew’s hours and the customer can see what got done.</p>
               </div>
             </header>
-            <div class="showcase" role="group" aria-roledescription="carousel" aria-label="One cleaning visit in PolishPoint">
-              <button class="desktop" type="button" aria-expanded="false" aria-label="Enlarge the office record">
-                <img loading="lazy" src="assets/img/polishpoint/office.webp" width="2844" height="1842" draggable="false" alt="The office record for Flagler Townhomes shows five crew members and their hours, including 1 hour and 25 minutes for Luis Ferrer.">
-              </button>
-              <div class="device">
+            <div class="showcase">
+              <div class="desktop deck">
+                <div class="screens" id="polishpoint-desktop-screens" data-ink="split" role="group" aria-roledescription="carousel" aria-label="PolishPoint office">
+                  <button type="button" class="screen" aria-expanded="false" aria-hidden="false" aria-label="Enlarge the office record">
+                    <img loading="lazy" src="assets/img/polishpoint/office.webp" width="2844" height="1842" draggable="false" alt="The office record for Flagler Townhomes shows five crew members and their hours, including 1 hour and 25 minutes for Luis Ferrer.">
+                  </button>
+                  <button type="button" class="screen" aria-expanded="false" aria-hidden="true" aria-label="Enlarge the crew schedule" tabindex="-1">
+                    <img loading="lazy" src="assets/img/polishpoint/schedule.webp" width="2844" height="1842" draggable="false" alt="The office schedule shows which crews are assigned to each visit.">
+                  </button>
+                  <button type="button" class="screen" aria-expanded="false" aria-hidden="true" aria-label="Enlarge the operations dashboard" tabindex="-1">
+                    <img loading="lazy" src="assets/img/polishpoint/dashboard.webp" width="2844" height="1842" draggable="false" alt="The PolishPoint dashboard summarizes cleaning operations.">
+                  </button>
+                </div>
+              </div>
+              <div class="device deck">
                 <div class="frame">
                   <div class="glass">
-                    <div class="screens" id="polishpoint-screens" role="group" aria-label="Customer view. Swipe or use the left and right arrows.">
+                    <div class="screens" id="polishpoint-screens" data-ink="dark" role="group" aria-roledescription="carousel" aria-label="PolishPoint customer view">
                       <button type="button" class="screen" aria-expanded="false" aria-hidden="false" aria-label="Enlarge the customer’s visit timeline">
                         <img loading="lazy" src="assets/img/polishpoint/visit.webp" width="804" height="1748" draggable="false" alt="The customer sees the crew’s check-in, completed checklist, checkout and before and after photos for Flagler Townhomes.">
                       </button>
@@ -169,15 +175,6 @@
                   </section>
                 </div>
               </div>
-              <div class="controls">
-                <button type="button" class="prev" aria-label="Previous phone screen" aria-controls="polishpoint-screens">
-                  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-                </button>
-                <div class="position"><span class="index">01</span><i aria-hidden="true"></i><span class="sr"> of </span><span>02</span></div>
-                <button type="button" class="next" aria-label="Next phone screen" aria-controls="polishpoint-screens">
-                  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-                </button>
-              </div>
             </div>
 
             <footer class="details">
@@ -199,11 +196,11 @@
               </div>
             </header>
 
-            <div class="showcase" role="group" aria-roledescription="carousel" aria-label="GLD on my phone">
-              <div class="device">
+            <div class="showcase">
+              <div class="device deck">
                 <div class="frame">
                   <div class="glass">
-                    <div class="screens" id="gld-screens" tabindex="0" role="group" aria-label="Phone screens. Swipe or use the left and right arrows.">
+                    <div class="screens" id="gld-screens" tabindex="0" role="group" aria-roledescription="carousel" aria-label="GLD phone">
                       <img src="assets/img/gld/today.webp" loading="lazy" aria-hidden="false" alt="GLD’s Today screen. Sam’s habits are at 54% against Maya’s 45%, with a 52-day streak, and the coach offers a reminder for Deep-work block." width="804" height="1748" draggable="false">
                       <img src="assets/img/gld/habit.webp" loading="lazy" aria-hidden="true" alt="Spanish lessons for December on a month calendar: 10 of 16 days kept, 6 missed and a best run of 4." width="804" height="1748" draggable="false">
                       <img src="assets/img/gld/workouts.webp" loading="lazy" aria-hidden="true" alt="The Workouts screen. Cardio is up next today, with a last row time of 19:50, then rest, Push, Pull, Legs and rest." width="804" height="1748" draggable="false">
@@ -244,16 +241,6 @@
                   </section>
                 </div>
               </div>
-
-              <div class="controls">
-                <button type="button" class="prev" aria-label="Previous phone screen" aria-controls="gld-screens">
-                  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-                </button>
-                <div class="position"><span class="index">01</span><i aria-hidden="true"></i><span class="sr"> of </span><span>06</span></div>
-                <button type="button" class="next" aria-label="Next phone screen" aria-controls="gld-screens">
-                  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-                </button>
-              </div>
             </div>
 
             <footer class="details">
@@ -272,9 +259,13 @@
               <p class="stack"><span>Checklists</span><span>Inspections</span><span>Alerts</span><span>Hub</span></p>
               <span class="go none">Client build</span>
             </div>
-            <div class="piece-art"><div class="wc"><div class="win shot">
-              <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>Hub</b><small>Clean Corner</small></div>
-              <img src="assets/img/shots/cleancorner.webp" width="1500" height="950" loading="lazy" decoding="async" alt="The Clean Corner hub on sample data." />
+            <div class="piece-art"><div class="wc deck"><div class="win shot">
+              <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>Clean Corner</b></div>
+              <div class="screens" id="cleancorner-screens" data-ink="split" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Clean Corner desktop">
+                <img aria-hidden="false" draggable="false" src="assets/img/shots/cleancorner.webp" width="1500" height="950" loading="lazy" decoding="async" alt="The Clean Corner hub on sample data." />
+                <img aria-hidden="true" loading="lazy" src="assets/img/shots/cleancorner-inspections.webp" width="1500" height="950" draggable="false" alt="The quality overview groups inspection results by location.">
+                <img aria-hidden="true" loading="lazy" src="assets/img/shots/cleancorner-checklist.webp" width="1500" height="950" draggable="false" alt="The Full Clean checklist shows the work required at a site.">
+              </div>
             </div></div></div>
           </article>
 
@@ -288,9 +279,13 @@
               <p class="stack"><span>CRM</span><span>Quoting</span><span>Orders</span><span>Automation</span></p>
               <span class="go none">Client build</span>
             </div>
-            <div class="piece-art"><div class="wc"><div class="win shot">
+            <div class="piece-art"><div class="wc deck"><div class="win shot">
               <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>Concordia</b><small>Floors</small></div>
-              <img src="assets/img/shots/concordia.webp" width="1500" height="950" loading="lazy" decoding="async" alt="The Concordia Floors app on sample data." />
+              <div class="screens" id="concordia-screens" data-ink="dark" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Concordia Floors desktop">
+                <img aria-hidden="false" draggable="false" src="assets/img/shots/concordia.webp" width="1500" height="950" loading="lazy" decoding="async" alt="The Concordia Floors app on sample data." />
+                <img aria-hidden="true" loading="lazy" src="assets/img/shots/concordia-quotes.webp" width="1500" height="950" draggable="false" alt="The quotes list shows customer estimates and their status.">
+                <img aria-hidden="true" loading="lazy" src="assets/img/shots/concordia-calendar.webp" width="1500" height="950" draggable="false" alt="The weekly calendar shows upcoming flooring installations.">
+              </div>
             </div></div></div>
           </article>
 
@@ -305,9 +300,12 @@
               <a class="go" href="https://recifeast.com" target="_blank" rel="noopener">Visit recifeast.com &rarr;</a>
             </div>
             <div class="piece-art">
-              <figure class="solo">
+              <figure class="solo deck">
                 <div class="frame"><div class="glass">
-                  <img src="assets/img/shots/reci-phone.webp" width="804" height="1747" loading="lazy" decoding="async" alt="ReciFeast’s weekly meal planner with sample meals.">
+                  <div class="screens" id="recifeast-screens" data-ink="dark" tabindex="0" role="group" aria-roledescription="carousel" aria-label="ReciFeast phone">
+                    <img aria-hidden="false" draggable="false" src="assets/img/shots/reci-phone.webp" width="804" height="1747" loading="lazy" decoding="async" alt="ReciFeast’s weekly meal planner with sample meals.">
+                    <img aria-hidden="true" loading="lazy" src="assets/img/shots/reci-recipes.webp" width="804" height="1747" draggable="false" alt="ReciFeast’s recipe feed shows meals to save for the weekly plan.">
+                  </div>
                 </div></div>
               </figure>
             </div>
@@ -323,9 +321,13 @@
               <p class="stack"><span>Cold email</span><span>Lead gen</span><span>Next.js</span><span>Supabase</span></p>
               <a class="go" href="https://www.leadstart.io" target="_blank" rel="noopener">Visit leadstart.io &rarr;</a>
             </div>
-            <div class="piece-art"><div class="wc"><div class="win shot">
-              <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>LeadStart</b><small>Replies</small></div>
-              <img src="assets/img/shots/leadstart.webp" width="1500" height="950" loading="lazy" decoding="async" alt="The LeadStart app on sample data." />
+            <div class="piece-art"><div class="wc deck"><div class="win shot">
+              <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>LeadStart</b></div>
+              <div class="screens" id="leadstart-screens" data-ink="split" tabindex="0" role="group" aria-roledescription="carousel" aria-label="LeadStart desktop">
+                <img aria-hidden="false" draggable="false" src="assets/img/shots/leadstart.webp" width="1500" height="950" loading="lazy" decoding="async" alt="The LeadStart app on sample data." />
+                <img aria-hidden="true" loading="lazy" src="assets/img/shots/leadstart-planner.webp" width="1500" height="950" draggable="false" alt="The planner shows outreach scheduled for the week.">
+                <img aria-hidden="true" loading="lazy" src="assets/img/shots/leadstart-replies.webp" width="1500" height="950" draggable="false" alt="The inbox groups replies by interest and shows which need review.">
+              </div>
             </div></div></div>
           </article>
 

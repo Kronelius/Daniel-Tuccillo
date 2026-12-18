@@ -39,19 +39,62 @@
   onScrollHeader();
 })();
 
-// Each project keeps its own selected screen, captions and input state.
-document.querySelectorAll('.gallery .showcase').forEach(function (showcase) {
+// Each display owns its own navigation, even in a project with two galleries.
+document.querySelectorAll('.deck').forEach(function (deck) {
   'use strict';
-  const track = showcase.querySelector('.screens');
+  const track = deck.querySelector('.screens');
   const shots = [...track.children];
-  const desktop = showcase.querySelector('button.desktop');
-  const scenes = showcase.querySelectorAll('.scene');
-  const index = showcase.querySelector('.index');
+  if (shots.length < 2) return;
+  const showcase = deck.closest('.showcase');
+  const isPhone = !!deck.querySelector('.glass');
+  const kind = isPhone ? 'phone' : 'desktop';
+  const scenes = isPhone && showcase ? showcase.querySelectorAll('.scene') : [];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = n => Math.max(0, Math.min(shots.length - 1, n));
   const width = () => shots[0].getBoundingClientRect().width;
   const number = n => String(n).padStart(2, '0');
-  showcase.querySelector('.position span:last-child').textContent = number(shots.length);
+
+  function arrow(next) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = next ? 'next' : 'prev';
+    button.setAttribute('aria-controls', track.id);
+    button.setAttribute('aria-label', (next ? 'Next ' : 'Previous ') + kind + ' screen');
+    button.innerHTML = '<span class="lens"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24">'
+      + '<path d="' + (next ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7') + '"/></svg>'
+      + '<svg aria-hidden="true" class="point" viewBox="0 0 44 64"><path d="M13 4 30 32 13 60"/></svg></span>';
+    button.addEventListener('click', () => step(next ? 1 : -1));
+    return button;
+  }
+
+  const nav = document.createElement('div');
+  nav.className = 'slide-nav';
+  const count = document.createElement('div');
+  count.className = 'count';
+  count.setAttribute('aria-live', 'polite');
+  count.setAttribute('aria-atomic', 'true');
+  count.innerHTML = '<span class="index">01</span><i aria-hidden="true"></i><span class="sr"> of </span><span>'
+    + number(shots.length) + '</span>';
+  const index = count.firstElementChild;
+  nav.append(arrow(false), count, arrow(true));
+  deck.append(nav);
+
+  // Start the idle clock again only on a real pointer movement, including over an arrow.
+  let idle;
+  function hideArrows() {
+    clearTimeout(idle);
+    deck.classList.remove('is-active');
+  }
+  function revealArrows(event) {
+    if (event.pointerType === 'touch') return;
+    clearTimeout(idle);
+    deck.classList.add('is-active');
+    idle = setTimeout(hideArrows, 2000);
+  }
+  deck.addEventListener('pointerenter', revealArrows);
+  deck.addEventListener('pointermove', revealArrows);
+  deck.addEventListener('pointerleave', hideArrows);
+  deck.addEventListener('pointercancel', hideArrows);
 
   let current = 0;
   let target = null;
@@ -70,7 +113,7 @@ document.querySelectorAll('.gallery .showcase').forEach(function (showcase) {
     shots.forEach((shot, i) => {
       if (shot.matches('button')) shot.tabIndex = i === n ? 0 : -1;
       shot.setAttribute('aria-hidden', String(i !== n));
-      scenes[i].setAttribute('aria-hidden', String(i !== n));
+      scenes[i]?.setAttribute('aria-hidden', String(i !== n));
     });
     index.textContent = number(n + 1);
   }
@@ -82,7 +125,7 @@ document.querySelectorAll('.gallery .showcase').forEach(function (showcase) {
     show(n);
   }
 
-  // Preserve the selected screen when the phone frame changes size.
+  // Preserve the selected screen when the display changes size.
   let lastWidth = width();
   function resize() {
     const nextWidth = width();
@@ -122,16 +165,13 @@ document.querySelectorAll('.gallery .showcase').forEach(function (showcase) {
     }
   }
   function step(direction) { move((target ?? current) + direction); }
-  showcase.querySelector('.prev').addEventListener('click', () => step(-1));
-  showcase.querySelector('.next').addEventListener('click', () => step(1));
-  showcase.addEventListener('keydown', event => {
+  deck.addEventListener('keydown', event => {
     if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    if (event.key === 'Escape' && showcase.dataset.large) {
-      const active = showcase.dataset.large === 'desktop' ? desktop : shots[current];
+    if (event.key === 'Escape' && showcase?.dataset.large) {
+      const active = shots[current];
       expand(null);
       active.focus({ preventScroll: true });
-    } else if (showcase.dataset.large === 'desktop') return;
-    else if (event.key === 'ArrowRight') step(1);
+    } else if (event.key === 'ArrowRight') step(1);
     else if (event.key === 'ArrowLeft') step(-1);
     else if (event.key === 'Home') move(0);
     else if (event.key === 'End') move(shots.length - 1);
@@ -163,10 +203,10 @@ document.querySelectorAll('.gallery .showcase').forEach(function (showcase) {
   track.addEventListener('pointercancel', finishDrag);
   track.addEventListener('lostpointercapture', finishDrag);
 
-  // One slide per vertical wheel gesture. Let the page scroll past either end.
+  // One phone slide per vertical wheel gesture. Let the page scroll past either end.
   let momentum = 0, lastWheel = 0, locked = false;
   track.addEventListener('wheel', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    if (!isPhone || event.ctrlKey || event.metaKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
     const direction = Math.sign(event.deltaY);
     const now = performance.now();
     if (now - lastWheel > 180 || direction !== Math.sign(momentum)) {
@@ -184,34 +224,29 @@ document.querySelectorAll('.gallery .showcase').forEach(function (showcase) {
     }
   }, { passive: false });
 
-  // Only PolishPoint has buttons for enlarging the screenshots.
-  if (!desktop) return;
-  const buttons = [desktop, ...shots];
-  const labels = buttons.map(button => button.getAttribute('aria-label'));
+  // Only PolishPoint's screens are buttons. The navigation is outside the zoom target.
+  if (!shots[0].matches('button')) return;
+  const labels = shots.map(button => button.getAttribute('aria-label'));
   function expand(mode) {
     if (mode) showcase.dataset.large = mode;
     else delete showcase.dataset.large;
-    buttons.forEach((button, i) => {
-      const enlarged = mode === (button === desktop ? 'desktop' : 'phone');
-      button.setAttribute('aria-expanded', String(enlarged));
-      button.setAttribute('aria-label', enlarged ? 'Return to both screens' : labels[i]);
+    shots.forEach((button, i) => {
+      button.setAttribute('aria-expanded', String(!!mode));
+      button.setAttribute('aria-label', mode ? 'Return to both screens' : labels[i]);
     });
-    if (mode !== 'desktop') snap(current);
+    snap(current);
     const area = mode ? showcase : showcase.closest('article');
     const bounds = area.getBoundingClientRect();
     if (bounds.top < 68 || bounds.bottom > window.innerHeight) {
       area.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'instant' : 'smooth' });
     }
   }
-  desktop.addEventListener('click', () => expand(showcase.dataset.large ? null : 'desktop'));
-
-  // Native swipes cancel the pointer. Mouse drags can still dispatch a click.
   let down;
   track.addEventListener('pointerdown', event => { down = { x: event.clientX, y: event.clientY }; });
   track.addEventListener('pointercancel', () => { down = null; });
   track.addEventListener('click', event => {
     if (event.detail && (!down || Math.hypot(event.clientX - down.x, event.clientY - down.y) > 6)) return;
     down = null;
-    expand(showcase.dataset.large ? null : 'phone');
+    expand(showcase.dataset.large ? null : kind);
   });
 });
