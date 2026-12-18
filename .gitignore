@@ -1,6 +1,9 @@
 # Local Claude Code preview tooling (keep it out of the published site)
 .claude/
 
+# Forge review drafts and capture sources. Published screenshots live in assets/img/.
+/mockups/
+
 # OS / editor cruft
 .DS_Store
 Thumbs.db
