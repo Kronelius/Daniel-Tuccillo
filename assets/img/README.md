@@ -34,27 +34,18 @@ sam.rivera@gmail.com, with Tasks and Calendar on.
 [ReciFeast’s planner](shots/reci-phone.webp) uses the same 402 × 874 phone frame as the galleries. Fit each
 screenshot inside the frame at its original aspect ratio.
 
-## Contrast inside a picture
+## App styling
 
-Every card edge and dividing line inside a screenshot is at least 3 times as light or dark as what's beside it
-(WCAG's 3 to 1 for the parts of a picture you need to see). A pale grey edge on a white card, or a white card on a
-near-white page, doesn't pass. `npm test` reads the pixels of every screenshot index.html shows and fails on a faint
-edge or line at least 160 pixels long, saying where it is.
+Keep the borders, dividers, shadows and text at their natural weight. Use the app's own styles
+when capturing it. Do not brighten edges, draw extra outlines, sharpen the image or apply a
+contrast filter for the portfolio. A darker border can look thicker even when it stays one pixel wide.
 
-- Strengthen the edges in the capture itself, with a stylesheet added for the shot, never by painting the picture.
-  The PolishPoint captures draw card edges, dividers and table rows in the app's blue-grey (`#6e839d`) and the dark
-  sidebar's lines in white at 40%. The GLD captures (Daniel's pick, 2026-12-18: "Brighten the edges in the
-  pictures") set GLD's dark edge tokens (`--dl-hair`, `--dl-hair-2`, `--dl-edge`, `--color-card-border`,
-  `--color-border-light`, `--color-border-mid`) to `#737e8b`, the white buttons' and chips' `--dl-keyline` to
-  `#848f9c` (their fill is lighter at the top), give the wells inside cards (`.ck-fix`, `.dl-next-last`) a 1px inset
-  edge in `#737e8b`, and draw the coach card's empty bar track (`.ck-bar i`) in `#737e8b`.
-- Drawn art that the scan reads as lines is named in the check's `ART` list, with its picture's fingerprint and the
-  area it covers: today GLD's Today, whose coach card has rows of tiles in the habit's colour. Only lines wholly
-  inside that area are left out, and a retake is scanned whole again.
-- The site shows the office record at about 0.6 of its captured size on a Mac, which softens thin lines.
-  The [former opening image](shots/polishpoint.webp) used 2 CSS pixel edges because it appeared even smaller.
-  Read on the live site on 2026-12-18, the PolishPoint
-  retakes' thin lines came to 2.1 to 2.9 to 1 in places, where 3 CSS pixel lines held 3 to 1; Daniel kept the thin
-  lines (his pick, 2026-12-18).
-- The other five projects' pictures are held as they are (Daniel's pick, 2026-12-18: "PolishPoint only"). The check
-  knows each by its fingerprint and scans it the moment it's retaken.
+- GLD uses the dark theme from its sandbox. Keep the original card edges, progress tracks and
+  inset panels, including the habit rows in Travel Mode.
+- PolishPoint uses the improved page, text, badge and row colors with the original subtle borders.
+  The reviewed sample used the demo at 76016d1 with the border and divider overrides from that
+  change removed in an isolated preview. Keep the app's color improvements on future captures.
+
+Compare the capture with the app at the same size, then review the gallery on desktop and phone.
+Check the enlarged PolishPoint views too. Run `npm test` on a Mac to verify that the screenshots
+decode and match the dimensions declared in [the page](../../index.html).

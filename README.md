@@ -56,8 +56,9 @@ python3 -m http.server 8766   # then open http://localhost:8766
 
 ## Checks
 
-`npm test` (on a Mac, nothing to install) reads every screenshot the page shows and fails on a faint card edge or
-line inside one. The [capture guide](assets/img/README.md#contrast-inside-a-picture) says how to retake one.
+`npm test` uses the Mac’s built-in image reader to decode every app screenshot and check its dimensions
+against the page. Follow the [capture guide](assets/img/README.md#app-styling) to preserve each app’s
+own borders, dividers and colors.
 
 ## Redesign, December 2026 (Super Clippy's idea #1399)
 

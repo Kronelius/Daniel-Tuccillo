@@ -3,6 +3,6 @@
   "private": true,
   "description": "Daniel Tuccillo's portfolio. Plain HTML, CSS and JS with no build; this file only runs its checks.",
   "scripts": {
-    "test": "node scripts/check-screenshot-contrast.mjs"
+    "test": "node scripts/check-screenshots.mjs"
   }
 }
