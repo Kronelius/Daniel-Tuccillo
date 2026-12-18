@@ -37,9 +37,12 @@ Concordia Floors, ReciFeast, LeadStart), How I work, What I do, Now and About, C
   either shaded strip. The strips fade when the pointer leaves or rests for two seconds. Keyboard
   focus keeps the controls visible. On touchscreens, swipe or tap the arrows below each display.
   You can also drag, use the arrow keys, or scroll through a phone with the mouse wheel.
-- **[Forge](index.html#forge)** pairs the dashboard, Sessions and Work with five phone screens.
-  Sessions starts with a close-up of the requests waiting for review. Click or tap the center
-  to see the full window in the same frame. Click again or press Escape to return to the close-up.
+- **[Forge](index.html#forge)** pairs Dashboard, Sessions and Work with five phone screens.
+  On desktop the two displays share a height. Click the center of a desktop screenshot to
+  open the larger viewer. Use the arrows or swipe to browse. In Sessions, **Full window**
+  reveals the surrounding app and **Close-up** returns to the requests waiting for review.
+  Press Escape, click outside the viewer or use the close button to return to the selected
+  screenshot. On phones, tapping Sessions still switches views in the same frame.
 - **[PolishPoint](index.html#polishpoint)** shows the office record, schedule and dashboard alongside
   the customer’s timeline and checklist. Tap the middle of either display to enlarge it. Tap again
   or press Escape to return. Both enlarged displays retain their own navigation.

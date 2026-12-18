@@ -373,7 +373,7 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
   position: relative; padding: 0; border: 0; overflow: hidden; background: var(--bg);
   cursor: zoom-out; touch-action: pan-x pan-y pinch-zoom;
 }
-.forge .session-detail img {
+.forge .session-detail img, .viewer-shots img.detail-crop {
   position: absolute; max-width: none; width: calc(100% * 2844 / 1800); height: auto;
   left: calc(-100% * 886 / 1800); top: calc(-100% * 178 * 2844 / 1800 / 1842);
 }
@@ -464,6 +464,111 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
 }
 @media (prefers-reduced-motion: reduce) {
   .gallery .scene, .deck .slide-nav, .deck .slide-nav .lens, .deck .slide-nav button { transition: none; }
+}
+
+/* Keep the small gallery in place while its desktop screenshots are open. */
+.forge .desktop .screen {
+  appearance: none; padding: 0; border: 0; background: transparent; cursor: zoom-in;
+}
+.forge .desktop .screen:focus-visible { outline: none; }
+.forge .desktop .screen:disabled { pointer-events: none; opacity: 1; }
+/* Leave enough room for a clear change in scale when the gallery opens. */
+@media (min-width: 576px) {
+  .forge .showcase {
+    --desktop-width: clamp(320px, 46vw, 720px);
+    /* The glass occupies 92.6% of the phone width. Include the 3.7% bezel on each side. */
+    --frame-ratio: calc(.926 * 874 / 402 + .074);
+    --phone-width: calc(var(--desktop-width) * 921 / 1422 / var(--frame-ratio));
+    grid-template-columns: var(--desktop-width) var(--phone-width);
+    grid-template-areas: 'desk phone' 'story story';
+    justify-content: center; align-items: center; row-gap: 24px;
+  }
+  .forge .session-detail { cursor: zoom-in; }
+}
+html:has(.viewer[open]) { overflow: hidden; }
+.viewer {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: transparent; color: #f7f5ff;
+  overflow: clip; overscroll-behavior: contain;
+}
+.viewer[open] { display: grid; place-items: center; }
+.viewer::backdrop { background: transparent; }
+.viewer::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at top, rgb(29 23 68 / 93%), rgb(6 5 24 / 95%) 70%);
+}
+.viewer-panel {
+  position: relative; container-type: inline-size;
+  /* Enlarge the two-thirds view by 15%, keeping the header and arrows in bounds. */
+  --arrow-gap: min(clamp(20px, 2.4vw, 48px), 11.66vw - 60px);
+  width: min(230vw / 3, (100vh - 80px) * 1422 / 921);
+  width: min(230vw / 3, (100dvh - 80px) * 1422 / 921);
+}
+.viewer-bar {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+  font-size: clamp(16px, 1.3vw, 20px); line-height: 1.4;
+}
+.viewer-bar .mark { border-radius: 24%; }
+.viewer-bar strong { font-weight: 600; letter-spacing: -.025em; }
+.viewer-title {
+  border-left: 1px solid #6b6689; padding-left: 15px; margin-left: 3px; color: #ddd7ff;
+}
+.viewer-count {
+  margin-left: auto; margin-right: 8px; font-size: 15px;
+  color: #d7d0f3; font-variant-numeric: tabular-nums; word-spacing: 4px;
+}
+.viewer-body { position: relative; }
+.viewer-shots {
+  position: relative; aspect-ratio: 1422 / 921; overflow: hidden;
+  border-radius: clamp(10px, 1.25vw, 20px); background: #07061a;
+  box-shadow: 0 22px 68px -16px #020112a6;
+  touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none;
+}
+.viewer-shots img {
+  position: absolute; top: 0; left: 0; width: 100%; height: auto;
+  min-width: 0; min-height: 0; pointer-events: none;
+}
+.viewer-shots img[aria-hidden="true"] { opacity: 0; }
+.viewer button {
+  display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
+  border: 1px solid #f5efff45; border-radius: 50%; background: #eeeaff1a; color: inherit;
+}
+.viewer .viewer-close { width: 44px; height: 44px; }
+.viewer .viewer-framing {
+  margin-left: auto; width: 124px; height: 44px; padding: 1.5px 18px 0; border-radius: 24px;
+  font: 500 14px/1.4 var(--sans); white-space: nowrap;
+}
+.viewer .viewer-framing[hidden] { display: none; }
+.viewer-framing:not([hidden]) + .viewer-count { margin-left: 6px; }
+.viewer button:hover { background: #eeeaff33; }
+.viewer button:focus-visible { outline: 2px solid #c7b6ff; outline-offset: 4px; }
+.viewer button svg {
+  width: 27px; height: 27px; fill: none; stroke: currentColor;
+  stroke-linecap: round; stroke-linejoin: round; stroke-width: 2;
+}
+.viewer .viewer-close svg { width: 22px; height: 22px; }
+.viewer-prev, .viewer-next { position: absolute; top: 50%; transform: translateY(-50%); }
+.viewer-prev { right: calc(100% + var(--arrow-gap)); }
+.viewer-next { left: calc(100% + var(--arrow-gap)); }
+@container (max-width: 520px) {
+  .viewer-count { display: none; }
+  .viewer-close { margin-left: auto; }
+  .viewer-framing:not([hidden]) ~ .viewer-close { margin-left: 0; }
+}
+@container (max-width: 415px) {
+  .viewer-bar { gap: 8px; }
+  .viewer-bar .mark, .viewer-bar strong, .viewer-count { display: none; }
+  .viewer-title { margin: 0 auto 0 0; border: 0; padding: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .viewer::before, .viewer-panel { opacity: 0; transition: opacity 160ms ease; }
+  .viewer-panel { transform: scale(.965); transition: opacity 160ms ease, transform 160ms var(--ease); }
+  .viewer.is-shown::before, .viewer.is-shown .viewer-panel { opacity: 1; transition-duration: 180ms; }
+  .viewer.is-shown .viewer-panel { transform: none; }
+  .viewer-shots img {
+    transition: opacity 180ms var(--ease), width 240ms var(--ease), left 240ms var(--ease), top 240ms var(--ease);
+  }
+  .viewer button { transition: background-color 150ms ease; }
 }
 
 /* Both PolishPoint galleries can be enlarged in place. */

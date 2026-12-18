@@ -1,0 +1,27 @@
+{
+  "demo": "portfolio",
+  "pages": ["/", "/#work"],
+  "panels": [
+    {
+      "name": "Mobile navigation",
+      "page": "/",
+      "sizes": ["phone"],
+      "open": [".nav-toggle"],
+      "root": ".nav-open #nav"
+    },
+    {
+      "name": "Forge desktop gallery",
+      "page": "/#forge",
+      "sizes": ["desktop"],
+      "open": ["#forge-desktop-screens [data-title='Dashboard']"],
+      "root": "#forge-viewer[open]"
+    },
+    {
+      "name": "Forge Sessions close-up",
+      "page": "/#forge",
+      "sizes": ["desktop"],
+      "open": ["#forge-desktop-screens [data-title='Dashboard']", "#forge-viewer .viewer-next"],
+      "root": "#forge-viewer[open]"
+    }
+  ]
+}

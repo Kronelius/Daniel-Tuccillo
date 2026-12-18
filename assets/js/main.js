@@ -228,7 +228,9 @@ document.querySelectorAll('.deck').forEach(function (deck) {
     }
   }, { passive: false });
 
-  // Forge changes the framing of one slide. PolishPoint expands an entire display.
+  // Keep the in-place Sessions toggle on phones and the existing PolishPoint zoom.
+  const viewer = track.dataset.viewer && document.getElementById(track.dataset.viewer);
+  const openViewer = viewer && desktopViewer(viewer, shots, snap);
   if (!detail && !shots[0].matches('button')) return;
   function toggleDetail() {
     const full = detail.toggleAttribute('data-full');
@@ -255,6 +257,7 @@ document.querySelectorAll('.deck').forEach(function (deck) {
   track.addEventListener('click', event => {
     if (event.detail && (!down || Math.hypot(event.clientX - down.x, event.clientY - down.y) > 6)) return;
     down = null;
+    if (openViewer && openViewer(current)) return;
     if (detail) {
       if (shots[current] === detail) toggleDetail();
     } else {
@@ -262,3 +265,112 @@ document.querySelectorAll('.deck').forEach(function (deck) {
     }
   });
 });
+
+// The full-size gallery uses the same images and order as the compact one.
+function desktopViewer(dialog, shots, select) {
+  const desktop = matchMedia('(min-width: 576px)');
+  const stage = dialog.querySelector('.viewer-shots');
+  const title = dialog.querySelector('.viewer-title');
+  const count = dialog.querySelector('.viewer-count');
+  const images = shots.map(shot => {
+    const img = shot.querySelector('img').cloneNode();
+    img.loading = 'eager';
+    return img;
+  });
+  const framing = dialog.querySelector('.viewer-framing');
+  const closeButton = dialog.querySelector('.viewer-close');
+  const detailIndex = shots.findIndex(shot => shot.classList.contains('session-detail'));
+  let active = 0;
+  let start;
+
+  // Opening the close-up should enlarge the same part of the original screenshot.
+  function frameDetail(full) {
+    images[detailIndex].classList.toggle('detail-crop', !full);
+    framing.textContent = full ? 'Close-up' : 'Full window';
+  }
+  framing.addEventListener('click', () => frameDetail(images[detailIndex].classList.contains('detail-crop')));
+
+  function show(n) {
+    active = (n + images.length) % images.length;
+    images.forEach((image, i) => image.setAttribute('aria-hidden', String(i !== active)));
+    if (active !== detailIndex && document.activeElement === framing) {
+      closeButton.focus({ preventScroll: true });
+    }
+    framing.hidden = active !== detailIndex;
+    title.textContent = shots[active].dataset.title;
+    count.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(images.length).padStart(2, '0');
+  }
+
+  function open(n) {
+    if (!desktop.matches) return false;
+    if (detailIndex !== -1) frameDetail(false);
+    show(n);
+    if (!stage.childElementCount) stage.append(...images);
+    dialog.showModal();
+    closeButton.focus({ preventScroll: true });
+    // Start at the current scale even when the entrance is interrupted.
+    dialog.getBoundingClientRect();
+    dialog.classList.add('is-shown');
+    return true;
+  }
+
+  async function close() {
+    if (!dialog.open || !dialog.classList.contains('is-shown')) return;
+    start = null;
+    dialog.classList.remove('is-shown');
+    await Promise.allSettled(dialog.querySelector('.viewer-panel').getAnimations().map(animation => animation.finished));
+    if (dialog.classList.contains('is-shown')) return;
+    dialog.close();
+    select(active);
+    if (desktop.matches) shots[active].focus({ preventScroll: true });
+  }
+
+  closeButton.addEventListener('click', close);
+  dialog.querySelector('.viewer-prev').addEventListener('click', () => show(active - 1));
+  dialog.querySelector('.viewer-next').addEventListener('click', () => show(active + 1));
+  dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
+  dialog.addEventListener('click', event => { if (event.target === dialog) close(); });
+  dialog.addEventListener('keydown', event => {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    if (event.key === 'ArrowLeft') show(active - 1);
+    else if (event.key === 'ArrowRight') show(active + 1);
+    else if (event.key === 'Home') show(0);
+    else if (event.key === 'End') show(images.length - 1);
+    else return;
+    event.preventDefault();
+  });
+  stage.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    start = { x: event.clientX, y: event.clientY };
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener('pointercancel', () => { start = null; });
+  stage.addEventListener('pointerup', event => {
+    if (!start || !event.isPrimary) return;
+    const dx = start.x - event.clientX;
+    const dy = start.y - event.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(40, Math.abs(dy))) show(active + Math.sign(dx));
+  });
+
+  function syncMode() {
+    const wide = desktop.matches;
+    if (!wide) close();
+    shots.forEach(shot => {
+      const detail = shot.classList.contains('session-detail');
+      // Keep the screenshot descriptions available to screen readers on phones.
+      shot.disabled = !wide && !detail;
+      if (wide) {
+        shot.removeAttribute('data-full');
+        shot.setAttribute('aria-haspopup', 'dialog');
+        shot.setAttribute('aria-label', 'Enlarge Forge ' + shot.dataset.title);
+      } else {
+        shot.removeAttribute('aria-haspopup');
+        shot.setAttribute('aria-label', detail ? 'Show full Forge Sessions window' : shot.querySelector('img').alt);
+      }
+    });
+  }
+  desktop.addEventListener('change', syncMode);
+  syncMode();
+  return open;
+}
