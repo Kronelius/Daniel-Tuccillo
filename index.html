@@ -241,22 +241,79 @@
           </article>
 
           <!-- 03 GLD -->
-          <article class="piece">
-            <div class="piece-text rise">
-              <span class="no">03</span>
-              <h3>GLD</h3>
-              <p class="what">A habit and fitness tracker I use every day.</p>
-              <p>Streaks with real stakes, workout logging, and mood set against habits. It's where the gold on this site comes from.</p>
-              <p class="stack"><span>PWA</span><span>React</span><span>Supabase</span><span>Mobile</span></p>
-              <span class="go none">Personal product</span>
+          <article id="gld" class="piece gld gallery" aria-labelledby="gld-title">
+            <header class="intro">
+              <div class="identity">
+                <img class="mark" src="assets/img/gld/mark.webp" loading="lazy" width="60" height="60" alt="">
+                <h3 id="gld-title">GLD</h3>
+              </div>
+              <div class="pitch">
+                <strong>A habit and fitness tracker I use every day.</strong>
+                <p>Streaks with real stakes, workout logging, and mood set against habits. It’s where the gold on this site comes from.</p>
+              </div>
+            </header>
+
+            <div class="showcase" role="group" aria-roledescription="carousel" aria-label="GLD on my phone">
+              <div class="device">
+                <div class="frame">
+                  <div class="glass">
+                    <div class="screens" id="gld-screens" tabindex="0" role="group" aria-label="Phone screens. Swipe or use the left and right arrows.">
+                      <img src="assets/img/gld/today.webp" loading="lazy" aria-hidden="false" alt="GLD’s Today screen. Sam’s habits are at 54% against Maya’s 45%, with a 52-day streak, and the coach offers a reminder for Deep-work block." width="804" height="1748" draggable="false">
+                      <img src="assets/img/gld/habit.webp" loading="lazy" aria-hidden="true" alt="Spanish lessons for December on a month calendar: 10 of 16 days kept, 6 missed and a best run of 4." width="804" height="1748" draggable="false">
+                      <img src="assets/img/gld/workouts.webp" loading="lazy" aria-hidden="true" alt="The Workouts screen. Cardio is up next today, with a last row time of 19:50, then rest, Push, Pull, Legs and rest." width="804" height="1748" draggable="false">
+                      <img src="assets/img/gld/coach.webp" loading="lazy" aria-hidden="true" alt="The coach reads the week: 86% of habits kept, 4 workouts and 1 perfect day, with Focus Time slipping on Tuesday and Wednesday." width="804" height="1748" draggable="false">
+                      <img src="assets/img/gld/travel.webp" loading="lazy" aria-hidden="true" alt="Travel Mode pauses all 17 habits while Sam is away, starting now or tomorrow." width="804" height="1748" draggable="false">
+                      <img src="assets/img/gld/google.webp" loading="lazy" aria-hidden="true" alt="Profile’s Google section: connected as sam.rivera@gmail.com, with Google Tasks and Google Calendar sync on." width="804" height="1748" draggable="false">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="story">
+                <p class="overline">On my phone</p>
+                <div class="captions" aria-live="polite" aria-atomic="true">
+                  <section class="scene" aria-hidden="false">
+                    <h4>My day on one screen</h4>
+                    <p>My habits, my streak and where I stand against a friend. Deep work dropped to 60% this week, so the coach offers a 6:00 PM reminder.</p>
+                  </section>
+                  <section class="scene" aria-hidden="true">
+                    <h4>Every habit’s month</h4>
+                    <p>I tap a habit to see how its month went. Spanish lessons is at 10 of 16 days in December, with a best run of 4.</p>
+                  </section>
+                  <section class="scene" aria-hidden="true">
+                    <h4>What’s up next</h4>
+                    <p>My split runs in order. Cardio is today, with my last row time beside it, then rest, Push, Pull and Legs.</p>
+                  </section>
+                  <section class="scene" aria-hidden="true">
+                    <h4>How did my week go?</h4>
+                    <p>The coach knows my habits and workouts. Last week was 86% kept with 4 workouts, and Focus Time slipped on Tuesday and Wednesday.</p>
+                  </section>
+                  <section class="scene" aria-hidden="true">
+                    <h4>Away without losing a streak</h4>
+                    <p>Travel Mode pauses my habits while I’m away. Anything I already did that day still counts.</p>
+                  </section>
+                  <section class="scene" aria-hidden="true">
+                    <h4>Synced to Google</h4>
+                    <p>My habits and tasks show up in Google Tasks to check off, and their reminders land on my Google Calendar.</p>
+                  </section>
+                </div>
+              </div>
+
+              <div class="controls">
+                <button type="button" class="prev" aria-label="Previous phone screen" aria-controls="gld-screens">
+                  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+                </button>
+                <div class="position"><span class="index">01</span><i aria-hidden="true"></i><span class="sr"> of </span><span>06</span></div>
+                <button type="button" class="next" aria-label="Next phone screen" aria-controls="gld-screens">
+                  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                </button>
+              </div>
             </div>
-            <div class="piece-art rise">
-              <figure class="solo">
-                <div class="frame"><div class="glass">
-                  <img src="assets/img/shots/gld-phone.webp" width="804" height="1748" loading="lazy" decoding="async" alt="GLD’s Today screen with Sam’s daily habits and streak.">
-                </div></div>
-              </figure>
-            </div>
+
+            <footer class="details">
+              <p>PWA <b>·</b> React <b>·</b> Supabase <b>·</b> Mobile</p>
+              <p>Sample data <b>·</b> Personal product</p>
+            </footer>
           </article>
 
           <!-- 04 Clean Corner -->

@@ -363,6 +363,23 @@ ul, ol { padding: 0; list-style: none; }
   .gallery .overline { letter-spacing: .04em; }
 }
 
+/* GLD has no desktop picture: its caption and arrows sit beside the phone, drawn in toward it. */
+.gld .showcase {
+  grid-template-areas: ". phone" "story phone" "buttons phone" ". phone";
+  grid-template-rows: 1fr auto auto 1fr; row-gap: 26px;
+  grid-template-columns: minmax(0, 36rem) var(--phone-width); justify-content: center; column-gap: clamp(40px, 8vw, 110px);
+}
+.gld .story { align-self: end; }
+.gld .controls { justify-content: flex-start; align-self: start; }
+.gld .scene p { max-width: 34rem; }
+@media (max-width: 790px) {
+  .gld .showcase {
+    grid-template-areas: "story phone" "buttons phone"; grid-template-rows: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) var(--phone-width); column-gap: 24px;
+  }
+  .gld .story { align-self: center; }
+}
+
 /* flow */
 .flow { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.4rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
 .flow::before { content: ''; position: absolute; left: 1.2rem; right: 1.2rem; top: 1.2rem; height: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-soft)); transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease); }

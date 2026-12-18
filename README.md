@@ -15,7 +15,8 @@ assets/css/styles.css   Design tokens in :root at the top
 assets/js/main.js       Menu, entrance, scroll reveals, parallax and project galleries
 assets/img/forge/       Forge icon, desktop dashboard and five phone screenshots
 assets/img/polishpoint/ PolishPoint icon, office record, customer timeline and checklist
-assets/img/shots/       GLD, ReciFeast, the other desktop captures and the separate hero images
+assets/img/gld/         GLD icon and six phone screenshots
+assets/img/shots/       ReciFeast, the other desktop captures and the separate hero images
 assets/img/             og-image.jpg, and an optional daniel.jpg
 scripts/                The site's checks (npm test); package.json only runs them
 ```
@@ -35,8 +36,11 @@ Concordia Floors, ReciFeast, LeadStart), How I work, What I do, Now and About, C
   customer's timeline and checklist for the same visit. Tap either screen to enlarge it, then tap
   again or press Escape to return. Both galleries share their layout and controls. Each keeps its
   own place. The PolishPoint image at the top of the page is separate.
-- **Screenshot sizing** follows the [capture guide](assets/img/README.md#selected-work). GLD and ReciFeast
-  share the galleries’ phone frame. Clean Corner, Concordia Floors and LeadStart use a `.win.shot`
+- **[GLD in Selected work](index.html#gld)** is a gallery with no desktop picture: six phone screens (Today, a
+  habit's month, Workouts, the coach, Travel Mode and the Google connection) with the caption and arrows beside
+  the phone. It shares the galleries' controls.
+- **Screenshot sizing** follows the [capture guide](assets/img/README.md#selected-work). ReciFeast
+  shares the galleries’ phone frame. Clean Corner, Concordia Floors and LeadStart use a `.win.shot`
   window. Keep the source viewport width in mind when replacing a capture.
 - **A piece's link** is the `.go` line in its text. Pieces with no public link say so in a `.go.none` line.
 - **Now** is `#about`'s left column. Keep it fresh, and update its "Updated" line.

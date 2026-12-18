@@ -12,7 +12,9 @@
 // beside it, so a fade or a shadow doesn't count, and coloured fills (a button, a bar, artwork) are left out.
 //
 // Pictures held as they are (Daniel's pick, 2026-12-18: "PolishPoint only") are listed in HELD with the fingerprint
-// they had then. The moment one is retaken its fingerprint changes and it is scanned like any other.
+// they had then. The moment one is retaken its fingerprint changes and it is scanned like any other. GLD's pictures
+// were retaken with brighter edges on his pick ("Brighten the edges in the pictures", 2026-12-18) and are scanned; the
+// one area of drawn art the scan reads as lines is named in ART.
 //
 // Run: npm test (macOS: pictures are read with the system's own `sips`, so nothing needs installing).
 
@@ -34,11 +36,24 @@ const HELD = {
   'assets/img/forge/panel.webp': 'a36a8025f1759550cd251f7ccd2b5169641549216403c9cdc6a887e8b3bafc8f',
   'assets/img/forge/sessions.webp': '5a2bef7cffe076d2947217604d8e4169cd1f5711b284c2ad7b26651a0ffa5d15',
   'assets/img/forge/repos.webp': 'efc9de86c22dc4bf8968568e6b49b25386f8578254df0a76658d817eab2d3350',
-  'assets/img/shots/gld-phone.webp': 'd473c2ae4b0c195cdf9511aafef71a3448a1afacdc6ecad8fd182c9a5c6286b2',
   'assets/img/shots/concordia.webp': '48595ad734dce19b870048c34fe32f5ad156deb43af23e380b634a1a626c494a',
   'assets/img/shots/reci-phone.webp': 'b6ee8e231e2009b30c4195f353ef8e38b295a338da3567e8b5a9445e73386df3',
   'assets/img/shots/leadstart.webp': '4ef3d17486a55bfdc4cc45163047cad33d2e861977b99457b62400c9a6b131b2',
 }
+
+// Artwork the scan reads as lines: rows of tiles drawn on purpose are not a card edge or a dividing line. Each entry is
+// one picture as it was checked (its fingerprint) and the area its art covers, in the picture's own pixels (x0, y0, x1,
+// y1). Only lines wholly inside that area are left out, and the moment the picture is retaken it is scanned whole again.
+const ART = {
+  'assets/img/gld/today.webp': {
+    fingerprint: '4a7d6592f138a110f5c315bbd064cb5a794b2a734cebc7787afbcef187fcc59e',
+    what: "the coach card's tile art (rounded squares in the habit's colour, fading out to the left), inside the card's edges",
+    area: [460, 540, 784, 716],
+  },
+}
+export const inArea = (l, [x0, y0, x1, y1]) => l.dir === 'h'
+  ? l.pos >= y0 && l.pos <= y1 && l.from >= x0 && l.from + l.len <= x1
+  : l.pos >= x0 && l.pos <= x1 && l.from >= y0 && l.from + l.len <= y1
 
 // The PolishPoint pictures Daniel flagged, as they were before the retake: the scan has to find their faint lines.
 const FLAGGED = [
@@ -227,6 +242,15 @@ function main() {
     if ((n > 0) !== t.faint) problems.push(`self-test: ${t.name} should ${t.faint ? 'be found faint' : 'pass'}, found ${n} faint line(s)`)
   }
 
+  // An art area leaves out only the lines wholly inside it.
+  {
+    const { img, rect } = canvas(400, 300, rgb('#ffffff'))
+    rect(30, 60, 370, 61, rgb('#e5e7eb'))
+    rect(30, 200, 370, 201, rgb('#e5e7eb'))
+    const left = scan(img).filter((l) => !inArea(l, [0, 40, 400, 100]))
+    if (left.length !== 1 || left[0].pos < 190) problems.push(`self-test: an art area should leave out the faint line inside it and keep the one below it, kept ${left.length}`)
+  }
+
   // 2. The pictures Daniel flagged, as they were: the scan must find what he saw.
   let history = 0
   for (const f of FLAGGED) {
@@ -244,13 +268,16 @@ function main() {
 
   // 3. Every screenshot the page shows.
   const list = pictures()
-  let scanned = 0, held = 0
+  let scanned = 0, held = 0, artLines = 0
   for (const src of list) {
     const file = join(ROOT, src)
     if (!existsSync(file)) { problems.push(`${src}: index.html shows it, but the file isn't there`); continue }
     const fingerprint = sha(readFileSync(file))
     if (HELD[src] === fingerprint) { held++; continue }
-    const found = scan(decode(file))
+    const art = ART[src]?.fingerprint === fingerprint ? ART[src] : null
+    const all = scan(decode(file))
+    const found = art ? all.filter((l) => !inArea(l, art.area)) : all
+    if (art) artLines += all.length - found.length
     scanned++
     if (found.length) {
       problems.push(`${src}: ${found.length} faint card edge(s) or line(s), under 3 to 1:\n` + found.slice(0, 12).map((l) => '    ' + describe(l)).join('\n') + (found.length > 12 ? `\n    and ${found.length - 12} more` : ''))
@@ -265,7 +292,8 @@ function main() {
     console.error('Retake the picture with stronger edges and lines (see assets/img/README.md, "Contrast inside a picture").')
     process.exit(1)
   }
-  console.log(`check-screenshot-contrast: ok. ${scanned} screenshots scanned, ${held} ${HELD_WHY}; ${SELF.length} made-up pictures read right, ${historyNote}.`)
+  const artNote = artLines ? `, ${artLines} line(s) in drawn art left out (${Object.values(ART).map((a) => a.what).join('; ')})` : ''
+  console.log(`check-screenshot-contrast: ok. ${scanned} screenshots scanned${artNote}, ${held} ${HELD_WHY}; ${SELF.length + 1} made-up pictures read right, ${historyNote}.`)
 }
 
 main()
