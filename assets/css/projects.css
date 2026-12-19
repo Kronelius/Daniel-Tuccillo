@@ -910,19 +910,28 @@ body:has(#contact-card:not([inert])) #clip-hello { display: none; }
     display: block;
     position: absolute;
     top: 3px;
-    left: -21px;
-    transform: rotate(-16deg);
+    left: -14px;
+    transform-origin: 54% 85%;
+    transform: rotate(-14deg);
     filter: drop-shadow(0 1px 1px #070d27) drop-shadow(0 0 5px #101633);
   }
   .clip-launch.hello::after {
     content: "";
     position: absolute;
-    inset: 0 0 0 -25px;
+    inset: 0 0 0 -17px;
   }
   .journey { padding-top: calc(var(--head) + 54px); }
   .hero:has(h1) { padding-top: max(calc(var(--head) + 62px), 12.3vw); }
   html:has(#clip-hello:not([hidden])) { scroll-padding: calc(var(--head) + 20px) 0 88px; }
   .footer { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+}
+@keyframes clip-wave {
+  0%, 40%, 100% { transform: rotate(-14deg); }
+  8%, 24% { transform: rotate(-34deg); }
+  16%, 32% { transform: rotate(3deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .clip-launch.hello .clip-hand { animation: clip-wave 2.7s .08s ease-in-out 2; }
 }
 @media(prefers-reduced-motion:reduce) { #clip-launch.hello img,#clip-hello{animation: none; } }
 #clip { height: min(555px, var(--view-h,100dvh) - 44px); }

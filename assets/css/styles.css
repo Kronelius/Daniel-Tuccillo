@@ -173,16 +173,12 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
   align-items: center;
   justify-content: center;
   width: min(100%, 74vw, 820px);
-  margin: 16px auto 20px;
+  margin: 0 auto 12px;
   color: #f7f9ff;
 }
 .hero h1 svg { display: block; width: 48%; }
 .hero h1 svg:last-child { width: 52%; color: #a8b8ff; }
-.location { display: flex; justify-content: center; gap: 12px; align-items: center; color: #c5d0ff; }
-.location::before {
-  content: ''; width: 7px; height: 7px; border-radius: 50%; background: #c0d4ff;
-  box-shadow: 0 0 5px 1px #657aff, 0 0 16px 3px var(--brand);
-}
+.location { margin-bottom: 22px; color: #c5d0ff; }
 .method {
   margin: 12px auto 0; max-width: 65ch; text-wrap: balance;
   color: #c4cdea; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.7;
@@ -733,11 +729,11 @@ html:has(.viewer[open]) { overflow: hidden; }
   .sky {
     background: var(--sky-phone) center top / 100% auto no-repeat;
   }
-  .hero h1 { flex-direction: column; width: min(84%, 290px); margin: 18px auto 22px; }
+  .hero h1 { flex-direction: column; width: min(84%, 290px); margin: 0 auto 14px; }
   .hero h1 svg { width: 89%; margin-right: 9%; }
   .hero h1 svg:last-child { width: 97%; margin: -9% 0 0 6%; }
   .tagline { font-size: clamp(18px, 4.65vw, 22px); max-width: 25em; }
-  .location { font-size: 14px; letter-spacing: .08em; gap: 9px; }
+  .location { font-size: 14px; letter-spacing: .08em; }
   .btn { min-height: 50px; font-size: 15px; padding-inline: 24px; }
   .footer .wrap { justify-content: center; text-align: center; font-size: 14px; }
 
