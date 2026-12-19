@@ -31,6 +31,9 @@ Concordia Floors, ReciFeast, LeadStart and DealMate Portal), How I work, What I 
 
 ## Editing
 
+- **Backend examples** sit below each project’s screenshots in Selected work. In the project’s
+  `.backend` block, give each tool its own `span` in `.backend-tools`. Use the second paragraph
+  for one decision the code makes. Check it against the app’s source.
 - **Galleries** use one `.deck` per display. Keep the screenshots in its `.screens` element, give
   each strip a unique ID and label, and put any phone captions in the same order. The script adds
   the controls and counts the slides. Each display keeps its place independently.

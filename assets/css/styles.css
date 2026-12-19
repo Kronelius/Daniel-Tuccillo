@@ -855,6 +855,45 @@ html:has(.viewer[open]) { overflow: hidden; }
 .gallery .scene p, .piece-text p { text-wrap: pretty; }
 .work .piece > .piece-text .no { color: #97afff; }
 .work .piece-text .stack, .gallery .details { font-weight: 400; }
+
+/* Selected work. Each example describes the backend of the app above it. */
+.work .backend {
+  display: grid;
+  gap: 8px;
+  order: 3;
+  grid-column: 1 / -1;
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.work .backend-title {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--brand-text);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.backend-tools { color: var(--fg); font-weight: 500; line-height: 1.5; }
+.backend-tools span { display: inline-block; }
+.backend-tools span:not(:last-child)::after { content: ' ·'; color: var(--accent); }
+.gallery .backend { margin-top: 26px; }
+.work .piece:not(.gallery) { row-gap: 26px; }
+@media (min-width: 921px) {
+  .work .gallery:not(.gld) .backend { max-width: 1000px; margin-inline: auto; }
+  .work .backend {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.4fr);
+    column-gap: clamp(30px, 4vw, 60px);
+    align-items: center;
+  }
+}
+@media (max-width: 575px) {
+  .work .backend { font-size: 15px; }
+  .backend-tools { font-size: 16px; }
+}
+
+
 @media (min-width: 576px) {
   .work :is(.forge,.polishpoint,.dealmate) .showcase:not([data-large]) {
     --desktop-width: clamp(320px, 46vw, 720px);
