@@ -529,18 +529,29 @@
   </main>
 
   <button id="clip-launch" hidden class="clip-launch" type="button" aria-label="Ask Super Clip" aria-haspopup="dialog"><span>Ask Super Clip</span><img class="clip-art" width="65" height="80" alt="" src="assets/img/forge/super-clip.webp"></button>
+  <div id="clip-hello" hidden>
+    <button class="skip" aria-label="Dismiss greeting">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14"/></svg>
+    </button>
+    <button class="prompt">What part of your work could an agent handle?</button>
+    <div class="talk">
+      <button class="primary" id="clip-ask">Ask me about AI</button>
+      <button id="clip-book">Book a call</button>
+    </div>
+  </div>
   <dialog class="clip-pane" id="clip" aria-labelledby="clip-title">
     <div class="clip-head">
       <img class="clip-art" alt="" width="45" height="55" src="assets/img/forge/super-clip.webp">
       <div><h2 id="clip-title">Super Clip</h2><p class="clip-sub">AI chat with Claude</p></div>
       <button type="button" aria-label="Close Super Clip">
-        <svg class="clip-close" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8"/></svg>
+        <svg class="clip-close" fill="none" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8"/></svg>
         <svg class="clip-back" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
       </button>
     </div>
     <div class="clip-content" role="log" aria-label="Conversation with Super Clip" aria-live="polite" tabindex="0">
-      <p class="line-msg reply">What’s one job you’d like to hand off to an AI agent? Tell me how you do it today and I’ll show you what Daniel could build.</p>
+      <p class="line-msg reply">Tell me what you’d like to automate. I’ll show you what Daniel could build, or you can book a call with him here.</p>
     </div>
+    <div class="book-actions"><button class="primary" id="clip-times">Book a call with Daniel</button></div>
     <form class="composer">
       <div class="writing">
         <textarea id="clip-input" aria-label="Message Super Clip" rows="1" maxlength="1200" placeholder="Message Super Clip" autocomplete="off" enterkeyhint="send" autofocus></textarea>
@@ -549,6 +560,7 @@
         </button>
       </div>
     </form>
+    <div class="sheet" hidden aria-live="polite"></div>
   </dialog>
 
   <footer class="footer">

@@ -47,7 +47,22 @@ content immediately. The text and images are available even with JavaScript disa
 Use the Forge preview for real conversations. The launcher opens the same chat on the homepage
 and each project page. Enter sends a message and Shift+Enter inserts a line break.
 The chat remembers the project or feature in view when it opens. Closing and reopening it keeps
-the draft and transcript in that document. Reloading or leaving the page clears them.
+the draft while the page is open. Successful messages follow links in this tab on the same
+origin. Up to 24 exchanges remain in session storage and the last four provide context for each
+reply. Booking fields never enter that storage or the model request. The launcher introduces
+itself once per tab and the booking shortcut remains in chat.
+
+The Website trainer in Forge’s Super Clip page manages draft examples and offers a private
+test before publication. The server requests an approved answer for the current question only.
+If there is no match or the Studio is offline, the catalog chat still works. No website route
+lists drafts or edits the trainer. Calendar data goes through the dedicated availability and
+confirmation actions. Only a visitor pressing Confirm booking can request an invitation.
+
+The server bridge requires the Studio’s existing HTTPS Funnel origin in `FORGE_CLIP_ORIGIN`
+(no path or trailing slash) and a separate private `FORGE_CLIP_KEY` of at least 32 random characters
+matching the Studio keychain item. Keep both in server settings only. Without the connection the
+calendar offers email and never fabricates open times. The local preview server has no real
+booking transport. Tests inject fixtures.
 
 `npm run preview:chat` starts the loopback server with a private runtime credential supplied by
 the launcher. In Forge the credential comes from the Studio's Keychain. Keep it out of the
@@ -72,7 +87,7 @@ These limits apply per instance. They do not cap total account spending.
 After pushing to `main`, check the GitHub Pages build and deploy the same commit to
 the existing `workwithdanielt` project on Kronelius's Vercel account. Use a fresh export
 directory linked to that project. Put the tracked `index.html`, `assets/` and `projects/`
-under `public/`. Include `api/chat.mjs`, `scripts/super-clip.mjs` and `assets/js/projects.js`
+under `public/`. Include `api/chat.mjs`, `scripts/super-clip.mjs`, `scripts/forge-bridge.mjs` and `assets/js/projects.js`
 at their original paths outside `public/` for the function. Keep drafts, credentials
 and local preview scripts out of the export. Run `cx kronelius vercel deploy --prod`
 from the export and verify the homepage, project pages and chat on both hosts.

@@ -145,3 +145,39 @@ test('the private server serves all nine pages, guards the API and limits reques
   assert.equal((await post(message)).status, 429);
   assert.equal(calls, 12);
 });
+
+test('only booking requests with the expected fields reach the calendar handler', async () => {
+  const { book, forge, trainedReply } = await import('./forge-bridge.mjs');
+  const slot = { start: 1900000000000, token: '0147fd2d-a8aa-47fd-b301-67f381501a24' };
+  const details = { ...slot, action: 'confirm', confirmed: true, name: 'Jamie', email: 'jamie@example.org' };
+  const hit = [];
+  const connect = async data => {
+    hit.push(data);
+    return data.action === 'slots' ? { slots: [{ ...slot, private: 'redact' }] } : { status: 'booked', calendar: 'redact' };
+  };
+  const handle = createHandler(() => { throw Error('No AI here'); }, Date.now, data => book(data, connect));
+  const send = body => handle(chatRequest({ body, origin: pages }));
+  for (const values of [{ confirmed: false }, { token: '' }, { start: 'no' }, { guests: [] },
+    { name: ' ' }, { email: 'a@example.org,b@example.org' }, { action: 'publish' }, { action: 'match' }]) {
+    assert.equal((await send({ ...details, ...values })).status, 400);
+  }
+  assert.equal(hit.length, 0);
+  assert.deepEqual(await (await send({ action: 'slots' })).json(), { slots: [slot] });
+  assert.deepEqual(await (await send(details)).json(), { status: 'booked' });
+  assert.equal(hit.length, 2);
+  const old = () => ({ answer: 'Catalog', link: null });
+  assert.equal((await trainedReply(message, old, async data => {
+    assert.deepEqual(data, { action: 'match', question: message.question });
+    return { answer: 'Approved', drafts: ['redact'] };
+  })).answer, 'Approved');
+  assert.deepEqual(await trainedReply(message, old, async () => { throw Error('Offline'); }), old());
+  await assert.rejects(forge({ action: 'slots' }, () => assert.fail(), {}));
+  const env = { FORGE_CLIP_ORIGIN: 'https://sample.example.ts.net', FORGE_CLIP_KEY: 'x'.repeat(40) };
+  await forge({ action: 'slots' }, async (url, init) => {
+    assert.equal(url.href, env.FORGE_CLIP_ORIGIN + '/website-assistant');
+    assert.equal(init.redirect, 'error');
+    assert.equal(init.headers.Authorization, 'Bearer ' + env.FORGE_CLIP_KEY);
+    assert.deepEqual(JSON.parse(init.body), { action: 'slots' });
+    return Response.json({ slots: [] });
+  }, env);
+});

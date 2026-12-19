@@ -1,4 +1,4 @@
-// One conversation per document. Only submitted messages go to the private server.
+// One Super Clip per tab across the entire portfolio. Only submitted messages go to the private server.
 (function () {
   'use strict';
 
@@ -10,13 +10,33 @@
   const onPages = root.href === 'https://kronelius.github.io/Daniel-Tuccillo/';
   const chatURL = new URL('api/chat', onPages ? 'https://workwithdanielt.com/' : root);
   const content = dialog.querySelector('.clip-content');
-  const form = dialog.querySelector('form');
+  const form = dialog.querySelector('.composer');
+  const sheet = dialog.querySelector('.sheet');
   const input = form.querySelector('textarea');
   const send = form.querySelector('button');
   const current = document.querySelector('.journey')?.dataset.project;
   const rows = [...document.querySelectorAll('.feature-layout')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const history = [];
+  const memory = 'workwithdanielt:clip:v1';
+  let visited = false;
+  let thread = [];
+  // Only successful exchanges follow links in this tab. No booking details or unsent drafts.
+  function restore() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(memory));
+      visited = !!saved;
+      if (Array.isArray(saved) && saved.every(t => typeof t?.question === 'string' && typeof t.answer === 'string')) {
+        thread = saved.slice(-24);
+      }
+      sessionStorage.setItem(memory, JSON.stringify(thread));
+    } catch { /* Private browsing may only allow in-memory chat. */ }
+    content.replaceChildren(content.firstElementChild);
+    for (const turn of thread) {
+      line('me', turn.question);
+      line('reply', turn.answer);
+      if (typeof turn.link === 'string') linkTo(turn.link);
+    }
+  }
   let closing = false;
   let pending = false;
   let pinned = true;
@@ -40,7 +60,7 @@
 
   function layout() {
     send.disabled = pending || !input.value.trim();
-    if (!dialog.open) return;
+    if (!dialog.open || form.hidden) return;
     input.style.height = 'auto';
     input.style.height = Math.max(44, input.scrollHeight) + 'px';
     if (pinned) content.scrollTop = content.scrollHeight;
@@ -112,6 +132,22 @@
     content.append(link);
   }
 
+  async function post(data, signal) {
+    const response = await fetch(chatURL, {
+      method: 'POST',
+      mode: onPages ? 'cors' : 'same-origin',
+      credentials: 'omit',
+      // Without this override WebKit sends a null Origin under a no-referrer policy.
+      referrerPolicy: onPages ? 'strict-origin-when-cross-origin' : 'same-origin',
+      redirect: 'error',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+      signal
+    });
+    if (!response.ok) throw new Error('Chat unavailable');
+    return response.json();
+  }
+
   form.onsubmit = async event => {
     event.preventDefault();
     const question = input.value.trim();
@@ -126,25 +162,16 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 35000);
     try {
-      const response = await fetch(chatURL, {
-        method: 'POST',
-        mode: onPages ? 'cors' : 'same-origin',
-        credentials: 'omit',
-        // Without this override WebKit sends a null Origin under a no-referrer policy.
-        referrerPolicy: onPages ? 'strict-origin-when-cross-origin' : 'same-origin',
-        redirect: 'error',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ context, question, history }),
-        signal: controller.signal
-      });
-      if (!response.ok) throw new Error('Chat unavailable');
-      const { answer, link } = await response.json();
+      const { answer, link } = await post({
+        context, question, history: thread.slice(-4).map(({ question, answer }) => ({ question, answer }))
+      }, controller.signal);
       if (typeof answer !== 'string' || !answer.trim()) throw new Error('No reply');
       progress.remove();
       line('reply', answer);
       if (typeof link === 'string') linkTo(link);
-      history.push({ question, answer });
-      if (history.length > 4) history.shift();
+      thread.push({ question, answer, link });
+      thread = thread.slice(-24);
+      try { sessionStorage.setItem(memory, JSON.stringify(thread)); } catch { /* In-memory only. */ }
     } catch {
       progress.remove();
       if (!input.value) input.value = question;
@@ -161,7 +188,7 @@
     pinned = content.scrollHeight - content.clientHeight - content.scrollTop < 24;
   }, { passive: true });
   if (matchMedia('(hover: hover)').matches) {
-    for (const box of [content, input]) {
+    for (const box of [content, input, sheet]) {
       let timer;
       const hide = () => box.classList.remove('scroll-active');
       function reveal() {
@@ -181,15 +208,187 @@
       if (!send.disabled) form.requestSubmit();
     }
   };
-  launch.hidden = false;
-  launch.onclick = () => {
-    context = screen();
-    pinned = true;
-    dialog.showModal();
+  restore();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) { dismiss(); restore(); }
+  });
+  const hello = document.getElementById('clip-hello');
+  const bookActions = dialog.querySelector('.book-actions');
+  const days = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles', weekday: 'long', month: 'long', day: 'numeric'
+  });
+  const clock = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit'
+  });
+  function dismiss() {
+    hello.hidden = true;
+    launch.classList.remove('hello');
+  }
+  function chat() {
+    sheet.hidden = true;
+    content.hidden = form.hidden = bookActions.hidden = false;
     viewport();
     input.focus({ preventScroll: true });
+  }
+  function openClip(book) {
+    dismiss();
+    context = screen();
+    pinned = true;
+    if (book) listTimes();
+    else chat();
+    dialog.showModal();
+    viewport();
+    if (!book) input.focus({ preventScroll: true });
     animate(false);
-  };
+  }
+  function add(parent, tag, cls, text) {
+    const el = document.createElement(tag);
+    el.className = cls;
+    el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  function button(parent, cls, text, action) {
+    const b = add(parent, 'button', cls, text);
+    b.type = 'button';
+    b.onclick = action;
+  }
+  function page(title, back = true) {
+    sheet.hidden = false;
+    content.hidden = form.hidden = bookActions.hidden = true;
+    sheet.replaceChildren();
+    if (back) button(sheet, 'backchat', '← Back to chat', chat);
+    const h = add(sheet, 'h3', '', title);
+    h.tabIndex = -1;
+    h.focus({ preventScroll: true });
+    sheet.scrollTop = 0;
+  }
+  function note(text) { add(sheet, 'p', 'small', text); }
+  function emailDaniel() {
+    add(sheet, 'a', 'alt', 'Email Daniel').href = 'mailto:daniel@workwithdanielt.com';
+  }
+  function summary(slot) {
+    const value = add(sheet, 'div', 'summary', '');
+    add(value, 'strong', '', days.format(slot.start) + ' at ' + clock.format(slot.start) + ' PT');
+    add(value, 'span', 'small', '30 minutes · Google Meet');
+  }
+  function unavailable(empty) {
+    page(empty ? 'No open times right now.' : 'I can’t check the calendar right now.');
+    note('Nothing has been booked. You can reach Daniel by email.');
+    emailDaniel();
+  }
+  let booking;
+  let generation = 0;
+  async function listTimes(taken = false) {
+    if (booking) return receipt();
+    const id = ++generation;
+    page('Book a call with Daniel');
+    note('30 minutes · Google Meet · Pacific time');
+    if (taken) add(sheet, 'div', 'summary', 'That time was just taken. Pick another opening.');
+    const loading = add(sheet, 'p', 'small', 'Checking open times…');
+    try {
+      const { slots } = await post({ action: 'slots' }, AbortSignal.timeout(18000));
+      if (id !== generation || sheet.hidden) return;
+      if (!Array.isArray(slots)) return unavailable(false);
+      if (!slots.length) return unavailable(true);
+      loading.remove();
+      let last, group;
+      for (const slot of slots) {
+        const day = days.format(slot.start);
+        if (last !== day) {
+          last = day;
+          add(sheet, 'div', 'step', day);
+          group = add(sheet, 'div', 'slots', '');
+        }
+        button(group, 'time', clock.format(slot.start), () => confirmSlot(slot));
+      }
+    } catch {
+      if (id === generation && !sheet.hidden) unavailable(false);
+    }
+  }
+  function confirmSlot(slot) {
+    page('Confirm your call');
+    summary(slot);
+    const details = add(sheet, 'form', 'details', '');
+    for (const key of ['name', 'email']) {
+      const label = add(details, 'label', '', key === 'name' ? 'Your name' : 'Invite email');
+      const field = add(label, 'input', '', '');
+      field.name = field.autocomplete = key;
+      field.type = key === 'name' ? 'text' : 'email';
+      field.maxLength = key === 'name' ? 100 : 254;
+      field.required = true;
+      field.oninput = () => field.setCustomValidity('');
+    }
+    const actions = add(details, 'div', 'slot-actions', '');
+    add(actions, 'button', 'primary', 'Confirm booking').type = 'submit';
+    button(actions, 'minor', 'Change time', () => listTimes());
+    details.onsubmit = async event => {
+      event.preventDefault();
+      if (booking) return;
+      const name = details.elements.namedItem('name');
+      const email = details.elements.namedItem('email');
+      if (!name.value.trim() || /[<>]/.test(name.value)) {
+        name.setCustomValidity('Enter your name.');
+        return name.reportValidity();
+      }
+      if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email.value)) {
+        email.setCustomValidity('Enter your email address.');
+        return email.reportValidity();
+      }
+      booking = { slot, email: email.value, status: 'checking' };
+      receipt();
+      try {
+        // Only this form can confirm. Never infer permission from a chat message.
+        const result = await post({
+          action: 'confirm', confirmed: true, token: slot.token, start: slot.start,
+          name: name.value.trim(), email: email.value
+        }, AbortSignal.timeout(45000));
+        if (result.status === 'taken' || result.status === 'unavailable') {
+          booking = undefined;
+          if (result.status === 'taken') return listTimes(true);
+          return unavailable(false);
+        }
+        booking.status = result.status === 'booked' ? 'booked' : 'unknown';
+      } catch {
+        booking.status = 'unknown';
+      }
+      receipt();
+    };
+  }
+  function receipt() {
+    const { slot, status, email } = booking;
+    if (status === 'checking') {
+      page('Checking this time again…', false);
+      return summary(slot);
+    }
+    if (status === 'booked') {
+      page('Your call is booked.');
+      summary(slot);
+      add(sheet, 'p', 'done', 'The Google Meet invitation goes to ' + email + '.');
+      return;
+    }
+    page('I couldn’t verify your booking.');
+    note('Check your inbox before trying again. If there’s no invitation, contact Daniel to confirm the time.');
+    summary(slot);
+    emailDaniel();
+  }
+  launch.hidden = false;
+  launch.onclick = hello.querySelector('.prompt').onclick =
+    document.getElementById('clip-ask').onclick = () => openClip(false);
+  document.getElementById('clip-book').onclick = () => openClip(true);
+  document.getElementById('clip-times').onclick = () => listTimes();
+  hello.querySelector('.skip').onclick = () => { dismiss(); launch.focus({ preventScroll: true }); };
+  if (!visited && !location.hash && !document.querySelector('dialog[open]')) {
+    launch.classList.add('hello');
+    hello.hidden = false;
+    const fade = () => {
+      if (hello.hidden) return;
+      if (hello.matches(':focus-within,:hover')) setTimeout(fade, 1500);
+      else dismiss();
+    };
+    setTimeout(fade, 12500);
+    window.addEventListener('scroll', dismiss, { once: true, passive: true });
+  }
   dialog.querySelector('.clip-head button').onclick = close;
   dialog.addEventListener('cancel', event => {
     event.preventDefault();

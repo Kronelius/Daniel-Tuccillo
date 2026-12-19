@@ -1,11 +1,13 @@
 import { reply, validChat } from '../scripts/super-clip.mjs';
 
+import { book, validBooking, trainedReply } from '../scripts/forge-bridge.mjs';
+
 const hosts = new Set(['https://workwithdanielt.com', 'https://workwithdanielt.vercel.app']);
 const pages = 'https://kronelius.github.io';
 const maxBytes = 32 * 1024;
 
 // Each warm instance keeps only timestamps and a count, never conversation text.
-export function createHandler(ask, now = Date.now) {
+export function createHandler(ask, now = Date.now, booking = book) {
   let active = 0;
   let starts = [];
   return async function handle(request) {
@@ -31,7 +33,8 @@ export function createHandler(ask, now = Date.now) {
       if (body.byteLength > maxBytes) return empty(413);
       data = JSON.parse(new TextDecoder().decode(body));
     } catch { return empty(400); }
-    if (!validChat(data)) return empty(400);
+    const isBooking = data?.action !== undefined;
+    if (isBooking ? !validBooking(data) : !validChat(data)) return empty(400);
 
     const time = now();
     starts = starts.filter(start => start > time - 3600000);
@@ -39,7 +42,7 @@ export function createHandler(ask, now = Date.now) {
     starts.push(time);
     active++;
     try {
-      return Response.json(await ask(data), { headers });
+      return Response.json(await (isBooking ? booking(data) : ask(data)), { headers });
     } catch {
       return empty(502);
     } finally {
@@ -49,9 +52,9 @@ export function createHandler(ask, now = Date.now) {
 }
 
 export default {
-  fetch: createHandler(data => {
+  fetch: createHandler(data => trainedReply(data, async () => {
     const key = process.env.ANTHROPIC_API_KEY;
     if (!key) throw new Error('Chat unavailable');
     return reply(data, key);
-  })
+  }))
 };

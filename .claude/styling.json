@@ -83,6 +83,19 @@
         "#clip-launch"
       ],
       "root": "#clip[open]"
+    },
+    {
+      "name": "Super Clip booking",
+      "page": "/",
+      "sizes": [
+        "desktop",
+        "phone"
+      ],
+      "open": [
+        "#clip-launch",
+        "#clip-times"
+      ],
+      "root": "#clip[open] .sheet"
     }
   ]
 }

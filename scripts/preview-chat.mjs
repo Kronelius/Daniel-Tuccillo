@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { extname } from 'node:path';
 import { reply, validChat } from './super-clip.mjs';
+import { validBooking } from './forge-bridge.mjs';
 import projects from '../assets/js/projects.js';
 
 const types = {
@@ -26,7 +27,8 @@ async function payload(req) {
   catch { return null; }
 }
 
-export function previewServer(ask) {
+// A preview cannot book real events. Tests inject a simulated calendar.
+export function previewServer(ask, booking = async () => ({ status: 'unavailable' })) {
   // A small test budget shared by all pages, reset only by restarting this private process.
   let active = 0;
   let total = 0;
@@ -47,14 +49,15 @@ export function previewServer(ask) {
       if (req.headers['content-type']?.split(';')[0] !== 'application/json') return finish(415);
       if (+req.headers['content-length'] > maxBytes) return finish(413);
       const data = await payload(req).catch(() => null);
-      if (!validChat(data)) return finish(400);
+      const isBooking = data?.action !== undefined;
+      if (isBooking ? !validBooking(data) : !validChat(data)) return finish(400);
       recent = recent.filter(t => t > Date.now() - 60000);
       if (active >= 2 || recent.length >= 12 || total >= 60) return finish(429);
       recent.push(Date.now());
       active++;
       total++;
       try {
-        const answer = await ask(data);
+        const answer = await (isBooking ? booking(data) : ask(data));
         return finish(200, JSON.stringify(answer), 'application/json');
       } catch {
         // Keep provider errors, credentials and conversation data out of logs and responses.

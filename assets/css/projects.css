@@ -713,10 +713,10 @@ body:has(#contact-card:not([inert])) .clip-launch {
   height: 24px;
 }
 @media (hover: hover) {
-  #clip :is(.clip-content, #clip-input) {
+  #clip :is(.clip-content, #clip-input, .sheet) {
     scrollbar-color: transparent transparent;
   }
-  #clip :is(.clip-content, #clip-input).scroll-active {
+  #clip :is(.clip-content, #clip-input, .sheet).scroll-active {
     scrollbar-color: #6575a7 transparent;
   }
 }
@@ -843,3 +843,76 @@ body:has(#contact-card:not([inert])) .clip-launch {
     width: 46px;
   }
 }
+
+
+/* One shared Super Clip invitation and booking form. */
+#clip-hello[hidden], #clip [hidden],
+html:has(dialog[open]) #clip-hello,
+body:has(#contact-card:not([inert])) #clip-hello { display: none; }
+#clip-hello button, #clip .backchat {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+#clip-hello button:focus-visible, #clip input:focus-visible { outline: 3px solid var(--brand-200); }
+#clip .primary { background: var(--brand); color: white; }
+#clip .sheet input { font: inherit; min-width: 0; }
+#clip .sheet { overflow-wrap: anywhere; }
+#clip .sheet h3 { outline: none; }
+#clip-launch { z-index: 13; }
+#clip-launch span { display: none; }
+#clip-launch img { transform-origin: 50% 80%; }
+#clip-launch.hello img { animation: clip-nod 980ms var(--ease) both; }
+@keyframes clip-nod{0%,100%{transform:none}28%{transform:translate(0,-6px) rotate(-8deg)}60%{transform:translateY(-2px) rotate(5deg)}}
+#clip-hello { position: fixed; bottom: calc(22px + env(safe-area-inset-bottom)); right: calc(clamp(12px,1.7vw,34px) + 80px); z-index: 12; max-width: min(326px,100vw - 24px); border: 1px solid #526cc7; border-radius: 22px 22px 6px 22px; background: linear-gradient(145deg,#1c2d66,#0d1532); color: #f6f8ff; box-shadow: 0 10px 36px #03051977,0 2px 18px #364fff27; animation: clip-appear .35s var(--ease); }
+#clip-hello .prompt { font-size: 16px; line-height: 1.45; text-align: left; display: block; padding: 16px 40px 7px 18px; }
+#clip-hello .skip { display: grid; place-items: center; position: absolute; top: 2px; right: 0; width: 44px; height: 44px; font-size: 23px; color: #d0daff; }
+#clip-hello .talk { display: flex; gap: 8px; justify-content: space-between; padding: 3px 12px 12px; }
+#clip-hello .talk button { display: inline-flex; align-items: center; justify-content: center; line-height: 1.4; font-size: 14px; border-radius: 26px; min-height: 44px; padding: 1.6px 16px 0; background: #273970; font-weight: 500; }
+#clip-hello .talk .primary { background: var(--brand); }
+@keyframes clip-appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:1369px){
+ #clip-hello { top: calc(var(--head) - 6px); bottom: auto; left: max(14px,26% - 26px); right: auto; border-radius: 6px 28px 28px 28px; }
+ .journey { padding-top: calc(var(--head) + 54px); }
+ #clip-hello .prompt { display: none; }
+ #clip-hello .talk { padding: 4px 44px 4px 4px; gap: 4px; }
+ #clip-hello .skip { top: 4px; }
+ .hero:has(h1) { padding-top: max(calc(var(--head) + 62px),12.3vw); }
+}
+@media(max-width:700px){
+ #clip-hello { left: 50%; translate: -50% 0; width: max-content; border-radius: 30px; }
+}
+@media(prefers-reduced-motion:reduce) { #clip-launch.hello img,#clip-hello{animation: none; } }
+#clip { height: min(555px, var(--view-h,100dvh) - 44px); }
+#clip .clip-content { padding-bottom: 0; overflow-wrap: anywhere; }
+#clip .book-actions { padding: 8px 16px; flex: none; }
+#clip .primary,#clip .minor { display: inline-flex; align-items: center; justify-content: center; line-height: 1.4; padding: 10px 17px; min-height: 44px; border-radius: 26px; font-size: 15px; font-weight: 500; }
+#clip .primary { width: 100%; }
+#clip .minor { background: #202e5b; }
+#clip .backchat { display: flex; gap: 8px; align-items: center; min-height: 44px; color: #bdcaff; margin: 0 0 5px; }
+#clip .slots { display: flex; gap: 9px 8px; flex-wrap: wrap; margin: 9px 0 20px; }
+#clip .time { color: #e9edff; background: #1d3064; border-radius: 14px; flex: 1 1 94px; min-height: 46px; padding: 8px 12px; white-space: nowrap; }
+#clip .time:hover,#clip .time:focus-visible { background: #2e37fe; }
+#clip h3 { font-size: 22px; line-height: 1.3; margin-bottom: 6px; }
+#clip .step { font-size: 16px; font-weight: 500; color: #f6f7ff; margin-top: 17px; }
+#clip .sheet { scrollbar-width: thin; overflow: auto; min-height: 0; padding: 0 20px max(20px,env(safe-area-inset-bottom)); flex: 1; overscroll-behavior: contain; }
+#clip .sheet label { display: grid; gap: 6px; margin: 14px 0; font-size: 14px; font-weight: 500; }
+#clip .sheet input { width: 100%; border: 1px solid #526799; background: #101833; color: #f6f7ff; border-radius: 13px; line-height: 1.5; padding: 11px 13px; font-weight: 400; font-size: 16px; }
+#clip .summary { padding: 14px 16px; margin: 14px 0 16px; background: #151f43; border-radius: 16px; overflow-wrap: anywhere; }
+#clip .summary strong { display: block; }
+#clip .done { margin: 20px 0; }
+#clip .alt { color: #cdd9ff; font-size: 15px; text-decoration: underline; }
+#clip .slot-actions { display: grid; gap: 8px; }
+#clip .line-msg { margin-bottom: 14px; }
+#clip .clip-head button { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
+@media(max-width:700px) { #clip{height: var(--view-h,100dvh); } }
+
+@media (max-width: 355px) {
+  #clip-hello { max-width: calc(100vw - 8px); }
+}
+@media (max-height: 460px) {
+  #clip .book-actions, #clip .clip-head { padding-block: 2px; }
+}
+#clip.compact-keyboard:has(.sheet:not([hidden])) .clip-head { display: flex; }
+#clip .small { font-size: 14px; color: #bfcbef; line-height: 1.5; }
