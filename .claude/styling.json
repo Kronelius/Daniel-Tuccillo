@@ -1,27 +1,89 @@
 {
   "demo": "portfolio",
-  "pages": ["/", "/#work"],
+  "pages": [
+    "/",
+    "/#work",
+    "/projects/forge/",
+    "/projects/polishpoint/",
+    "/projects/clean-corner/",
+    "/projects/concordia/",
+    "/projects/leadstart/",
+    "/projects/dealmate/",
+    "/projects/gld/",
+    "/projects/recifeast/"
+  ],
   "panels": [
     {
       "name": "Header contact card",
       "page": "/",
-      "sizes": ["desktop", "phone"],
-      "open": ["#nav .reach"],
+      "sizes": [
+        "desktop",
+        "phone"
+      ],
+      "open": [
+        "#nav .reach"
+      ],
       "root": "#contact-card:not([inert])"
     },
     {
       "name": "Forge desktop gallery",
       "page": "/#forge",
-      "sizes": ["desktop"],
-      "open": ["#forge-desktop-screens [data-title='Dashboard']"],
+      "sizes": [
+        "desktop"
+      ],
+      "open": [
+        "#forge-desktop-screens [data-title='Dashboard']"
+      ],
       "root": "#forge-viewer[open]"
     },
     {
       "name": "Forge Sessions close-up",
       "page": "/#forge",
-      "sizes": ["desktop"],
-      "open": ["#forge-desktop-screens [data-title='Dashboard']", "#forge-viewer .viewer-next"],
+      "sizes": [
+        "desktop"
+      ],
+      "open": [
+        "#forge-desktop-screens [data-title='Dashboard']",
+        "#forge-viewer .viewer-next"
+      ],
       "root": "#forge-viewer[open]"
+    },
+    {
+      "name": "Enlarged project screenshot",
+      "page": "/projects/forge/",
+      "sizes": [
+        "desktop",
+        "phone"
+      ],
+      "open": [
+        ".feature-layout .enlarge"
+      ],
+      "root": "#feature-pop[open]"
+    },
+    {
+      "name": "Super Clip guide",
+      "page": "/",
+      "sizes": [
+        "desktop",
+        "phone"
+      ],
+      "open": [
+        "#clip-launch"
+      ],
+      "root": "#clip[open]"
+    },
+    {
+      "name": "Super Clip sample questions",
+      "page": "/projects/forge/",
+      "sizes": [
+        "desktop",
+        "phone"
+      ],
+      "open": [
+        "#clip-launch",
+        "#clip .clip-switch button:last-child"
+      ],
+      "root": "#clip[open]"
     }
   ]
 }

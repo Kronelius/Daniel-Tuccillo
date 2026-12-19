@@ -4,21 +4,32 @@
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import projects from '../assets/js/projects.js'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
-const html = readFileSync(join(root, 'index.html'), 'utf8')
+const pages = ['index.html', ...projects.map(p => 'projects/' + p.slug + '/index.html')]
 const temp = mkdtempSync(join(tmpdir(), 'portfolio-screens-'))
 const problems = []
-let count = 0
+const decoded = new Map()
 
 try {
+  for (const page of pages) checkPage(page)
+} finally {
+  rmSync(temp, { recursive: true, force: true })
+}
+
+function checkPage(page) {
+  const file = join(root, page)
+  const html = readFileSync(file, 'utf8')
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
     const classes = tag.match(/\bclass="([^"]*)"/)?.[1].split(/\s+/) ?? []
-    if (classes.includes('mark') || classes.includes('portrait')) continue
+    if (classes.some(c => ['mark', 'portrait', 'clip-art'].includes(c))) continue
+    if (classes.includes('expanded-shot')) continue // Filled when the full-size viewer opens.
 
-    const src = tag.match(/\bsrc="([^"]+)"/)?.[1]
+    const path = tag.match(/\bsrc="([^"]+)"/)?.[1]
+    const src = path && relative(root, resolve(dirname(file), path))
     if (!src?.startsWith('assets/img/')) {
       problems.push('Missing local screenshot source in ' + tag)
       continue
@@ -27,27 +38,27 @@ try {
     const height = Number(tag.match(/\bheight="(\d+)"/)?.[1])
     // Decode the full file with macOS's image reader. The BMP header reports
     // the actual dimensions even when the WebP uses lossless compression.
-    const bmp = join(temp, count++ + '.bmp')
+    const bmp = join(temp, 'image.bmp')
     try {
-      execFileSync('/usr/bin/sips', ['-s', 'format', 'bmp', join(root, src), '--out', bmp], { stdio: 'pipe' })
-      const data = readFileSync(bmp)
-      const w = data.readInt32LE(18)
-      const h = Math.abs(data.readInt32LE(22))
+      if (!decoded.has(src)) {
+        execFileSync('/usr/bin/sips', ['-s', 'format', 'bmp', join(root, src), '--out', bmp], { stdio: 'pipe' })
+        const data = readFileSync(bmp)
+        decoded.set(src, [data.readInt32LE(18), Math.abs(data.readInt32LE(22))])
+      }
+      const [w, h] = decoded.get(src)
       if (width !== w || height !== h) {
-        problems.push(src + ' is ' + w + ' × ' + h + '. Check the width and height in index.html.')
+        problems.push(src + ' is ' + w + ' × ' + h + '. Check the width and height in ' + page + '.')
       }
     } catch (error) {
       problems.push('Cannot decode ' + src + ' with macOS sips. ' + error.message)
     }
   }
-} finally {
-  rmSync(temp, { recursive: true, force: true })
 }
 
-if (!count) problems.push('No app screenshots found in index.html.')
+if (!decoded.size) problems.push('No app screenshots found.')
 if (problems.length) {
   console.error(problems.join('\n'))
   process.exitCode = 1
 } else {
-  console.log(count + ' app screenshots decoded and matched their dimensions in index.html.')
+  console.log(decoded.size + ' unique app screenshots decoded and matched across ' + pages.length + ' pages.')
 }

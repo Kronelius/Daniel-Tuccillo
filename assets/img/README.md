@@ -6,6 +6,11 @@
 
 ## Selected work
 
+The [PolishPoint workday](polishpoint/cleaner.webp) and
+[Clean Corner checklist](shots/clean-corner-cleaner.webp) show the cleaner app with sample
+visits. Each appears on its own project page. The [Super Clip artwork](forge/super-clip.webp)
+is shared between the guide and its launcher.
+
 Use real app screens with sample data. Capture the desktop galleries at 1422 × 921 CSS pixels and
 double resolution. In Forge the session sidebar should take up about a quarter of the width, with
 five dashboard tiles across. Leave the rest of the list below the fold. The [layout](../css/styles.css)
@@ -16,7 +21,7 @@ The Forge [dashboard](forge/desktop.webp), [Sessions](forge/sessions-desktop.web
 use the base Forge theme in dark mode. Keep the space
 theme on all five [phone screens](forge/), each 804 × 1748 pixels. Keep the Repos view at the same
 scale as the other screens, even when more projects appear below the fold. Use the current GLD mark,
-Classic Super Clippy, and no Focus selections. The Repos capture uses an idle list without status badges.
+Classic Super Clip, and no Focus selections. The Repos capture uses an idle list without status badges.
 
 The [PolishPoint images](polishpoint/) show a single sample visit to Flagler Townhomes in the offline
 demo. The 2844 × 1842 office record includes all five clock entries. The [schedule](polishpoint/schedule.webp),

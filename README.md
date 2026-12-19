@@ -10,9 +10,13 @@ the outside of each screen, including the expanded Forge viewer. The captures re
 ## Files
 
 ```
-index.html              The whole page (all copy and every app window lives here)
+index.html              Homepage, galleries, shared header, contact panel and footer
 assets/css/styles.css   Design tokens in :root at the top
-assets/js/main.js       Scrolling header, contact card and project galleries
+assets/js/main.js       Navigation, galleries, screenshot viewer and scroll animations
+assets/css/projects.css Project pages and the Super Clip panel
+assets/js/projects.js   Shared source for the project pages and guide
+assets/js/super-clip.js In-browser guided demos and sample answers
+projects/               Static HTML pages linked from Selected work
 assets/fonts/           Poppins Latin weights 400 to 700 and the SIL Open Font License
 assets/img/magnificence/ Forge sky artwork for desktop and phone
 assets/img/forge/       Forge icon, three desktop and five phone screenshots
@@ -21,7 +25,7 @@ assets/img/gld/         GLD icon and six phone screenshots
 assets/img/dealmate/    DealMate Portal icon, four desktop and four phone screenshots
 assets/img/shots/       ReciFeast icon and phone screens, plus the other desktop captures
 assets/img/             og-image.jpg for shared links
-scripts/                The site's checks (npm test); package.json only runs them
+scripts/                Project page renderer and website checks
 ```
 
 ## Page structure
@@ -30,7 +34,20 @@ The introduction leads to Selected work. Web Apps opens with Forge, PolishPoint,
 Concordia Floors, LeadStart and DealMate Portal. Mobile Apps follows with GLD and ReciFeast side by side.
 The rest of the page covers How I work, What I do, Now and About, and Contact.
 
+Each Explore link leads to a separate project page. Screenshots alternate sides on desktop.
+At 760 CSS pixels and below each image sits above its description. Reduced motion shows the
+content immediately. The text and images are available even with JavaScript disabled.
+
+Super Clip uses local examples and makes no AI calls. The guide opens on the closest feature
+on a project page. On the homepage the guide follows the project in view and defaults to Forge.
+Questions and drafts stay in memory for the current document.
+
 ## Editing
+
+- **Project pages** use [the project list](assets/js/projects.js) for the screenshots, features,
+  stack and guide. Forge’s phone notes are grouped with its Sessions screenshot. After editing
+  this list or the shared header, footer or Super Clip markup in the homepage, run
+  `npm run projects` and commit the updated pages. GitHub Pages serves the files directly.
 
 - **Backend details** sit below each project’s screenshots in Selected work. In the project’s
   `.backend` block, give each tool its own `span` in `.backend-tools`. A second paragraph is optional.
@@ -82,7 +99,7 @@ python3 -m http.server 8766   # then open http://localhost:8766
 against the page. Follow the [capture guide](assets/img/README.md#app-styling) to preserve each app’s
 own borders, dividers and colors.
 
-## Redesign, December 2026 (Super Clippy's idea #1399)
+## Redesign, December 2026 (Super Clip's idea #1399)
 
 The first refresh of this site (earlier in December) was rebuilt as the Gilt Editorial direction. Three directions
 were drawn first with GPT Image 2 through Codex, and the Gilt Editorial one was picked. The original design used

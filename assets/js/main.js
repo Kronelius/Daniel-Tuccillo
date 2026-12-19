@@ -412,3 +412,89 @@ function desktopViewer(dialog, shots, select) {
   syncMode();
   return open;
 }
+
+// Project pages use ordinary sections so they also work without animation or JS.
+(function () {
+  const page = document.querySelector('.journey');
+  if (!page) return;
+  const popup = document.getElementById('feature-pop');
+  const image = popup.querySelector('img');
+  const caption = popup.querySelector('.shot-choice span');
+  const rows = [...page.querySelectorAll('.feature-layout')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const small = matchMedia('(max-width: 760px)');
+  const moving = new Map();
+  let arrivals;
+
+  function finishEntry(element) {
+    arrivals?.unobserve(element);
+    element.classList.remove('arriving');
+    moving.get(element)?.finish();
+  }
+
+  for (const row of rows) {
+    const trigger = row.querySelector('.enlarge');
+    trigger.addEventListener('click', () => {
+      const original = trigger.querySelector('img');
+      image.src = original.src;
+      image.alt = original.alt;
+      caption.textContent = row.querySelector('.feature-kind').textContent.split(' · ')[1];
+      popup.showModal();
+    });
+    row.addEventListener('focusin', () => {
+      for (const part of row.children) finishEntry(part);
+    });
+  }
+  popup.querySelector('button').addEventListener('click', () => popup.close());
+  popup.addEventListener('click', event => {
+    if (event.target === popup) popup.close();
+  });
+
+  // A direct link from the guide can point to a screen on another page.
+  function showTarget() {
+    const row = document.getElementById(location.hash.slice(1));
+    if (!rows.includes(row)) return;
+    row.scrollIntoView({ block: 'center', behavior: 'instant' });
+    row.querySelector('.enlarge').focus({ preventScroll: true });
+  }
+  // Wait for native fragment navigation to finish before assigning keyboard focus.
+  window.addEventListener('pageshow', event => {
+    if (location.hash && !event.persisted) {
+      document.fonts.ready.then(() => requestAnimationFrame(showTarget));
+    }
+  });
+  window.addEventListener('hashchange', showTarget);
+
+  if (reduced.matches || !window.IntersectionObserver || !Element.prototype.animate) return;
+  arrivals = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !target.classList.contains('arriving')) continue;
+      arrivals.unobserve(target);
+      target.classList.remove('arriving');
+      if (reduced.matches || target.matches(':focus-within')) continue;
+
+      const x = getComputedStyle(target).getPropertyValue('--from-x').trim() || '0px';
+      const y = small.matches ? 24 : 15;
+      const animation = target.animate([
+        { opacity: 0, transform: 'translate(' + x + ', ' + y + 'px)' },
+        { opacity: 1, transform: 'translate(0, 0)' }
+      ], {
+        duration: small.matches ? 450 : 560,
+        delay: !small.matches && target.matches('.feature-copy') ? 65 : 0,
+        easing: 'cubic-bezier(.21,.72,.24,1)',
+        fill: 'backwards'
+      });
+      moving.set(target, animation);
+      animation.oncancel = animation.onfinish = () => moving.delete(target);
+    }
+  }, { rootMargin: '0px 0px -32px 0px' });
+  for (const part of page.querySelectorAll('.stage, .feature-copy')) {
+    part.classList.add('arriving');
+    arrivals.observe(part);
+  }
+  reduced.addEventListener('change', () => {
+    arrivals.disconnect();
+    page.querySelectorAll('.arriving').forEach(finishEntry);
+    for (const animation of moving.values()) animation.finish();
+  }, { once: true });
+})();
