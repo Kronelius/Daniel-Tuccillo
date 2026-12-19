@@ -40,7 +40,11 @@ The rest of the page covers How I work, What I do, Now and About, and Contact.
 
 The homepage signature is drawn in two inline SVGs with a text heading for assistive
 technology. The shared browser icons in `assets/img/dt.svg` and `assets/img/dt.png`
-use the same DT paths as the header.
+use the same DT paths as the header. `assets/img/apple-touch-icon.png` is the same drawing at
+180 × 180 on a square navy ground. iPhones, Safari's Favorites and Forge's project tile
+use it, since anything larger than 32 pixels would blur the small PNG. Render both PNGs
+from `dt.svg` at their exact size and never upscale an existing one. Remove `rx="7"`
+from the touch icon because iOS rounds the corners itself.
 
 Each Explore link leads to a separate project page. Screenshots alternate sides on desktop.
 At 760 CSS pixels and below each image sits above its description. Reduced motion shows the

@@ -130,12 +130,21 @@ test('the private server serves all nine pages, guards the API and limits reques
     const icons = [...html.matchAll(/<link rel="icon" [^>]*href="([^"]+)"/g)];
     assert.deepEqual(icons.map(m => new URL(m[1], origin + path).pathname),
       ['/assets/img/dt.png', '/assets/img/dt.svg']);
+    // The large icon phones, Safari's Favorites and Forge's project tile draw, so none of them stretches the 32px one.
+    const touch = [...html.matchAll(/<link rel="apple-touch-icon" sizes="180x180" href="([^"]+)"/g)];
+    assert.deepEqual(touch.map(m => new URL(m[1], origin + path).pathname), ['/assets/img/apple-touch-icon.png']);
   }
   for (const ext of ['png', 'svg']) {
     const icon = await fetch(origin + '/assets/img/dt.' + ext);
     assert.equal(icon.status, 200);
     assert.equal(icon.headers.get('Content-Type'), ext === 'png' ? 'image/png' : 'image/svg+xml');
   }
+  const touchIcon = await fetch(origin + '/assets/img/apple-touch-icon.png');
+  assert.equal(touchIcon.status, 200);
+  assert.equal(touchIcon.headers.get('Content-Type'), 'image/png');
+  const header = Buffer.from(await touchIcon.arrayBuffer());
+  // PNG's IHDR: width and height at bytes 16 and 20, colour type at 25 (2 is RGB, no see-through corners).
+  assert.deepEqual([header.readUInt32BE(16), header.readUInt32BE(20), header[25]], [180, 180, 2]);
   for (const path of ['/.git/config', '/scripts/preview-chat.mjs', '/mockups/super-clip-chat.html']) {
     assert.equal((await fetch(origin + path)).status, 404);
   }
