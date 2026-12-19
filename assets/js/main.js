@@ -84,7 +84,10 @@ document.querySelectorAll('.deck').forEach(function (deck) {
   const scenes = isPhone && showcase ? showcase.querySelectorAll('.scene') : [];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = n => Math.max(0, Math.min(shots.length - 1, n));
-  const width = () => shots[0].getBoundingClientRect().width;
+  // A tilted phone's bounding box includes part of its height. Use the unrotated slide width.
+  const width = deck.closest('.handset')
+    ? () => track.scrollWidth / shots.length
+    : () => shots[0].getBoundingClientRect().width;
   const number = n => String(n).padStart(2, '0');
 
   function arrow(next) {
@@ -147,7 +150,10 @@ document.querySelectorAll('.deck').forEach(function (deck) {
     shots.forEach((shot, i) => {
       if (shot.matches('button')) shot.tabIndex = i === n ? 0 : -1;
       shot.setAttribute('aria-hidden', String(i !== n));
-      scenes[i]?.setAttribute('aria-hidden', String(i !== n));
+    });
+    scenes.forEach((scene, i) => {
+      const slide = Number(scene.dataset.slide || i + 1);
+      scene.setAttribute('aria-hidden', String(slide !== n + 1));
     });
     index.textContent = number(n + 1);
   }

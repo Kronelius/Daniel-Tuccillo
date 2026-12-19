@@ -19,15 +19,16 @@ assets/img/forge/       Forge icon, three desktop and five phone screenshots
 assets/img/polishpoint/ PolishPoint icon, four desktop and three phone screenshots
 assets/img/gld/         GLD icon and six phone screenshots
 assets/img/dealmate/    DealMate Portal icon, four desktop and four phone screenshots
-assets/img/shots/       ReciFeast and the other desktop captures
+assets/img/shots/       ReciFeast icon and phone screens, plus the other desktop captures
 assets/img/             og-image.jpg for shared links
 scripts/                The site's checks (npm test); package.json only runs them
 ```
 
 ## Page structure
 
-Opening (name, introduction and link to work) then Selected work (Forge, PolishPoint, GLD, Clean Corner,
-Concordia Floors, ReciFeast, LeadStart and DealMate Portal), How I work, What I do, Now and About, Contact.
+The introduction leads to Selected work. Mobile Apps puts GLD and ReciFeast side by side.
+Web Apps follows with Forge, PolishPoint, Clean Corner, Concordia Floors, LeadStart and DealMate Portal.
+The rest of the page covers How I work, What I do, Now and About, and Contact.
 
 ## Editing
 
@@ -35,8 +36,9 @@ Concordia Floors, ReciFeast, LeadStart and DealMate Portal), How I work, What I 
   `.backend` block, give each tool its own `span` in `.backend-tools`. Use the second paragraph
   for one decision the code makes. Check it against the app’s source.
 - **Galleries** use one `.deck` per display. Keep the screenshots in its `.screens` element, give
-  each strip a unique ID and label, and put any phone captions in the same order. The script adds
-  the controls and counts the slides. Each display keeps its place independently.
+  each strip a unique ID and label, and put phone captions in slide order. When a slide has no
+  caption, set `data-slide` on each remaining `.scene` to its slide number, counting from 1.
+  The script adds the controls and counts the slides. Each display keeps its place independently.
 - **Desktop navigation** appears inside a display when the pointer moves over it. Click anywhere in
   either shaded strip. The strips fade when the pointer leaves or rests for two seconds. Keyboard
   focus keeps the controls visible. On touchscreens, swipe or tap the arrows below each display.
@@ -50,9 +52,9 @@ Concordia Floors, ReciFeast, LeadStart and DealMate Portal), How I work, What I 
 - **[PolishPoint](index.html#polishpoint)** shows the office record, schedule, dashboard and customers.
   The phone shows a visit, its checklist and the office dashboard. Tap the middle of either display to enlarge it. Tap again
   or press Escape to return. Both enlarged displays retain their own navigation.
-- **[GLD](index.html#gld)** pairs the caption with six phone screens covering Today, a habit’s month,
-  Workouts, the coach, Travel Mode and the Google connection.
-- **ReciFeast** shows two phone screens. **Clean Corner**, **Concordia Floors** and **LeadStart** each
+- **[GLD](index.html#gld)** opens on Today without a caption. The other five screens have captions
+  for a habit’s month, Workouts, the coach, Travel Mode and the Google connection.
+- **[ReciFeast](index.html#recifeast)** shows two phone screens. **Clean Corner**, **Concordia Floors** and **LeadStart** each
   have three desktop screenshots. See the [capture guide](assets/img/README.md#selected-work) for
   viewport sizes and arrow colors.
 - **A piece's link** is the `.go` line in its text. Pieces with no public link say so in a `.go.none` line.
