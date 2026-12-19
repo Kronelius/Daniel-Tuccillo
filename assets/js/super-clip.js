@@ -100,6 +100,52 @@
     return el;
   }
 
+  function thinking() {
+    const progress = line('pending', '');
+    progress.setAttribute('role', 'status');
+    progress.setAttribute('aria-label', 'Super Clip is thinking');
+    for (let n = 0; n < 3; n++) {
+      const dot = document.createElement('i');
+      dot.setAttribute('aria-hidden', 'true');
+      progress.append(dot);
+    }
+    return progress;
+  }
+
+  const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+  async function typeReply(progress, answer) {
+    // Only the finished line goes into the accessible log. Keep the animation local to this turn.
+    const animateText = () => !reduced.matches && !document.hidden && dialog.open && !form.hidden;
+    if (!animateText()) return;
+    const letters = typeof Intl.Segmenter === 'function'
+      ? Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(answer), s => s.segment)
+      : Array.from(answer);
+    const text = document.createTextNode('');
+    progress.setAttribute('aria-hidden', 'true');
+    progress.removeAttribute('role');
+    progress.removeAttribute('aria-label');
+    progress.className = 'line-msg reply typing';
+    progress.replaceChildren(text);
+
+    // About 50 characters per second, capped at 4.2 seconds even for a long answer.
+    const step = Math.min(20, 4200 / letters.length);
+    const start = performance.now();
+    let cursor = 0;
+    while (progress.isConnected && animateText()) {
+      const end = Math.min(letters.length, Math.floor((performance.now() - start) / step) + 1);
+      text.appendData(letters.slice(cursor, end).join(''));
+      cursor = end;
+      if (cursor === letters.length) break;
+      // Reserve the rest of the current word so it doesn't jump to the next line mid-word.
+      // Let long unbroken strings wrap normally without creating blank lines below the text.
+      const word = letters.slice(cursor, cursor + 25).join('').split(/\s/, 1)[0];
+      progress.dataset.tail = /\s/.test(letters[cursor - 1]) || word.length > 24 ? '' : word;
+      if (pinned) content.scrollTop = content.scrollHeight;
+      await pause(34);
+    }
+  }
+
   // Build links from the site's own project list. Never render model HTML or URLs.
   function linkTo(target) {
     if (!target) return;
@@ -155,30 +201,40 @@
     pending = pinned = true;
     input.value = '';
     line('me', question);
-    const progress = line('pending', 'Thinking…');
+    const progress = thinking();
     layout();
     input.focus({ preventScroll: true });
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 35000);
+    const earliestReply = performance.now() + 2000;
     try {
       const { answer, link } = await post({
         context, question, history: thread.slice(-4).map(({ question, answer }) => ({ question, answer }))
-      }, controller.signal);
+      }, controller.signal).finally(async () => {
+        // The request and the dots run together. A slow reply needs no extra delay.
+        clearTimeout(timeout);
+        const remaining = earliestReply - performance.now();
+        if (remaining > 0) await pause(Math.ceil(remaining));
+      });
+      if (!progress.isConnected) return;
       if (typeof answer !== 'string' || !answer.trim()) throw new Error('No reply');
-      progress.remove();
-      line('reply', answer);
-      if (typeof link === 'string') linkTo(link);
+      // Save the complete exchange before typing so navigation never restores half a reply.
       thread.push({ question, answer, link });
       thread = thread.slice(-24);
       try { sessionStorage.setItem(memory, JSON.stringify(thread)); } catch { /* In-memory only. */ }
+      await typeReply(progress, answer);
+      if (!progress.isConnected) return;
+      progress.remove();
+      line('reply', answer);
+      if (typeof link === 'string') linkTo(link);
     } catch {
+      if (!progress.isConnected) return;
       progress.remove();
       if (!input.value) input.value = question;
       line('reply', 'I couldn’t get a reply. Please try again in a moment or contact Daniel.');
       linkTo('contact');
     } finally {
-      clearTimeout(timeout);
       pending = false;
       layout();
     }

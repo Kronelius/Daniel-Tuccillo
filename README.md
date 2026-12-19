@@ -52,6 +52,12 @@ origin. Up to 24 exchanges remain in session storage and the last four provide c
 reply. Booking fields never enter that storage or the model request. The launcher introduces
 itself once per tab and the booking shortcut remains in chat.
 
+When someone sends a message, the request starts immediately. Three dots stay visible for
+at least two seconds while Super Clip waits for the answer. New replies appear progressively,
+with any related link at the end. With Reduce Motion enabled, the dots stay still and the
+answer appears in full after the same wait. Opening chat history and checking the calendar
+do not use this delay.
+
 The Website trainer in Forge’s Super Clip page manages draft examples and offers a private
 test before publication. The server requests an approved answer for the current question only.
 If there is no match or the Studio is offline, the catalog chat still works. No website route
