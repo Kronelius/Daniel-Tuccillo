@@ -169,18 +169,19 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
   line-height: 1.55; color: var(--accent);
 }
 .hero h1 {
-  margin: 12px auto 22px; font-size: min(9.4vw, 127px); line-height: 1.15; letter-spacing: -.065em;
-  word-spacing: 0.058em; font-weight: 600; color: #f7f9ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 74vw, 820px);
+  margin: 16px auto 20px;
+  color: #f7f9ff;
 }
+.hero h1 svg { display: block; width: 48%; }
+.hero h1 svg:last-child { width: 52%; color: #a8b8ff; }
 .location { display: flex; justify-content: center; gap: 12px; align-items: center; color: #c5d0ff; }
 .location::before {
   content: ''; width: 7px; height: 7px; border-radius: 50%; background: #c0d4ff;
   box-shadow: 0 0 5px 1px #657aff, 0 0 16px 3px var(--brand);
-}
-.hero h1 span {
-  padding-inline: .08em; margin-inline: -.08em; color: #b3c2ff;
-  background: linear-gradient(114deg, #edf2ff 2%, #b3c8ff 40%, #899eff 86%, #9aafff);
-  background-clip: text; -webkit-text-fill-color: transparent;
 }
 .method {
   margin: 12px auto 0; max-width: 65ch; text-wrap: balance;
@@ -732,8 +733,9 @@ html:has(.viewer[open]) { overflow: hidden; }
   .sky {
     background: var(--sky-phone) center top / 100% auto no-repeat;
   }
-  .hero h1 { font-size: clamp(54px, 15.4vw, 88px); line-height: 1.04; letter-spacing: -.057em; margin: 18px auto 22px; }
-  .hero h1 span { display: block; padding-inline: 0; margin-inline: 0; }
+  .hero h1 { flex-direction: column; width: min(84%, 290px); margin: 18px auto 22px; }
+  .hero h1 svg { width: 89%; margin-right: 9%; }
+  .hero h1 svg:last-child { width: 97%; margin: -9% 0 0 6%; }
   .tagline { font-size: clamp(18px, 4.65vw, 22px); max-width: 25em; }
   .location { font-size: 14px; letter-spacing: .08em; gap: 9px; }
   .btn { min-height: 50px; font-size: 15px; padding-inline: 24px; }
@@ -931,9 +933,6 @@ html:has(.viewer[open]) { overflow: hidden; }
   .method { font-size: 15px; }
   .location { letter-spacing: .045em; }
   .gallery .intro .identity { gap: 10px; }
-}
-@media (forced-colors: active) {
-  .hero h1 span { -webkit-text-fill-color: currentColor; }
 }
 
 /* Mobile Apps. Align both phones and their backend notes, even with different amounts of copy. */

@@ -9,7 +9,8 @@ import projects from '../assets/js/projects.js';
 
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
-  '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png'
+  '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png',
+  '.svg': 'image/svg+xml'
 };
 const pages = new Set(['/index.html', ...projects.map(p => '/projects/' + p.slug + '/index.html')]);
 const root = new URL('../', import.meta.url);

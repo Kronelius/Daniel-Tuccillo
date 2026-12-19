@@ -531,12 +531,11 @@ html:has(.clip-pane[open]) {
 }
 .clip-launch {
   position: fixed;
-  z-index: 9;
+  z-index: 13;
   bottom: calc(20px + env(safe-area-inset-bottom));
   right: clamp(12px, 1.7vw, 34px);
   display: flex;
   align-items: center;
-  gap: 8px;
   background: transparent;
   border-radius: 36px;
   padding: 0;
@@ -545,22 +544,8 @@ html:has(.clip-pane[open]) {
   display: block;
   object-fit: contain;
   filter: drop-shadow(0 4px 13px #3d5cff80);
-  width: 65px;
-  height: 80px;
-}
-.clip-launch span {
-  background: #162351;
-  border: 1px solid #5f7aff;
-  color: white;
-  padding: 10px 17px;
-  line-height: 1.5;
-  white-space: nowrap;
-  font-weight: 500;
-  border-radius: 30px;
-  box-shadow: 0 6px 20px #0006;
-}
-.clip-launch:hover span {
-  background: #283fc3;
+  width: 97.5px;
+  height: 120px;
 }
 html:has(dialog[open]) .clip-launch,
 body:has(#contact-card:not([inert])) .clip-launch {
@@ -754,14 +739,6 @@ body:has(#contact-card:not([inert])) .clip-launch {
   .technical {
     padding: 23px 0;
   }
-  .clip-launch {
-    bottom: calc(16px + env(safe-area-inset-bottom));
-    right: 12px;
-  }
-  .clip-launch img {
-    width: 51px;
-    height: 63px;
-  }
   .clip-pane {
     border: 0;
     border-radius: 0;
@@ -821,52 +798,6 @@ body:has(#contact-card:not([inert])) .clip-launch {
 .compact-keyboard #clip-input {
   max-height: 44px;
 }
-@media (max-width: 1719px) {
-  .clip-launch span {
-    display: none;
-  }
-  .clip-launch:hover span,
-  .clip-launch:focus-visible span {
-    display: block;
-    position: absolute;
-    right: calc(100% + 8px);
-    pointer-events: none;
-  }
-}
-@media (max-width: 1369px) {
-  .clip-launch {
-    inset: calc((var(--head) - 60px) / 2) auto auto 26%;
-    z-index: 11;
-    transform: translateX(-50%);
-  }
-  .clip-launch img {
-    width: 50px;
-    height: 60px;
-  }
-  .clip-launch:hover span,
-  .clip-launch:focus-visible span {
-    right: auto;
-    left: calc(100% + 8px);
-  }
-}
-@media (max-width: 880px) {
-  .clip-launch:hover span,
-  .clip-launch:focus-visible span {
-    display: none;
-  }
-}
-@media (max-width: 700px) {
-  .clip-launch {
-    left: calc(50% - 29px);
-    top: calc((var(--head) - 54px) / 2);
-  }
-  .clip-launch img {
-    height: 54px;
-    width: 46px;
-  }
-}
-
-
 /* One shared Super Clip invitation and booking form. */
 #clip-hello[hidden], #clip [hidden],
 html:has(dialog[open]) #clip-hello,
@@ -882,28 +813,116 @@ body:has(#contact-card:not([inert])) #clip-hello { display: none; }
 #clip .sheet input { font: inherit; min-width: 0; }
 #clip .sheet { overflow-wrap: anywhere; }
 #clip .sheet h3 { outline: none; }
-#clip-launch { z-index: 13; }
-#clip-launch span { display: none; }
 #clip-launch img { transform-origin: 50% 80%; }
 #clip-launch.hello img { animation: clip-nod 980ms var(--ease) both; }
 @keyframes clip-nod{0%,100%{transform:none}28%{transform:translate(0,-6px) rotate(-8deg)}60%{transform:translateY(-2px) rotate(5deg)}}
-#clip-hello { position: fixed; bottom: calc(22px + env(safe-area-inset-bottom)); right: calc(clamp(12px,1.7vw,34px) + 80px); z-index: 12; max-width: min(326px,100vw - 24px); border: 1px solid #526cc7; border-radius: 22px 22px 6px 22px; background: linear-gradient(145deg,#1c2d66,#0d1532); color: #f6f8ff; box-shadow: 0 10px 36px #03051977,0 2px 18px #364fff27; animation: clip-appear .35s var(--ease); }
-#clip-hello .prompt { font-size: 16px; line-height: 1.45; text-align: left; display: block; padding: 16px 40px 7px 18px; }
-#clip-hello .skip { display: grid; place-items: center; position: absolute; top: 2px; right: 0; width: 44px; height: 44px; font-size: 23px; color: #d0daff; }
-#clip-hello .talk { display: flex; gap: 8px; justify-content: space-between; padding: 3px 12px 12px; }
-#clip-hello .talk button { display: inline-flex; align-items: center; justify-content: center; line-height: 1.4; font-size: 14px; border-radius: 26px; min-height: 44px; padding: 1.6px 16px 0; background: #273970; font-weight: 500; }
-#clip-hello .talk .primary { background: var(--brand); }
-@keyframes clip-appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-@media(max-width:1369px){
- #clip-hello { top: calc(var(--head) - 6px); bottom: auto; left: max(14px,26% - 26px); right: auto; border-radius: 6px 28px 28px 28px; }
- .journey { padding-top: calc(var(--head) + 54px); }
- #clip-hello .prompt { display: none; }
- #clip-hello .talk { padding: 4px 44px 4px 4px; gap: 4px; }
- #clip-hello .skip { top: 4px; }
- .hero:has(h1) { padding-top: max(calc(var(--head) + 62px),12.3vw); }
+/* The tail turns toward Super Clip in the corner, beside the nav or above the greeting. */
+#clip-hello {
+  --bubble: #3445c4;
+  position: fixed;
+  z-index: 12;
+  bottom: calc(71px + env(safe-area-inset-bottom));
+  right: calc(clamp(12px, 1.7vw, 34px) + 111px);
+  width: min(262px, 100vw - 28px);
+  background: var(--bubble);
+  color: white;
+  border-radius: 21px;
+  filter: drop-shadow(0 7px 15px #02072370) drop-shadow(0 0 12px #4159ff38);
+  animation: clip-appear .35s var(--ease);
 }
-@media(max-width:700px){
- #clip-hello { left: 50%; translate: -50% 0; width: max-content; border-radius: 30px; }
+#clip-hello::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: 24px;
+  height: 16px;
+  background: var(--bubble);
+  clip-path: path("M0 16Q12 12 14 0Q22 7 24 16Z");
+  top: calc(50% - 7px);
+  right: -19px;
+  transform: rotate(90deg);
+}
+#clip-hello .prompt {
+  display: block;
+  width: 100%;
+  border-radius: inherit;
+  font: 500 15px/1.45 var(--sans);
+  text-align: left;
+  text-wrap: balance;
+  padding: 12px 42px 12px 18px;
+}
+#clip-hello .skip {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: calc(50% - 22px);
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #dae0ff;
+}
+#clip-hello .skip:hover { color: white; }
+@keyframes clip-appear {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 1369px) {
+  .clip-launch {
+    inset: 0 auto auto 26%;
+    transform: translateX(-50%);
+  }
+  .clip-launch img { width: 75px; height: 90px; }
+  #clip-hello {
+    inset: 10px auto auto calc(26% + 54px);
+  }
+  #clip-hello::before {
+    left: -19px;
+    right: auto;
+    transform: rotate(-90deg);
+  }
+  .journey { padding-top: calc(var(--head) + 54px); }
+  .hero:has(h1) { padding-top: max(calc(var(--head) + 62px), 12.3vw); }
+}
+@media (max-width: 999px) {
+  #clip-hello {
+    top: 108px;
+    left: 26%;
+    translate: -50% 0;
+  }
+  #clip-hello::before {
+    left: calc(50% - 12px);
+    top: -15px;
+    transform: none;
+  }
+  .hero:has(h1), .journey { padding-top: 196px; }
+  html:has(#clip-hello:not([hidden])) { scroll-padding-top: 190px; }
+}
+.clip-hand { display: none; }
+@media (max-width: 700px), (pointer: coarse) and (max-height: 500px) {
+  .clip-launch {
+    inset: auto calc(14px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) auto;
+    transform: none;
+  }
+  .clip-launch img { width: 51.75px; height: 60.75px; }
+  #clip-hello { display: none; }
+  .clip-launch.hello .clip-hand {
+    display: block;
+    position: absolute;
+    top: 3px;
+    left: -21px;
+    transform: rotate(-16deg);
+    filter: drop-shadow(0 1px 1px #070d27) drop-shadow(0 0 5px #101633);
+  }
+  .clip-launch.hello::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 -25px;
+  }
+  .journey { padding-top: calc(var(--head) + 54px); }
+  .hero:has(h1) { padding-top: max(calc(var(--head) + 62px), 12.3vw); }
+  html:has(#clip-hello:not([hidden])) { scroll-padding: calc(var(--head) + 20px) 0 88px; }
+  .footer { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
 }
 @media(prefers-reduced-motion:reduce) { #clip-launch.hello img,#clip-hello{animation: none; } }
 #clip { height: min(555px, var(--view-h,100dvh) - 44px); }
@@ -930,9 +949,6 @@ body:has(#contact-card:not([inert])) #clip-hello { display: none; }
 #clip .clip-head button { display: grid; place-items: center; min-width: 44px; min-height: 44px; }
 @media(max-width:700px) { #clip{height: var(--view-h,100dvh); } }
 
-@media (max-width: 355px) {
-  #clip-hello { max-width: calc(100vw - 8px); }
-}
 @media (max-height: 460px) {
   #clip .book-actions, #clip .clip-head { padding-block: 2px; }
 }

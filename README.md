@@ -38,6 +38,10 @@ The introduction leads to Selected work. Web Apps opens with Forge, PolishPoint,
 Concordia Floors, LeadStart and DealMate Portal. Mobile Apps follows with GLD and ReciFeast side by side.
 The rest of the page covers How I work, What I do, Now and About, and Contact.
 
+The homepage signature is drawn in two inline SVGs with a text heading for assistive
+technology. The shared browser icons in `assets/img/dt.svg` and `assets/img/dt.png`
+use the same DT paths as the header.
+
 Each Explore link leads to a separate project page. Screenshots alternate sides on desktop.
 At 760 CSS pixels and below each image sits above its description. Reduced motion shows the
 content immediately. The text and images are available even with JavaScript disabled.
@@ -49,8 +53,10 @@ and each project page. Enter sends a message and Shift+Enter inserts a line brea
 The chat remembers the project or feature in view when it opens. Closing and reopening it keeps
 the draft while the page is open. Successful messages follow links in this tab on the same
 origin. Up to 24 exchanges remain in session storage and the last four provide context for each
-reply. Booking fields never enter that storage or the model request. The launcher introduces
-itself once per tab and the booking shortcut remains in chat.
+reply. Booking fields never enter that storage or the model request. Super Clip greets visitors
+with a desktop speech bubble or a raised hand beside the character at the bottom right on phones.
+The greeting stays through scrolling until the visitor opens chat or dismisses the desktop bubble.
+This choice lasts for the tab. Chat opens with an introduction and a booking shortcut.
 
 When someone sends a message, the request starts immediately. Three dots stay visible for
 at least two seconds while Super Clip waits for the answer. New replies appear progressively,

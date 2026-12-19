@@ -123,7 +123,18 @@ test('the private server serves all nine pages, guards the API and limits reques
   for (const path of ['/', ...projects.map(p => '/projects/' + p.slug + '/')]) {
     const html = await (await fetch(origin + path)).text();
     assert.equal(html.match(/<textarea id="clip-input"/g)?.length, 1);
-    assert.doesNotMatch(html, /clip-switch|Guided demo|ANTHROPIC_API_KEY|Sample replies/);
+    assert.equal(html.match(/class="clip-hand"/g)?.length, 1);
+    assert.match(html, /class="line-msg reply">I’m Super Clip, Daniel’s personal assistant/);
+    assert.match(html, /id="clip-times"/);
+    assert.doesNotMatch(html, /clip-ask|clip-book|clip-switch|Guided demo|ANTHROPIC_API_KEY|Sample replies/);
+    const icons = [...html.matchAll(/<link rel="icon" [^>]*href="([^"]+)"/g)];
+    assert.deepEqual(icons.map(m => new URL(m[1], origin + path).pathname),
+      ['/assets/img/dt.png', '/assets/img/dt.svg']);
+  }
+  for (const ext of ['png', 'svg']) {
+    const icon = await fetch(origin + '/assets/img/dt.' + ext);
+    assert.equal(icon.status, 200);
+    assert.equal(icon.headers.get('Content-Type'), ext === 'png' ? 'image/png' : 'image/svg+xml');
   }
   for (const path of ['/.git/config', '/scripts/preview-chat.mjs', '/mockups/super-clip-chat.html']) {
     assert.equal((await fetch(origin + path)).status, 404);

@@ -18,17 +18,16 @@
   const rows = [...document.querySelectorAll('.feature-layout')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const memory = 'workwithdanielt:clip:v1';
-  let visited = false;
+  let greeted = false;
   let thread = [];
   // Only successful exchanges follow links in this tab. No booking details or unsent drafts.
   function restore() {
     try {
       const saved = JSON.parse(sessionStorage.getItem(memory));
-      visited = !!saved;
       if (Array.isArray(saved) && saved.every(t => typeof t?.question === 'string' && typeof t.answer === 'string')) {
+        greeted = true;
         thread = saved.slice(-24);
       }
-      sessionStorage.setItem(memory, JSON.stringify(thread));
     } catch { /* Private browsing may only allow in-memory chat. */ }
     content.replaceChildren(content.firstElementChild);
     for (const turn of thread) {
@@ -63,7 +62,8 @@
     if (!dialog.open || form.hidden) return;
     input.style.height = 'auto';
     input.style.height = Math.max(44, input.scrollHeight) + 'px';
-    if (pinned) content.scrollTop = content.scrollHeight;
+    // On a short keyboard viewport, read the greeting from its first line.
+    if (pinned && content.childElementCount > 1) content.scrollTop = content.scrollHeight;
   }
 
   function viewport() {
@@ -266,7 +266,9 @@
   };
   restore();
   window.addEventListener('pageshow', event => {
-    if (event.persisted) { dismiss(); restore(); }
+    if (!event.persisted) return;
+    restore();
+    if (greeted) dismiss();
   });
   const hello = document.getElementById('clip-hello');
   const bookActions = dialog.querySelector('.book-actions');
@@ -279,6 +281,10 @@
   function dismiss() {
     hello.hidden = true;
     launch.classList.remove('hello');
+    if (greeted) return;
+    greeted = true;
+    // An empty conversation marks an explicit open or dismissal, never a page view.
+    try { sessionStorage.setItem(memory, '[]'); } catch { /* In-memory only. */ }
   }
   function chat() {
     sheet.hidden = true;
@@ -286,15 +292,14 @@
     viewport();
     input.focus({ preventScroll: true });
   }
-  function openClip(book) {
+  function openClip() {
     dismiss();
     context = screen();
     pinned = true;
-    if (book) listTimes();
-    else chat();
+    chat();
     dialog.showModal();
     viewport();
-    if (!book) input.focus({ preventScroll: true });
+    input.focus({ preventScroll: true });
     animate(false);
   }
   function add(parent, tag, cls, text) {
@@ -429,21 +434,12 @@
     emailDaniel();
   }
   launch.hidden = false;
-  launch.onclick = hello.querySelector('.prompt').onclick =
-    document.getElementById('clip-ask').onclick = () => openClip(false);
-  document.getElementById('clip-book').onclick = () => openClip(true);
+  launch.onclick = hello.querySelector('.prompt').onclick = openClip;
   document.getElementById('clip-times').onclick = () => listTimes();
   hello.querySelector('.skip').onclick = () => { dismiss(); launch.focus({ preventScroll: true }); };
-  if (!visited && !location.hash && !document.querySelector('dialog[open]')) {
+  if (!greeted && !location.hash && !document.querySelector('dialog[open]')) {
     launch.classList.add('hello');
     hello.hidden = false;
-    const fade = () => {
-      if (hello.hidden) return;
-      if (hello.matches(':focus-within,:hover')) setTimeout(fade, 1500);
-      else dismiss();
-    };
-    setTimeout(fade, 12500);
-    window.addEventListener('scroll', dismiss, { once: true, passive: true });
   }
   dialog.querySelector('.clip-head button').onclick = close;
   dialog.addEventListener('cancel', event => {
