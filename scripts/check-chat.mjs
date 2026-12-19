@@ -5,8 +5,64 @@ import { test } from 'node:test';
 import projects from '../assets/js/projects.js';
 import { previewServer } from './preview-chat.mjs';
 import { reply, validChat } from './super-clip.mjs';
+import { createHandler } from '../api/chat.mjs';
 
 const message = { context: 'home', question: 'What about follow-ups?', history: [] };
+const site = 'https://workwithdanielt.com';
+const pages = 'https://kronelius.github.io';
+function chatRequest({ host = site, origin = host, method = 'POST', body = message, type = 'application/json' } = {}) {
+  return new Request(host + '/api/chat', {
+    method, headers: { origin, 'content-type': type },
+    body: method === 'POST' ? JSON.stringify(body) : undefined
+  });
+}
+
+test('the production route serves the portfolio and its Pages copy with bounded JSON', async () => {
+  let calls = 0;
+  const handle = createHandler(async data => {
+    calls++;
+    if (data.question === 'fail') throw new Error('private provider error');
+    return { answer: 'OK', link: null };
+  });
+  const send = opts => handle(chatRequest(opts));
+  for (const opts of [{ origin: 'https://other.example' }, { host: 'https://other.example' }, { origin: 'null' }]) {
+    const response = await send(opts);
+    assert.equal(response.status, 403);
+    assert.equal(response.headers.get('access-control-allow-origin'), null);
+  }
+  const preflight = await send({ origin: pages, method: 'OPTIONS' });
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get('access-control-allow-origin'), pages);
+  assert.equal((await send({ method: 'GET' })).status, 405);
+  assert.equal((await send({ type: 'text/plain' })).status, 415);
+  assert.equal((await send({ body: {} })).status, 400);
+  assert.equal((await send({ body: { ...message, extra: 'X'.repeat(33000) } })).status, 413);
+  assert.equal(calls, 0);
+  for (const opts of [{}, { origin: pages }, { host: 'https://workwithdanielt.vercel.app' }]) {
+    const response = await send(opts);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    assert.equal(response.headers.get('access-control-allow-origin'), opts.origin || null);
+    assert.deepEqual(await response.json(), { answer: 'OK', link: null });
+  }
+  const error = await send({ body: { ...message, question: 'fail' } });
+  assert.equal(error.status, 502);
+  assert.equal(await error.text(), '');
+});
+
+test('production request limits expire without a server restart', async () => {
+  let time = 0;
+  const handle = createHandler(async () => ({ answer: 'OK' }), () => time);
+  const send = () => handle(chatRequest());
+  for (let minute = 0; minute < 5; minute++) {
+    for (let n = 0; n < 12; n++) assert.equal((await send()).status, 200);
+    assert.equal((await send()).status, 429);
+    time += 60000;
+  }
+  assert.equal((await send()).status, 429);
+  time = 3600000;
+  assert.equal((await send()).status, 200);
+});
+
 const model = value => async () => Response.json({
   stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(value) }]
 });

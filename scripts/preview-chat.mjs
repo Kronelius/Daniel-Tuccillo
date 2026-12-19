@@ -1,4 +1,4 @@
-// Private development server only. No routes are installed on the deployed portfolio.
+// Private development server only. Production uses api/chat.mjs.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';

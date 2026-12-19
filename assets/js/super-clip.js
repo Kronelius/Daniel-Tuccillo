@@ -6,6 +6,9 @@
   const dialog = document.getElementById('clip');
   if (!dialog?.showModal || typeof portfolioProjects === 'undefined') return;
   const root = new URL('../../', document.currentScript.src);
+  // Pages hosts the same static files but cannot run the chat function.
+  const onPages = root.href === 'https://kronelius.github.io/Daniel-Tuccillo/';
+  const chatURL = new URL('api/chat', onPages ? 'https://workwithdanielt.com/' : root);
   const content = dialog.querySelector('.clip-content');
   const form = dialog.querySelector('form');
   const input = form.querySelector('textarea');
@@ -123,11 +126,12 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 35000);
     try {
-      const response = await fetch(new URL('api/chat', root), {
+      const response = await fetch(chatURL, {
         method: 'POST',
-        mode: 'same-origin',
+        mode: onPages ? 'cors' : 'same-origin',
+        credentials: 'omit',
         // Without this override WebKit sends a null Origin under a no-referrer policy.
-        referrerPolicy: 'same-origin',
+        referrerPolicy: onPages ? 'strict-origin-when-cross-origin' : 'same-origin',
         redirect: 'error',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ context, question, history }),

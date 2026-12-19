@@ -1,8 +1,7 @@
 # Daniel Tuccillo: portfolio
 
 The portfolio uses static HTML, CSS and JavaScript. GitHub Pages publishes `main`.
-The public domain workwithdanielt.com is hosted separately on Vercel.
-This working copy includes a private Node.js server for testing Super Clip.
+The public domain workwithdanielt.com and Super Clip's chat endpoint are hosted separately on Vercel.
 
 The page stays dark in both system appearances. It uses Forge’s Magnificence sky, cobalt lighting and
 locally hosted Poppins. The galleries and in-page links respect reduced motion. The Halo effect is on
@@ -18,6 +17,7 @@ assets/css/projects.css Project pages and the Super Clip panel
 assets/js/projects.js   Shared source for the project pages and chat
 assets/js/super-clip.js Chat composer, message history and links
 scripts/super-clip.mjs  Server-side Anthropic request and project context
+api/chat.mjs            Vercel handler for the production chat
 scripts/preview-chat.mjs Local preview server
 projects/               Static HTML pages linked from Selected work
 assets/fonts/           Poppins Latin weights 400 to 700 and the SIL Open Font License
@@ -41,7 +41,7 @@ Each Explore link leads to a separate project page. Screenshots alternate sides 
 At 760 CSS pixels and below each image sits above its description. Reduced motion shows the
 content immediately. The text and images are available even with JavaScript disabled.
 
-## Super Clip private preview
+## Super Clip
 
 Use the Forge preview for real conversations. The launcher opens the same chat on the homepage
 and each project page. Enter sends a message and Shift+Enter inserts a line break.
@@ -57,9 +57,24 @@ an optional link to a known screen or the site's contact panel.
 
 For private testing the server allows two concurrent requests, 12 per minute and 60 per run
 across all pages. It binds to the local machine. A static host alone cannot serve the chat.
-This preview does not add a public API or change the Vercel environment.
+
+In production, Vercel runs `/api/chat` with `ANTHROPIC_API_KEY` stored as a production
+secret. The GitHub Pages copy sends its chat requests to workwithdanielt.com over HTTPS.
+The handler accepts the two production origins and the Kronelius Pages origin. Each warm
+function instance allows two simultaneous requests, 12 starts per minute and 60 per hour.
+These limits apply per instance. They do not cap total account spending.
 
 `npm test` uses simulated replies and a temporary loopback server. It makes no paid API calls.
+
+## Publishing
+
+After pushing to `main`, check the GitHub Pages build and deploy the same commit to
+the existing `workwithdanielt` project on Kronelius's Vercel account. Use a fresh export
+directory linked to that project. Put the tracked `index.html`, `assets/` and `projects/`
+under `public/`. Include `api/chat.mjs`, `scripts/super-clip.mjs` and `assets/js/projects.js`
+at their original paths outside `public/` for the function. Keep drafts, credentials
+and local preview scripts out of the export. Run `cx kronelius vercel deploy --prod`
+from the export and verify the homepage, project pages and chat on both hosts.
 
 ## Editing
 
