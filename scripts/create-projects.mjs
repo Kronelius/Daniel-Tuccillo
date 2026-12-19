@@ -1,4 +1,4 @@
-// Run after editing project content or the shared header, footer or guide.
+// Run after editing project content or the shared header, footer or chat.
 // The generated HTML is checked in so Pages serves every project directly.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

@@ -40,8 +40,7 @@
 }
 .journey button,
 .clip-pane button,
-.clip-launch,
-.clip-pane input {
+.clip-launch {
   font-family: var(--sans);
   font-size: 15px;
   color: var(--fg);
@@ -56,10 +55,7 @@
 .shot-choice,
 .technical,
 .end-link,
-.clip-head,
-.composer,
-.guide-bar,
-.clip-switch {
+.clip-head {
   display: flex;
   align-items: center;
 }
@@ -529,9 +525,8 @@ html:has(.clip-pane[open]) {
   }
 }
 
-/* Super Clip: a local guide and sample answers. */
-.clip-launch[hidden],
-.composer[hidden] {
+/* Super Clip launcher and conversation */
+.clip-launch[hidden] {
   display: none;
 }
 .clip-launch {
@@ -573,185 +568,157 @@ body:has(#contact-card:not([inert])) .clip-launch {
 }
 .clip-pane {
   color: var(--fg);
-  margin: auto;
+  margin: 0;
   position: fixed;
-  inset: 0;
-  background: #0b1128;
-  border: 1px solid #344372;
-  border-radius: 28px;
+  inset: auto 24px 24px auto;
+  background: #0b1024;
+  border: 1px solid #3b4980;
+  border-radius: 23px;
   max-width: none;
   max-height: none;
-  width: min(550px, 93vw);
-  height: min(705px, 90dvh);
+  width: min(410px, 100vw - 40px);
+  height: min(490px, var(--view-h, 100dvh) - 50px);
   padding: 0;
   overflow: hidden;
-  box-shadow: 0 30px 100px #02051380;
+  box-shadow: 0 16px 52px #02051a96;
 }
 .clip-pane[open] {
   display: flex;
   flex-direction: column;
 }
 .clip-pane::backdrop {
-  background: #020415ce;
+  background: rgb(3 5 22 / .29);
 }
 .clip-head {
-  gap: 13px;
-  padding: 17px 21px;
-  background: #121b39;
+  gap: 12px;
+  padding: 13px 17px;
+  background: #141c3b;
+  border-bottom: 1px solid #29365b;
   flex: none;
 }
 .clip-head img {
-  width: 45px;
-  height: 55px;
+  width: 42px;
+  height: 51px;
   object-fit: contain;
 }
 .clip-head h2 {
-  font-size: 20px;
+  font-size: 18px;
   letter-spacing: -0.03em;
-  line-height: 1.35;
+  line-height: 1.25;
 }
 .clip-sub {
   text-transform: none;
-  font-size: 14px;
   letter-spacing: 0;
   font-weight: 400;
   color: #b4c6ff;
+  line-height: 1.45;
 }
 .clip-head button {
   margin-left: auto;
 }
-.clip-head button span {
+.clip-head .clip-back {
   display: none;
-}
-.clip-switch {
-  margin: 16px 22px 0;
-  background: #1a2243;
-  border-radius: 25px;
-  padding: 4px;
-  flex: none;
-}
-.clip-switch button {
-  min-height: 44px;
-  border-radius: 24px;
-  background: transparent;
-  flex: 1;
-  font-weight: 500;
-  padding: 0 16px;
-}
-.clip-switch button[aria-pressed='true'],
-.clip-pane button.blue {
-  background: #3545dc;
-  color: #fff;
 }
 .clip-content {
   overflow-y: auto;
   flex: 1;
   min-height: 0;
-  padding: 24px;
+  padding: 20px;
   overscroll-behavior: contain;
   scrollbar-width: thin;
 }
-.clip-content h3 {
-  font-size: 24px;
-  line-height: 1.3;
-  letter-spacing: -0.035em;
-  margin: 10px 0 14px;
-}
-.clip-content p {
-  line-height: 1.7;
-  font-size: 16px;
-  color: #d5dcfa;
-}
-.clip-content .kicker {
-  font-size: 14px;
-  color: #a8baff;
-}
-.guide-bar {
-  margin-top: 22px;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.guide-bar button,
-.ask-row {
-  display: block;
-  background: #1b284c;
-  padding: 11px 18px;
-  border-radius: 24px;
-  line-height: 1.5;
-  min-height: 46px;
-  text-align: left;
-}
-.guide-bar button:disabled {
-  color: #a8b1cb;
-  background: #161f38;
-  cursor: default;
-}
-.clip-content .context {
-  border-top: 1px solid #304064;
-  margin-top: 23px;
-  padding-top: 20px;
-}
-.clip-content .context button {
-  background: none;
-  padding: 0;
-  color: #c0caff;
-  font-weight: 600;
-  min-height: 44px;
-  text-align: left;
-}
-.clip-content .prompt-note {
-  font-size: 14px;
-  color: #b1bfeb;
-  margin-bottom: 17px;
-}
-.ask-row {
-  margin-block: 9px;
-  border-radius: 14px;
-  color: white;
-  text-wrap: pretty;
-}
-.clip-pane .ask-row:hover {
-  background: #263782;
-}
 .line-msg {
-  padding: 0 0 22px;
+  white-space: pre-wrap;
+  font-size: 16px;
+  line-height: 1.56;
+  margin: 0 0 19px;
+  color: #edf1ff;
 }
 .line-msg.me {
-  padding: 12px 17px;
-  margin: 4px 0 19px auto;
-  background: #253985;
+  margin-left: auto;
+  padding: 10px 15px;
+  background: #293c99;
   border-radius: 20px 20px 4px 20px;
-  max-width: 90%;
+  max-width: 85%;
   width: fit-content;
   color: white;
 }
+.line-msg.pending {
+  font-size: 15px;
+  color: #aebcee;
+}
+.clip-content a {
+  color: #b9c8ff;
+  display: block;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  line-height: 1.5;
+  margin: -8px 0 18px;
+  width: fit-content;
+}
 .composer {
-  background: #111931;
-  gap: 7px;
-  padding: 14px 20px;
-  border-top: 1px solid #29365b;
+  padding: 8px 14px 14px;
   flex: none;
 }
-.composer input {
-  appearance: none;
+.composer .writing {
+  background: #141c37;
+  border: 1px solid #4b5989;
+  border-radius: 25px;
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  padding: 5px;
+}
+.composer .writing:focus-within {
+  border-color: #8a9aff;
+  box-shadow: 0 0 0 2px #4a59e137;
+}
+#clip-input {
+  font: 400 16px/24px var(--sans);
+  color: var(--fg);
+  background: none;
+  border: 0;
+  resize: none;
+  outline: 0;
+  padding: 10px 0 10px 12px;
+  max-height: min(164px, 31dvh, var(--view-h, 100dvh) * .38);
+  min-height: 44px;
   min-width: 0;
   flex: 1;
-  color: var(--fg);
-  background: #080f28;
-  border: 1px solid #516895;
-  font-size: 16px;
-  border-radius: 24px;
-  padding: 11px 15px;
-  min-height: 48px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
 }
-.composer input::placeholder {
-  color: #acb9de;
+#clip-input::placeholder {
+  color: #acb7dd;
+  opacity: 1;
 }
 .composer button {
-  border-radius: 24px;
-  min-height: 46px;
-  padding: 10px 18px;
-  line-height: 1.45;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: #4357fa;
+  border-radius: 50%;
+  flex: none;
+}
+.composer button:disabled {
+  background: #2d3c76;
+  color: #c0cce7;
+  cursor: default;
+}
+.composer svg {
+  width: 24px;
+  height: 24px;
+}
+@media (hover: hover) {
+  #clip :is(.clip-content, #clip-input) {
+    scrollbar-color: transparent transparent;
+  }
+  #clip :is(.clip-content, #clip-input).scroll-active {
+    scrollbar-color: #6575a7 transparent;
+  }
 }
 @media (max-width: 1000px) {
   .technical {
@@ -778,62 +745,59 @@ body:has(#contact-card:not([inert])) .clip-launch {
     border-radius: 0;
     width: 100%;
     height: var(--view-h, 100dvh);
-    inset: auto 0 auto;
-    top: var(--view-y, 0);
-    margin: 0;
+    inset: var(--view-y, 0px) 0 auto;
   }
   .clip-head {
-    gap: 9px;
-    padding: calc(9px + env(safe-area-inset-top)) 16px 9px;
+    padding: calc(9px + env(safe-area-inset-top)) 14px 9px;
   }
   .clip-head img {
-    width: 35px;
-    height: 45px;
-  }
-  .clip-head h2 {
-    font-size: 18px;
+    width: 34px;
+    height: 42px;
   }
   .clip-head button {
     order: -1;
     margin: 0;
   }
-  .clip-head button b {
+  .clip-head .clip-close {
     display: none;
   }
-  .clip-head button span {
-    display: inline;
-  }
-  .clip-switch {
-    margin: 12px 14px 0;
+  .clip-head .clip-back {
+    display: block;
   }
   .clip-content {
-    padding: 18px;
     scrollbar-width: none;
   }
   .composer {
-    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-  }
-  .clip-sub {
-    line-height: 1.4;
+    padding: 8px 12px max(env(safe-area-inset-bottom), 12px);
   }
 }
 @media (max-height: 520px) {
   .clip-head {
-    padding: 6px 12px;
+    padding-block: 5px;
   }
   .clip-head img {
     display: none;
   }
-  .clip-switch {
-    margin-top: 5px;
-  }
   .clip-content {
-    padding-block: 10px;
+    padding: 12px 16px;
   }
   .composer {
-    padding-top: 6px;
-    padding-bottom: 6px;
+    padding-block: 4px 7px;
   }
+}
+/* Keep the one-line composer reachable above a landscape software keyboard. */
+.clip-pane.compact-keyboard {
+  inset: var(--view-y, 0px) 0 auto;
+  width: 100%;
+  height: var(--view-h);
+  border: 0;
+  border-radius: 0;
+}
+.compact-keyboard .clip-head {
+  display: none;
+}
+.compact-keyboard #clip-input {
+  max-height: 44px;
 }
 @media (max-width: 1719px) {
   .clip-launch span {

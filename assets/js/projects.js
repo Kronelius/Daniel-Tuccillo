@@ -1,4 +1,4 @@
-// Shared by the static project pages and the in-browser Super Clip guide.
+// Shared by the static project pages and the Super Clip chat.
 const portfolioProjects = [
   {
     "slug": "forge",

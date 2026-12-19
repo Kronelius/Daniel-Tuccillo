@@ -9,7 +9,7 @@
 The [PolishPoint workday](polishpoint/cleaner.webp) and
 [Clean Corner checklist](shots/clean-corner-cleaner.webp) show the cleaner app with sample
 visits. Each appears on its own project page. The [Super Clip artwork](forge/super-clip.webp)
-is shared between the guide and its launcher.
+is shared between the chat and its launcher.
 
 Use real app screens with sample data. Capture the desktop galleries at 1422 × 921 CSS pixels and
 double resolution. In Forge the session sidebar should take up about a quarter of the width, with

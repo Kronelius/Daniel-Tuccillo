@@ -4,6 +4,7 @@
   "description": "Daniel Tuccillo's static portfolio. Published as plain HTML, CSS and JS.",
   "scripts": {
     "projects": "node scripts/create-projects.mjs",
-    "test": "node --check assets/js/main.js && node --check assets/js/super-clip.js && node scripts/create-projects.mjs --check && node scripts/check-screenshots.mjs"
+    "preview:chat": "node scripts/preview-chat.mjs",
+    "test": "node --check assets/js/main.js && node --check assets/js/super-clip.js && node scripts/create-projects.mjs --check && node scripts/check-screenshots.mjs && node scripts/check-chat.mjs"
   }
 }

@@ -1,7 +1,8 @@
 # Daniel Tuccillo: portfolio
 
-A fast, zero-build freelance portfolio. Plain HTML, CSS and JS, no framework, no build step. Deploys from `main` on
-GitHub Pages.
+The portfolio uses static HTML, CSS and JavaScript. GitHub Pages publishes `main`.
+The public domain workwithdanielt.com is hosted separately on Vercel.
+This working copy includes a private Node.js server for testing Super Clip.
 
 The page stays dark in both system appearances. It uses Forge’s Magnificence sky, cobalt lighting and
 locally hosted Poppins. The galleries and in-page links respect reduced motion. The Halo effect is on
@@ -14,8 +15,10 @@ index.html              Homepage, galleries, shared header, contact panel and fo
 assets/css/styles.css   Design tokens in :root at the top
 assets/js/main.js       Navigation, galleries, screenshot viewer and scroll animations
 assets/css/projects.css Project pages and the Super Clip panel
-assets/js/projects.js   Shared source for the project pages and guide
-assets/js/super-clip.js In-browser guided demos and sample answers
+assets/js/projects.js   Shared source for the project pages and chat
+assets/js/super-clip.js Chat composer, message history and links
+scripts/super-clip.mjs  Server-side Anthropic request and project context
+scripts/preview-chat.mjs Local preview server
 projects/               Static HTML pages linked from Selected work
 assets/fonts/           Poppins Latin weights 400 to 700 and the SIL Open Font License
 assets/img/magnificence/ Forge sky artwork for desktop and phone
@@ -38,14 +41,30 @@ Each Explore link leads to a separate project page. Screenshots alternate sides 
 At 760 CSS pixels and below each image sits above its description. Reduced motion shows the
 content immediately. The text and images are available even with JavaScript disabled.
 
-Super Clip uses local examples and makes no AI calls. The guide opens on the closest feature
-on a project page. On the homepage the guide follows the project in view and defaults to Forge.
-Questions and drafts stay in memory for the current document.
+## Super Clip private preview
+
+Use the Forge preview for real conversations. The launcher opens the same chat on the homepage
+and each project page. Enter sends a message and Shift+Enter inserts a line break.
+The chat remembers the project or feature in view when it opens. Closing and reopening it keeps
+the draft and transcript in that document. Reloading or leaving the page clears them.
+
+`npm run preview:chat` starts the loopback server with a private runtime credential supplied by
+the launcher. In Forge the credential comes from the Studio's Keychain. Keep it out of the
+repository, HTML, browser scripts and logs. The server sends each submitted question, the
+last four completed exchanges, a screen identifier and public portfolio facts to Claude Haiku 5.5.
+Unsent text stays in the browser. The server saves no transcripts. Replies are plain text with
+an optional link to a known screen or the site's contact panel.
+
+For private testing the server allows two concurrent requests, 12 per minute and 60 per run
+across all pages. It binds to the local machine. A static host alone cannot serve the chat.
+This preview does not add a public API or change the Vercel environment.
+
+`npm test` uses simulated replies and a temporary loopback server. It makes no paid API calls.
 
 ## Editing
 
 - **Project pages** use [the project list](assets/js/projects.js) for the screenshots, features,
-  stack and guide. Forge’s phone notes are grouped with its Sessions screenshot. After editing
+  stack and chat. Forge’s phone notes are grouped with its Sessions screenshot. After editing
   this list or the shared header, footer or Super Clip markup in the homepage, run
   `npm run projects` and commit the updated pages. GitHub Pages serves the files directly.
 

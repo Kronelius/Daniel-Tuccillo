@@ -41,8 +41,8 @@
           <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
-      <a class="contact-email" href="mailto:daniel.tuccillo92@gmail.com"><span>daniel.tuccillo92<wbr>@gmail.com</span></a>
-      <a class="btn btn-primary" href="mailto:daniel.tuccillo92@gmail.com?subject=A%20project%20for%20you">
+      <a class="contact-email" href="mailto:daniel@workwithdanielt.com"><span>daniel<wbr>@workwithdanielt.com</span></a>
+      <a class="btn btn-primary" href="mailto:daniel@workwithdanielt.com?subject=A%20project%20for%20you">
         <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM2.7 7.1 12 14l9.3-6.9-.9-1.3L12 12 3.6 5.8Z"/></svg>Email Daniel
       </a>
       <div class="contact-profiles">
@@ -112,10 +112,25 @@
 
   <button id="clip-launch" hidden class="clip-launch" type="button" aria-label="Ask Super Clip" aria-haspopup="dialog"><span>Ask Super Clip</span><img class="clip-art" width="65" height="80" alt="" src="../../assets/img/forge/super-clip.webp"></button>
   <dialog class="clip-pane" id="clip" aria-labelledby="clip-title">
-    <div class="clip-head"><img class="clip-art" alt="" width="45" height="55" src="../../assets/img/forge/super-clip.webp"><div><h2 id="clip-title">Super Clip</h2><p class="clip-sub">Guided demo</p></div><button aria-label="Close Super Clip"><b aria-hidden="true">×</b><span aria-hidden="true">←</span></button></div>
-    <div class="clip-switch"><button type="button">Guided demo</button><button type="button">Ask a question</button></div>
-    <div class="clip-content" aria-live="polite" tabindex="0"></div>
-    <form class="composer" hidden><input id="clip-input" aria-label="Ask Super Clip" maxlength="500" placeholder="Ask Super Clip" autocomplete="off" enterkeyhint="send"><button class="blue" type="submit">Ask</button></form>
+    <div class="clip-head">
+      <img class="clip-art" alt="" width="45" height="55" src="../../assets/img/forge/super-clip.webp">
+      <div><h2 id="clip-title">Super Clip</h2><p class="clip-sub">AI chat with Claude</p></div>
+      <button type="button" aria-label="Close Super Clip">
+        <svg class="clip-close" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8"/></svg>
+        <svg class="clip-back" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
+      </button>
+    </div>
+    <div class="clip-content" role="log" aria-label="Conversation with Super Clip" aria-live="polite" tabindex="0">
+      <p class="line-msg reply">What’s one job you’d like to hand off to an AI agent? Tell me how you do it today and I’ll show you what Daniel could build.</p>
+    </div>
+    <form class="composer">
+      <div class="writing">
+        <textarea id="clip-input" aria-label="Message Super Clip" rows="1" maxlength="1200" placeholder="Message Super Clip" autocomplete="off" enterkeyhint="send" autofocus></textarea>
+        <button type="submit" aria-label="Send message" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
+        </button>
+      </div>
+    </form>
   </dialog>
 
   <footer class="footer">

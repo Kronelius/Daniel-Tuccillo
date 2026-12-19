@@ -61,7 +61,7 @@
       "root": "#feature-pop[open]"
     },
     {
-      "name": "Super Clip guide",
+      "name": "Super Clip chat on the homepage",
       "page": "/",
       "sizes": [
         "desktop",
@@ -73,15 +73,14 @@
       "root": "#clip[open]"
     },
     {
-      "name": "Super Clip sample questions",
+      "name": "Super Clip chat on project pages",
       "page": "/projects/forge/",
       "sizes": [
         "desktop",
         "phone"
       ],
       "open": [
-        "#clip-launch",
-        "#clip .clip-switch button:last-child"
+        "#clip-launch"
       ],
       "root": "#clip[open]"
     }

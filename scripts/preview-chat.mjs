@@ -1,0 +1,83 @@
+// Private development server only. No routes are installed on the deployed portfolio.
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { extname } from 'node:path';
+import { reply, validChat } from './super-clip.mjs';
+import projects from '../assets/js/projects.js';
+
+const types = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
+  '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png'
+};
+const pages = new Set(['/index.html', ...projects.map(p => '/projects/' + p.slug + '/index.html')]);
+const root = new URL('../', import.meta.url);
+const maxBytes = 32 * 1024;
+
+async function payload(req) {
+  let size = 0;
+  const parts = [];
+  for await (const part of req) {
+    size += part.length;
+    if (size > maxBytes) return null;
+    parts.push(part);
+  }
+  try { return JSON.parse(Buffer.concat(parts).toString()); }
+  catch { return null; }
+}
+
+export function previewServer(ask) {
+  // A small test budget shared by all pages, reset only by restarting this private process.
+  let active = 0;
+  let total = 0;
+  let recent = [];
+  return createServer({ requestTimeout: 15000 }, async (req, res) => {
+    function finish(status, body = '', type = 'text/plain') {
+      res.writeHead(status, { 'Content-Type': type });
+      res.end(body);
+    }
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'no-referrer');
+    if (!/^(localhost|127\.0\.0\.1):\d+$/.test(req.headers.host)) return finish(403);
+    const path = req.url.split('?')[0];
+    if (path === '/api/chat') {
+      if (req.method !== 'POST') return finish(405);
+      if (req.headers.origin !== 'http://' + req.headers.host) return finish(403);
+      if (req.headers['content-type']?.split(';')[0] !== 'application/json') return finish(415);
+      if (+req.headers['content-length'] > maxBytes) return finish(413);
+      const data = await payload(req).catch(() => null);
+      if (!validChat(data)) return finish(400);
+      recent = recent.filter(t => t > Date.now() - 60000);
+      if (active >= 2 || recent.length >= 12 || total >= 60) return finish(429);
+      recent.push(Date.now());
+      active++;
+      total++;
+      try {
+        const answer = await ask(data);
+        return finish(200, JSON.stringify(answer), 'application/json');
+      } catch {
+        // Keep provider errors, credentials and conversation data out of logs and responses.
+        return finish(502);
+      } finally { active--; }
+    }
+    if (!['GET', 'HEAD'].includes(req.method)) return finish(405);
+    const file = path.endsWith('/') ? path + 'index.html' : path;
+    const type = types[extname(file)];
+    if (!pages.has(file) && !(type && /^\/assets\/(css|js|fonts|img)\/[\w/-]+\.[a-z0-9]+$/.test(file))) {
+      return finish(404);
+    }
+    try { return finish(200, await readFile(new URL(file.slice(1), root)), type); }
+    catch { return finish(404); }
+  });
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const key = process.env.ANTHROPIC_API_KEY;
+  delete process.env.ANTHROPIC_API_KEY;
+  if (!key) throw new Error('Missing private Anthropic credential');
+  const server = previewServer(data => reply(data, key));
+  server.listen(Number(process.env.PORT || 0), '127.0.0.1', () => {
+    console.log('Private Super Clip preview at http://127.0.0.1:' + server.address().port + '/');
+  });
+}

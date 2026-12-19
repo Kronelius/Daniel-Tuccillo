@@ -1,48 +1,55 @@
-// Local guide and sample answers. Nothing typed here leaves the current page.
+// One conversation per document. Only submitted messages go to the private server.
 (function () {
   'use strict';
 
   const launch = document.getElementById('clip-launch');
   const dialog = document.getElementById('clip');
   if (!dialog?.showModal || typeof portfolioProjects === 'undefined') return;
+  const root = new URL('../../', document.currentScript.src);
   const content = dialog.querySelector('.clip-content');
   const form = dialog.querySelector('form');
-  const input = form.querySelector('input');
-  const switches = [...dialog.querySelectorAll('.clip-switch button')];
-  const current = portfolioProjects.find(p => p.slug === document.querySelector('.journey')?.dataset.project);
+  const input = form.querySelector('textarea');
+  const send = form.querySelector('button');
+  const current = document.querySelector('.journey')?.dataset.project;
   const rows = [...document.querySelectorAll('.feature-layout')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const conversations = new Map();
-  let project, conversation, step, tour;
+  const history = [];
   let closing = false;
+  let pending = false;
+  let pinned = true;
+  let context;
 
-  function context() {
-    if (current) return current;
-    const middle = innerHeight * 0.5;
-    return portfolioProjects.find(p => {
-      const box = document.getElementById(p.slug).getBoundingClientRect();
-      return box.top <= middle && box.bottom >= middle;
-    }) || portfolioProjects[0];
+  // Snapshot before opening the keyboard changes the visible part of the page.
+  function screen() {
+    if (current) {
+      const distances = rows.map(row => {
+        const { top, bottom } = row.getBoundingClientRect();
+        return Math.abs((top + bottom) / 2 - innerHeight / 2);
+      });
+      return current + ':' + distances.indexOf(Math.min(...distances));
+    }
+    const project = portfolioProjects.find(({ slug }) => {
+      const box = document.getElementById(slug)?.getBoundingClientRect();
+      return box && box.top <= innerHeight / 2 && box.bottom >= innerHeight / 2;
+    });
+    return project ? project.slug + ':0' : 'home';
   }
 
-  function nearestFeature() {
-    let best = 0, distance = Infinity;
-    rows.forEach((row, index) => {
-      const box = row.getBoundingClientRect();
-      const d = Math.abs((box.top + box.bottom) / 2 - innerHeight * 0.52);
-      if (d < distance) {
-        distance = d;
-        best = index;
-      }
-    });
-    return best;
+  function layout() {
+    send.disabled = pending || !input.value.trim();
+    if (!dialog.open) return;
+    input.style.height = 'auto';
+    input.style.height = Math.max(44, input.scrollHeight) + 'px';
+    if (pinned) content.scrollTop = content.scrollHeight;
   }
 
   function viewport() {
     if (!dialog.open) return;
     const v = window.visualViewport;
+    dialog.classList.toggle('compact-keyboard', !!v && v.height < 220 && v.height < innerHeight - 80);
     dialog.style.setProperty('--view-h', (v?.height || innerHeight) + 'px');
     dialog.style.setProperty('--view-y', (v?.offsetTop || 0) + 'px');
+    layout();
   }
 
   function animate(reverse) {
@@ -50,7 +57,7 @@
     return dialog.animate([
       { opacity: 0, transform: 'translateY(14px)' },
       { opacity: 1, transform: 'translateY(0)' }
-    ], { duration: 160, easing: 'ease-out', direction: reverse ? 'reverse' : 'normal' }).finished.catch(() => {});
+    ], { duration: 165, easing: 'ease-out', direction: reverse ? 'reverse' : 'normal' }).finished.catch(() => {});
   }
 
   async function close() {
@@ -62,137 +69,123 @@
     closing = false;
   }
 
-  async function showFeature() {
-    const index = step;
-    const slug = project.slug;
-    await close();
-    if (!current) {
-      const link = document.getElementById(slug).querySelector('.case-link');
-      location.assign(link.href + '#feature-' + (index + 1));
-      return;
-    }
-    const row = rows[index];
-    row.scrollIntoView({ block: 'center', behavior: 'instant' });
-    row.querySelector('.enlarge').focus({ preventScroll: true });
-  }
-
-  function sampleAnswer(question, match) {
-    if (question.toLowerCase().replaceAll('?', '') === project.question.toLowerCase().replaceAll('?', '')) {
-      return project.answer;
-    }
-    if (match) return match.text;
-    if (/this (screen|feature)|show me|looking at|what('s| is) here/i.test(question)) return project.features[step].text;
-    if (/backend|server|database|built with|stack|language|typescript|node|api|websocket/i.test(question)) return project.technical;
-    if (/super clip|orchestrat|delegat|organize/i.test(question)) {
-      return 'Super Clip gives each agent a task and the context it needs, then checks the reports against the original request. Open Sessions in Forge to see which agents need your input.';
-    }
-    if (/who built|who is daniel|contact|hire|email daniel/i.test(question)) {
-      return 'Daniel Tuccillo built this portfolio. The Contact button at the top of the site has his email and LinkedIn.';
-    }
-    if (/what does .*do|who is .*for|purpose/i.test(question)) return project.intro;
-    return 'This preview has sample replies. Try “' + project.question + '” or ask about the backend. Live AI is off.';
-  }
-
-  function ask(value) {
-    const question = value.trim();
-    if (!question) return;
-    const match = [...project.features].sort((a, b) => b.tag.length - a.tag.length)
-      .find(f => question.toLowerCase().includes(f.tag.toLowerCase()));
-    const target = match || (project.slug === 'forge' && /\bsessions?\b/i.test(question) && project.features[0]);
-    conversation.draft = '';
-    input.value = '';
-    if (target && /show|open|take me|see /i.test(question)) {
-      step = project.features.indexOf(target);
-      showFeature();
-      return;
-    }
-    conversation.turns.push({ question, answer: sampleAnswer(question, match) });
-    render();
-    if (!dialog.contains(document.activeElement)) input.focus({ preventScroll: true });
-  }
-
-  function add(tag, text, className = '', parent = content) {
-    const el = document.createElement(tag);
-    el.className = className;
+  function line(type, text) {
+    const el = document.createElement('p');
+    el.className = 'line-msg ' + type;
     el.textContent = text;
-    parent.append(el);
+    content.append(el);
     return el;
   }
 
-  function renderGuide() {
-    const feature = project.features[step];
-    const last = step === project.features.length - 1;
-    add('p', feature.tag + ' · ' + (step + 1) + ' of ' + project.features.length, 'kicker');
-    add('h3', feature.heading);
-    add('p', feature.text);
-    const bar = add('div', '', 'guide-bar');
-    const back = add('button', 'Back', '', bar);
-    back.disabled = step === 0;
-    back.onclick = () => move(-1);
-    const next = add('button', last ? 'Ask a question' : 'Next feature', 'blue', bar);
-    next.onclick = () => move(1);
-    const link = add('div', '', 'context');
-    add('button', 'Show ' + feature.tag + ' in ' + project.title + ' →', '', link).onclick = showFeature;
-    content.scrollTop = 0;
-
-    function move(delta) {
-      if (last && delta > 0) tour = false;
-      else step += delta;
-      render();
-      const focus = tour ? content.querySelector('.guide-bar .blue') : content.querySelector('.ask-row') || input;
-      focus.focus({ preventScroll: true });
-    }
-  }
-
-  function renderChat() {
-    add('p', 'Preview only. These replies use examples from the portfolio. Live AI is off.', 'prompt-note');
-    if (!conversation.turns.length) {
-      add('h3', project.features[step].tag + ' in ' + project.title);
-      for (const q of ['What does this screen show?', project.question, 'What’s the backend?']) {
-        add('button', q, 'ask-row').onclick = () => ask(q);
+  // Build links from the site's own project list. Never render model HTML or URLs.
+  function linkTo(target) {
+    if (!target) return;
+    const link = document.createElement('a');
+    if (target === 'contact') {
+      link.textContent = 'Contact Daniel';
+      link.href = '#contact';
+      link.onclick = async event => {
+        event.preventDefault();
+        await close();
+        document.querySelector('#nav .reach').click();
+      };
+    } else {
+      const [slug, index] = target.split(':');
+      const project = portfolioProjects.find(p => p.slug === slug);
+      const feature = project?.features[index];
+      if (!feature?.tag) return;
+      link.textContent = project.title + ' · ' + feature.tag;
+      const anchor = '#feature-' + (Number(index) + 1);
+      link.href = current === slug ? anchor : new URL('projects/' + slug + '/index.html' + anchor, root);
+      if (current === slug) {
+        link.onclick = async event => {
+          event.preventDefault();
+          await close();
+          rows[index].scrollIntoView({ block: 'center', behavior: 'instant' });
+          rows[index].querySelector('.enlarge').focus({ preventScroll: true });
+        };
       }
     }
-    for (const { question, answer } of conversation.turns) {
-      add('p', question, 'line-msg me');
-      add('p', answer, 'line-msg reply');
+    content.append(link);
+  }
+
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const question = input.value.trim();
+    if (!question || pending) return;
+    pending = pinned = true;
+    input.value = '';
+    line('me', question);
+    const progress = line('pending', 'Thinking…');
+    layout();
+    input.focus({ preventScroll: true });
+
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 35000);
+    try {
+      const response = await fetch(new URL('api/chat', root), {
+        method: 'POST',
+        mode: 'same-origin',
+        // Without this override WebKit sends a null Origin under a no-referrer policy.
+        referrerPolicy: 'same-origin',
+        redirect: 'error',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ context, question, history }),
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error('Chat unavailable');
+      const { answer, link } = await response.json();
+      if (typeof answer !== 'string' || !answer.trim()) throw new Error('No reply');
+      progress.remove();
+      line('reply', answer);
+      if (typeof link === 'string') linkTo(link);
+      history.push({ question, answer });
+      if (history.length > 4) history.shift();
+    } catch {
+      progress.remove();
+      if (!input.value) input.value = question;
+      line('reply', 'I couldn’t get a reply. Please try again in a moment or contact Daniel.');
+      linkTo('contact');
+    } finally {
+      clearTimeout(timeout);
+      pending = false;
+      layout();
     }
-    input.value = conversation.draft;
-    content.scrollTop = conversation.turns.length ? content.scrollHeight : 0;
-  }
+  };
 
-  function render() {
-    dialog.querySelector('.clip-sub').textContent = project.title + (tour ? ' · Guided demo' : ' · Sample answers');
-    switches.forEach((button, index) => button.setAttribute('aria-pressed', String(index === Number(!tour))));
-    form.hidden = tour;
-    content.replaceChildren();
-    if (tour) renderGuide();
-    else renderChat();
+  content.addEventListener('scroll', () => {
+    pinned = content.scrollHeight - content.clientHeight - content.scrollTop < 24;
+  }, { passive: true });
+  if (matchMedia('(hover: hover)').matches) {
+    for (const box of [content, input]) {
+      let timer;
+      const hide = () => box.classList.remove('scroll-active');
+      function reveal() {
+        box.classList.add('scroll-active');
+        clearTimeout(timer);
+        timer = setTimeout(hide, 2000);
+      }
+      box.addEventListener('pointermove', reveal);
+      box.addEventListener('wheel', reveal, { passive: true });
+      box.addEventListener('pointerleave', hide);
+    }
   }
-
+  input.oninput = layout;
+  input.onkeydown = event => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      if (!send.disabled) form.requestSubmit();
+    }
+  };
   launch.hidden = false;
   launch.onclick = () => {
-    project = context();
-    step = nearestFeature();
-    tour = true;
-    if (!conversations.has(project.slug)) conversations.set(project.slug, { turns: [], draft: '' });
-    conversation = conversations.get(project.slug);
+    context = screen();
+    pinned = true;
     dialog.showModal();
     viewport();
-    render();
+    input.focus({ preventScroll: true });
     animate(false);
   };
-  switches.forEach((button, index) => {
-    button.onclick = () => {
-      tour = index === 0;
-      render();
-    };
-  });
-  input.oninput = () => { conversation.draft = input.value; };
-  form.onsubmit = event => {
-    event.preventDefault();
-    ask(input.value);
-  };
-
   dialog.querySelector('.clip-head button').onclick = close;
   dialog.addEventListener('cancel', event => {
     event.preventDefault();

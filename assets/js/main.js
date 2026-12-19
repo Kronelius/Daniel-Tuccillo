@@ -450,7 +450,7 @@ function desktopViewer(dialog, shots, select) {
     if (event.target === popup) popup.close();
   });
 
-  // A direct link from the guide can point to a screen on another page.
+  // A direct link from the chat can point to a screen on another page.
   function showTarget() {
     const row = document.getElementById(location.hash.slice(1));
     if (!rows.includes(row)) return;
