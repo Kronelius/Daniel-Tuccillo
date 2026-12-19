@@ -2,36 +2,68 @@
 (function () {
   'use strict';
   var header = document.querySelector('.site-header');
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.getElementById('nav');
 
   // Footer year
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // Mobile menu
-  function setMenu(open) {
-    if (!toggle || !header) return;
-    header.classList.toggle('nav-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }
-  if (toggle) toggle.addEventListener('click', function () { setMenu(!header.classList.contains('nav-open')); });
-  if (nav) nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  // Keep the link to #contact as a fallback when scripts are unavailable.
+  const link = header.querySelector('.reach');
+  const contact = document.createElement('button');
+  const card = document.getElementById('contact-card');
+  const guard = document.querySelector('.contact-guard');
+  const close = card.querySelector('.contact-close');
 
+  contact.type = 'button';
+  contact.className = 'reach';
+  contact.setAttribute('aria-expanded', 'false');
+  contact.setAttribute('aria-controls', card.id);
+  contact.setAttribute('aria-label', 'Contact');
+  contact.append(...link.childNodes);
+  link.replaceWith(contact);
+
+  // Keep the pointer centered on Contact even when the card meets the window edge.
+  function placeContact() {
+    const rect = contact.getBoundingClientRect();
+    const center = rect.left + rect.width / 2;
+    const width = card.offsetWidth;
+    const maxLeft = document.documentElement.clientWidth - width - 12;
+    const left = Math.max(12, Math.min(center - width / 2, maxLeft));
+    card.style.setProperty('--card-left', left + 'px');
+    card.style.setProperty('--card-top', rect.bottom + 12 + 'px');
+    card.style.setProperty('--point', center - left + 'px');
+  }
+
+  function showContact(open, restoreFocus = true) {
+    if (open) {
+      placeContact();
+      card.querySelector('.contact-body').scrollTop = 0;
+    }
+    contact.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('contact-open', open);
+    guard.hidden = !open;
+    card.inert = !open;
+    if (open) close.focus({ preventScroll: true });
+    else if (restoreFocus) contact.focus({ preventScroll: true });
+  }
+
+  contact.addEventListener('click', () => showContact(card.inert));
+  guard.addEventListener('click', () => showContact(false));
+  card.addEventListener('click', function (event) {
+    if (event.target.closest('a, .contact-close')) showContact(false);
+  });
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && header.classList.contains('nav-open')) {
-      setMenu(false);
-      toggle.focus();
+    if (event.key === 'Escape' && !card.inert) showContact(false);
+  });
+  document.addEventListener('focusin', function (event) {
+    if (!card.inert && !card.contains(event.target) && event.target !== contact) {
+      showContact(false, false);
     }
   });
-  document.addEventListener('click', function (event) {
-    if (!header.contains(event.target)) setMenu(false);
-  });
-  header.addEventListener('focusout', function (event) {
-    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
-  });
-  window.matchMedia('(max-width: 700px)').addEventListener('change', function () { setMenu(false); });
+  function reposition() { if (!card.inert) placeContact(); }
+  window.addEventListener('resize', reposition);
+  document.fonts.ready.then(reposition);
+
 
   // Header turns solid once you leave the top
   function onScrollHeader() { if (header) header.classList.toggle('scrolled', window.scrollY > 24); }

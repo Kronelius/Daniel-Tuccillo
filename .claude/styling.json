@@ -3,11 +3,11 @@
   "pages": ["/", "/#work"],
   "panels": [
     {
-      "name": "Mobile navigation",
+      "name": "Header contact card",
       "page": "/",
-      "sizes": ["phone"],
-      "open": [".nav-toggle"],
-      "root": ".nav-open #nav"
+      "sizes": ["desktop", "phone"],
+      "open": ["#nav .reach"],
+      "root": "#contact-card:not([inert])"
     },
     {
       "name": "Forge desktop gallery",

@@ -12,7 +12,7 @@ the outside of each screen, including the expanded Forge viewer. The captures re
 ```
 index.html              The whole page (all copy and every app window lives here)
 assets/css/styles.css   Design tokens in :root at the top
-assets/js/main.js       Mobile navigation, scrolling header and project galleries
+assets/js/main.js       Scrolling header, contact card and project galleries
 assets/fonts/           Poppins Latin weights 400 to 700 and the SIL Open Font License
 assets/img/magnificence/ Forge sky artwork for desktop and phone
 assets/img/forge/       Forge icon, three desktop and five phone screenshots
@@ -56,7 +56,11 @@ Concordia Floors, ReciFeast, LeadStart and DealMate Portal), How I work, What I 
 - **[DealMate Portal](index.html#dealmate)** follows one seller through Home, Offers, Compare and
   Messages on desktop and phone. Both galleries use sample data and advance independently.
 - **Now** is `#about`'s left column. Keep it fresh, and update its "Updated" line.
-- **Contact** is an email button. There is no form to set up.
+- **Contact** in the header opens an email card without scrolling the page. At widths of
+  700 px or less the header shows only the DT logo and Contact.
+  Close it with Escape, the close button or a press outside. The bottom Contact section
+  remains available at `#contact`. Keep the email address, subject, LinkedIn and GitHub
+  links in `#contact-card` and `#contact` in sync. There is no form to set up.
 
 ## Run it locally
 
