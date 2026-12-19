@@ -134,6 +134,12 @@ python3 -m http.server 8766   # then open http://localhost:8766
 against the page. Follow the [capture guide](assets/img/README.md#app-styling) to preserve each app’s
 own borders, dividers and colors.
 
+It also checks that each project feature’s text and each homepage caption match their own screenshot.
+Every figure and name must appear on it, and at least 3 in 10 of the text’s words. List a fact from
+elsewhere in the feature’s `offScreen`, or a caption’s `data-off-screen`, with its source. Project pages
+must show every feature in its own section. After adding or changing a screenshot, run `npm run screens`.
+It uses the Mac’s text reader to save the words in `scripts/screen-text.json`. [CLAUDE.md](CLAUDE.md) has the reasons.
+
 `npm test` also fails if [CLAUDE.md](CLAUDE.md) loses any part of its "Say back the reading first" rule
 ([scripts/check-ask-first.mjs](scripts/check-ask-first.mjs), flag #317).
 

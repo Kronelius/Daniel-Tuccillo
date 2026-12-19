@@ -51,6 +51,10 @@ const portfolioProjects = [
         "width": 804,
         "height": 1748,
         "alt": "The session summary lists the same eleven sessions as the desktop, including the booking form in review.",
+        "offScreen": {
+          "words": ["Tailscale", "Mac Studio", "always-on", "home"],
+          "from": "Daniel's brief for this screen (December 18, 2026): the phone's two-way Tailscale link to the always-on Mac Studio at home"
+        },
         "notes": [
           [
             "Many Apps in One",
@@ -362,7 +366,11 @@ const portfolioProjects = [
         "image": "gld/coach.webp",
         "width": 804,
         "height": 1748,
-        "alt": "The coach reads the week: 86% of habits kept, 4 workouts and 1 perfect day, with Focus Time slipping on Tuesday and Wednesday."
+        "alt": "The coach reads the week: 86% of habits kept, 4 workouts and 1 perfect day, with Focus Time slipping on Tuesday and Wednesday.",
+        "offScreen": {
+          "words": ["Sam"],
+          "from": "GLD's sample user, named on its Today screen (gld/today.webp)"
+        }
       },
       {
         "tag": "Today",
@@ -380,7 +388,11 @@ const portfolioProjects = [
         "image": "gld/habit.webp",
         "width": 804,
         "height": 1748,
-        "alt": "Spanish lessons for December on a month calendar: 10 of 16 days kept, 6 missed and a best run of 4."
+        "alt": "Spanish lessons for December on a month calendar: 10 of 16 days kept, 6 missed and a best run of 4.",
+        "offScreen": {
+          "words": ["Sam"],
+          "from": "GLD's sample user, named on its Today screen (gld/today.webp)"
+        }
       },
       {
         "tag": "Workout split",
@@ -389,7 +401,11 @@ const portfolioProjects = [
         "image": "gld/workouts.webp",
         "width": 804,
         "height": 1748,
-        "alt": "The Workouts screen. Cardio is up next today, with a last row time of 19:50, then rest, Push, Pull, Legs and rest."
+        "alt": "The Workouts screen. Cardio is up next today, with a last row time of 19:50, then rest, Push, Pull, Legs and rest.",
+        "offScreen": {
+          "words": ["Sam"],
+          "from": "GLD's sample user, named on its Today screen (gld/today.webp)"
+        }
       },
       {
         "tag": "Travel Mode",

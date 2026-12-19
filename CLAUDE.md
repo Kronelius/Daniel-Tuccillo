@@ -36,6 +36,16 @@ approved before the next: the audience and takeaway, a real example chosen in wo
 pictures and recording. No next-step bar starts any of these before that.
 
 Project pages: write each feature's words from what its own screenshot shows, never from a story carried across pages.
+`npm test` holds it ([scripts/check-screen-text.mjs](scripts/check-screen-text.mjs), flag #316): every figure and name in
+a feature's text or a homepage caption must be on its own screenshot, and at least 3 in 10 of its words, and each
+project page shows every feature in its own section, with no tabs, pills or dropdown.
+
+- Read the screenshot before writing: `npm run screens` saves the words on each one to `scripts/screen-text.json`.
+- A fact that isn't on the screenshot (one Daniel gave, or one worked out from it) goes in the feature's `offScreen`
+  (`{ "words": [...], "from": "..." }`), or a caption's `data-off-screen` and `data-off-screen-from`, saying where it
+  comes from.
+- Check a preview's text before he sees it, while it isn't in the site yet:
+  `node scripts/check-screen-text.mjs --cases <file.json>`, a list of `{ "image", "heading", "text", "offScreen" }`.
 
 Where it went wrong (one GPT session, "Website repo check", each admitted in its own reply):
 
