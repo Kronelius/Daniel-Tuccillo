@@ -447,6 +447,8 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
 
 /* Stack the captions so the longest one reserves room for every slide. */
 .gallery .captions { display: grid; }
+.gallery .story:not(:has(.scene[aria-hidden="false"])) { display: none; }
+.gallery .showcase:not(:has(.scene[aria-hidden="false"])) { row-gap: 0; }
 .gallery .scene { grid-area: 1 / 1; min-width: 0; transition: opacity 0.21s var(--ease), visibility 0.21s; }
 .gallery .scene[aria-hidden='true'] { opacity: 0; visibility: hidden; pointer-events: none; }
 .gallery .scene p { margin-top: 5px; max-width: 46rem; text-wrap: pretty; font-size: 1rem; line-height: 1.58; }
@@ -642,6 +644,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 .piece-text .no { font: 500 15px/1.6 var(--sans); letter-spacing: 0.07em; color: var(--accent); }
 .piece-text .what, .work .pitch strong { font-weight: 600; }
 .piece-text p { overflow-wrap: anywhere; }
+.piece-text > p:not(.what) + p:not(.stack), .pitch p + p { margin-top: 0.85em; }
 .work .piece-text .go, .work .details a { color: var(--accent); font-weight: 500; }
 .work .piece-text .go.none { color: var(--fg-muted); }
 .work .go:hover { color: var(--fg); }
@@ -830,7 +833,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 .work .piece > .piece-text .no { color: #97afff; }
 .work .piece-text .stack, .gallery .details { font-weight: 400; }
 
-/* Selected work. Each example describes the backend of the app above it. */
+/* Each project lists its backend and can include a workflow example. */
 .work .backend {
   display: grid;
   gap: 8px;
@@ -849,6 +852,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+.work .backend:has(> .backend-tools:only-child) { grid-template-columns: minmax(0, 1fr); }
 .backend-tools { color: var(--fg); font-weight: 500; line-height: 1.5; }
 .backend-tools span { display: inline-block; }
 .backend-tools span:not(:last-child)::after { content: ' ·'; color: var(--accent); }
@@ -868,7 +872,34 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 
 
-@media (min-width: 576px) {
+/* On phones, give the app's phone and its caption their own centered rows. */
+@media (max-width: 700px) {
+  .work .gallery .showcase:not([data-large]) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'desk' 'phone' 'story';
+    grid-template-rows: auto auto auto;
+    justify-items: center;
+    align-items: start;
+    row-gap: 24px;
+  }
+  .gallery .showcase:not([data-large]) .device {
+    width: min(76%, 292px, max(214px, 32svh));
+  }
+  .gallery .showcase:not([data-large]) .story {
+    width: min(100%, 30rem);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .gallery .story .overline { justify-content: center; }
+  .gallery .story .overline::before { display: none; }
+  .work .gallery .showcase:not([data-large]):not(:has(.scene[aria-hidden='false'])) {
+    grid-template-areas: 'desk' 'phone';
+    grid-template-rows: auto auto;
+  }
+  .gallery .story .scene p { text-wrap: balance; }
+}
+
+@media (min-width: 701px) {
   .work :is(.forge,.polishpoint,.dealmate) .showcase:not([data-large]) {
     --desktop-width: clamp(320px, 46vw, 720px);
     --frame-ratio: calc(.926 * 874 / 402 + .074);
@@ -910,8 +941,8 @@ html:has(.viewer[open]) { overflow: hidden; }
   color: var(--fg); font-size: clamp(31px, 4.5vw, 58px); letter-spacing: -.052em;
   line-height: 1.22; font-weight: 600;
 }
-#web-apps { margin-top: var(--space); padding-top: clamp(32px, 4vw, 64px); border-top: 1px solid var(--border); }
-#app-design { margin-top: 24px; }
+#app-design { margin-top: var(--space); padding-top: clamp(32px, 4vw, 64px); border-top: 1px solid var(--border); }
+#web-apps { margin-top: 24px; }
 .work.duet {
   --poster-phone: clamp(186px, 18.4vw, 238px);
   grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 40px);

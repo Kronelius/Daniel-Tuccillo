@@ -26,19 +26,22 @@ scripts/                The site's checks (npm test); package.json only runs the
 
 ## Page structure
 
-The introduction leads to Selected work. Mobile Apps puts GLD and ReciFeast side by side.
-Web Apps follows with Forge, PolishPoint, Clean Corner, Concordia Floors, LeadStart and DealMate Portal.
+The introduction leads to Selected work. Web Apps opens with Forge, PolishPoint, Clean Corner,
+Concordia Floors, LeadStart and DealMate Portal. Mobile Apps follows with GLD and ReciFeast side by side.
 The rest of the page covers How I work, What I do, Now and About, and Contact.
 
 ## Editing
 
-- **Backend examples** sit below each project’s screenshots in Selected work. In the project’s
-  `.backend` block, give each tool its own `span` in `.backend-tools`. Use the second paragraph
-  for one decision the code makes. Check it against the app’s source.
+- **Backend details** sit below each project’s screenshots in Selected work. In the project’s
+  `.backend` block, give each tool its own `span` in `.backend-tools`. A second paragraph is optional.
+  Check the tools against the app’s source. PolishPoint describes the product backend.
+  The public demo uses sample data.
 - **Galleries** use one `.deck` per display. Keep the screenshots in its `.screens` element, give
   each strip a unique ID and label, and put phone captions in slide order. When a slide has no
   caption, set `data-slide` on each remaining `.scene` to its slide number, counting from 1.
   The script adds the controls and counts the slides. Each display keeps its place independently.
+  At widths up to 700 CSS pixels, Forge, PolishPoint and DealMate Portal show a centered phone
+  below the desktop gallery, followed by the current caption when there is one.
 - **Desktop navigation** appears inside a display when the pointer moves over it. Click anywhere in
   either shaded strip. The strips fade when the pointer leaves or rests for two seconds. Keyboard
   focus keeps the controls visible. On touchscreens, swipe or tap the arrows below each display.
