@@ -10,6 +10,7 @@ the outside of each screen, including the expanded Forge viewer. The captures re
 ## Files
 
 ```
+CLAUDE.md               Rules every session here starts with, Claude and GPT alike
 index.html              Homepage, galleries, shared header, contact panel and footer
 assets/css/styles.css   Design tokens in :root at the top
 assets/js/main.js       Navigation, galleries, screenshot viewer and scroll animations
@@ -132,6 +133,9 @@ python3 -m http.server 8766   # then open http://localhost:8766
 `npm test` uses the Mac’s built-in image reader to decode every app screenshot and check its dimensions
 against the page. Follow the [capture guide](assets/img/README.md#app-styling) to preserve each app’s
 own borders, dividers and colors.
+
+`npm test` also fails if [CLAUDE.md](CLAUDE.md) loses any part of its "Say back the reading first" rule
+([scripts/check-ask-first.mjs](scripts/check-ask-first.mjs), flag #317).
 
 ## Redesign, December 2026 (Super Clip's idea #1399)
 
