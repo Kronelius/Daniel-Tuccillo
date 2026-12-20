@@ -23,6 +23,7 @@ scripts/preview-chat.mjs Local preview server
 projects/               Static HTML pages linked from Selected work
 assets/fonts/           Poppins Latin weights 400 to 700 and the SIL Open Font License
 assets/img/magnificence/ Forge sky artwork for desktop and phone
+assets/img/daniel-seattle.webp Homepage portrait, separate from the link preview
 assets/img/forge/       Forge icon, three desktop and five phone screenshots
 assets/img/polishpoint/ PolishPoint icon, four desktop and three phone screenshots
 assets/img/gld/         GLD icon and six phone screenshots
@@ -34,8 +35,11 @@ scripts/                Project page renderer and website checks
 
 ## Page structure
 
-The introduction leads to Selected work. Web Apps opens with Forge, PolishPoint, Clean Corner,
-Concordia Floors, LeadStart and DealMate Portal. Mobile Apps follows with GLD and ReciFeast side by side.
+The introduction pairs Daniel’s signature and text with the Seattle portrait. At widths up to 700 CSS
+pixels the portrait sits above a centered column. The floating assistant does not affect line wrapping.
+Selected work opens with Web Apps (Forge, PolishPoint, Clean Corner, Concordia Floors, LeadStart and
+DealMate Portal). Mobile Apps shows GLD and ReciFeast side by side on desktop. At 700 CSS pixels and
+below, each app’s gallery, description and backend details stay together before the next app begins.
 The rest of the page covers How I work, What I do, Now and About, and Contact.
 
 The homepage signature is drawn in two inline SVGs with a text heading for assistive
