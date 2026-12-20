@@ -36,7 +36,8 @@ scripts/                Project page renderer and website checks
 ## Page structure
 
 The introduction pairs Daniel’s signature and text with the Seattle portrait. At widths up to 700 CSS
-pixels the portrait sits above a centered column. The floating assistant does not affect line wrapping.
+pixels the signature and title sit over the lower left of the portrait, with the introduction
+and “See my work” centered below. The floating assistant does not affect line wrapping.
 Selected work opens with Web Apps (Forge, PolishPoint, Clean Corner, Concordia Floors, LeadStart and
 DealMate Portal). Mobile Apps shows GLD and ReciFeast side by side on desktop. At 700 CSS pixels and
 below, each app’s gallery, description and backend details stay together before the next app begins.

@@ -182,6 +182,7 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
 .tagline { color: var(--fg); text-wrap: balance; font-weight: 500; }
 @media (min-width: 701px) {
   .hero { text-align: left; }
+  .hero-name { display: contents; }
   .hero .portrait {
     position: absolute; right: 0; width: min(74vw, 1300px);
     top: calc(var(--head) + 24.8vw); transform: translateY(-50%);
@@ -754,15 +755,34 @@ html:has(.viewer[open]) { overflow: hidden; }
   :root { --head: 68px; --edge: max(17px, 5.5vw); }
   .nav a:not(.reach) { display: none; }
   .nav .reach { font-size: 15px; background-color: #101738b8; }
-  .sky {
+  /* Keep the signature on the jacket and the rest of the intro centered below the photo. */
+  .hero { --cover-height: 112vw; }
+  .hero .sky {
     background: var(--sky-phone) center top / 100% auto no-repeat;
-    mask-image: linear-gradient(#0004, #0002 30%, #000 44%, transparent 94%);
+    opacity: .18; mask-image: linear-gradient(#0003, #0005 45%, #0009 80%, transparent);
   }
-  .hero .wrap { width: 88%; margin-top: -2vw; }
-  .hero h1 { flex-direction: column; width: min(82%, 290px); margin: 0 auto 8px; }
+  .hero .portrait {
+    --fade: linear-gradient(transparent, #00000080 2.7%, #000 6%, #000 94%, #00000080 97.3%, transparent);
+    position: absolute; left: 0; top: calc(var(--head) - 1vw / 3); z-index: -1;
+    height: calc(var(--cover-height) + 2vw / 3); object-fit: cover; object-position: 43% center;
+    mask-image: linear-gradient(90deg, #00000061, #000 72%),
+      linear-gradient(#000 44%, #000000a3 55%, #00000043 73%, #0000000a 98%), var(--fade);
+    mask-composite: intersect;
+  }
+  .hero .wrap { width: 88%; }
+  .hero-name {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+    min-height: var(--cover-height); padding-bottom: 3vw; margin-bottom: 1.8vw;
+  }
+  .hero h1 {
+    width: clamp(58%, 72% - 34px, 63%); flex-direction: column;
+    filter: drop-shadow(0 2px 5px #06081599);
+  }
   .hero h1 svg:first-of-type { width: 89%; margin-right: 9%; }
   .hero h1 svg:last-child { width: 97%; margin: -9% 0 0 6%; }
-  .location { margin-bottom: 23px; letter-spacing: .08em; }
+  .hero .location {
+    margin-top: 1.5vw; line-height: 1.48; letter-spacing: .08em; text-shadow: 0 1px 6px var(--bg);
+  }
   .tagline { font-size: clamp(19px, 5.65vw, 23px); line-height: 1.4; letter-spacing: -.023em; max-width: 25em; margin: auto; }
   .method {
     margin: 13px auto 0; max-width: 28em; text-wrap: balance;
@@ -775,11 +795,8 @@ html:has(.viewer[open]) { overflow: hidden; }
   .eyebrow { gap: 16px; }
   .contact h2 { font-size: clamp(34px, 9.6vw, 60px); }
 }
-@media (max-width: 700px) and (max-height: 640px) {
-  .hero .wrap { margin-top: 6px; }
-  .hero h1 { flex-direction: row; width: 98%; margin-bottom: 12px; }
-  .hero h1 svg:first-of-type { width: 48%; margin: 0; }
-  .hero h1 svg:last-child { width: 52%; margin: 0; }
+@media (max-width: 340px) {
+  .hero .location { letter-spacing: .04em; }
 }
 @media (max-width: 575px) {
   .work .piece-text h3 { font-size: clamp(26px, 7vw, 36px); }
@@ -835,6 +852,9 @@ html:has(.viewer[open]) { overflow: hidden; }
     radial-gradient(ellipse 60% 45% at 50% 90%, #223edf33 0%, transparent 74%);
 }
 .hero::before { z-index: 0; }
+@media (max-width: 700px) {
+  .hero::before { content: none; }
+}
 .hero .wrap { position: relative; }
 
 /* A single pass through the open sky above the name. */
@@ -966,7 +986,6 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 @media (max-width: 370px) {
   .method { font-size: 15px; }
-  .location { letter-spacing: .045em; }
   .gallery .intro .identity { gap: 10px; }
 }
 
