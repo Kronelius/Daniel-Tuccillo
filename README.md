@@ -11,7 +11,10 @@ the outside of each screen, including the expanded Forge viewer. The captures re
 
 ```
 CLAUDE.md               Rules every session here starts with, Claude and GPT alike
-index.html              Homepage, galleries, shared header, contact panel and footer
+index.html              Phone splash, desktop portfolio, shared header, contact panel and footer
+work.html               Project galleries, process and services
+about.html              Introduction, background and current projects
+contact.html            Email and profile links
 assets/css/styles.css   Design tokens in :root at the top
 assets/js/main.js       Navigation, galleries, screenshot viewer and scroll animations
 assets/css/projects.css Project pages and the Super Clip panel
@@ -35,9 +38,15 @@ scripts/                Project page renderer and website checks
 
 ## Page structure
 
-The introduction pairs Daniel’s signature and text with the Seattle portrait. At widths up to 700 CSS
-pixels the signature and title sit over the lower left of the portrait, with the introduction
-and “See my work” centered below. The floating assistant does not affect line wrapping.
+The main address opens on the phone splash at widths up to 700 CSS pixels and on touch
+screens in landscape up to 960 × 500. The three links open [My work](work.html),
+[About me](about.html) and [Contact me](contact.html) in the same tab so browser Back
+and Forward work normally. LinkedIn and GitHub have profile links. The other four social
+icons have no links yet. The header and Super Clip are available on the destination pages.
+
+Desktop visitors and direct links to sections still get the full portfolio. Its introduction
+pairs Daniel’s signature and text with the Seattle portrait. On the phone About page the
+signature and title sit over the lower left of the portrait.
 Selected work opens with Web Apps (Forge, PolishPoint, Clean Corner, Concordia Floors, LeadStart and
 DealMate Portal). Mobile Apps shows GLD and ReciFeast side by side on desktop. At 700 CSS pixels and
 below, each app’s gallery, description and backend details stay together before the next app begins.
@@ -57,8 +66,8 @@ content immediately. The text and images are available even with JavaScript disa
 
 ## Super Clip
 
-Use the Forge preview for real conversations. The launcher opens the same chat on the homepage
-and each project page. Enter sends a message and Shift+Enter inserts a line break.
+Use the Forge preview for real conversations. The desktop homepage, the three splash destinations
+and each project page share the same chat. Enter sends a message and Shift+Enter inserts a line break.
 The chat remembers the project or feature in view when it opens. Closing and reopening it keeps
 the draft while the page is open. Successful messages follow links in this tab on the same
 origin. Up to 24 exchanges remain in session storage and the last four provide context for each
@@ -107,13 +116,19 @@ These limits apply per instance. They do not cap total account spending.
 
 After pushing to `main`, check the GitHub Pages build and deploy the same commit to
 the existing `workwithdanielt` project on Kronelius's Vercel account. Use a fresh export
-directory linked to that project. Put the tracked `index.html`, `assets/` and `projects/`
+directory linked to that project. Put the tracked `index.html`, `work.html`, `about.html`,
+`contact.html`, `assets/` and `projects/`
 under `public/`. Include `api/chat.mjs`, `scripts/super-clip.mjs`, `scripts/forge-bridge.mjs` and `assets/js/projects.js`
 at their original paths outside `public/` for the function. Keep drafts, credentials
 and local preview scripts out of the export. Run `cx kronelius vercel deploy --prod`
-from the export and verify the homepage, project pages and chat on both hosts.
+from the export and verify the homepage, splash destinations, project pages and chat on both hosts.
 
 ## Editing
+
+- **Splash destinations** come from the sections in [index.html](index.html). After editing a
+  section, run `npm run projects` and include the regenerated pages with the homepage.
+  The three splash links open separate HTML files in the same tab. Keep these as ordinary links
+  so phone browsers can use native history gestures.
 
 - **Project pages** use [the project list](assets/js/projects.js) for the screenshots, features,
   stack and chat. Forge’s phone notes are grouped with its Sessions screenshot. After editing

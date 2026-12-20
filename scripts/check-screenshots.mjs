@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 import projects from '../assets/js/projects.js'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
-const pages = ['index.html', ...projects.map(p => 'projects/' + p.slug + '/index.html')]
+const pages = ['index.html', 'work.html', 'about.html', 'contact.html', ...projects.map(p => 'projects/' + p.slug + '/index.html')]
 const temp = mkdtempSync(join(tmpdir(), 'portfolio-screens-'))
 const problems = []
 const decoded = new Map()

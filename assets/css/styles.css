@@ -1092,3 +1092,176 @@ html:has(.viewer[open]) { overflow: hidden; }
   .handset .details { margin-top: 15px; }
   .work .handset .backend { margin-top: 16px; padding-top: 0; border: 0; }
 }
+
+/* Phone splash. The desktop homepage keeps its existing hero and sections. */
+.opening {
+  --edge-band: linear-gradient(165deg, #ebf4ffd6, #93acff69 26%, #9aaaff33 48%, #577aff47 66%, #c3d0ffb5 91%, #7ba6ff80);
+  position: relative; isolation: isolate; display: none; align-items: center; min-height: 100vh;
+  min-height: 100svh; background: var(--bg); color: var(--fg);
+}
+.bio-sky, .opening::before { position: absolute; inset: 0; z-index: -3; pointer-events: none; }
+.bio-sky {
+  background: var(--sky-left) left center/50% auto no-repeat, var(--sky-right) right center/50% auto no-repeat;
+  filter: hue-rotate(-30deg) saturate(1.28); opacity: .53;
+}
+.opening::before {
+  content: ""; z-index: -2;
+  background: radial-gradient(ellipse 42% 52% at 13% 61%, #303cff43, transparent 75%), linear-gradient(0deg, var(--bg), transparent 24%, #05081224 68%, var(--bg));
+}
+
+.opening .portrait { pointer-events: none; position: absolute; z-index: -1; }
+.bio-panel { text-align: center; }
+.bio-identity h1 { display: flex; align-items: center; justify-content: center; color: #fafbff; }
+.bio-identity svg { width: 48%; }
+.bio-identity svg:last-child { width: 52%; color: #a8b8ff; }
+.bio-location {
+  font-size: 15px; font-weight: 500; line-height: 1.5; letter-spacing: .18em;
+  text-transform: uppercase; color: #d0d9ff; margin-top: 10px; text-shadow: 0 1px 6px var(--bg);
+}
+.bio-links { display: grid; gap: 16px; margin-top: clamp(32px, 5svh, 54px); }
+.pill {
+  display: grid; align-items: center; grid-template-columns: 28px minmax(0, 1fr) 28px;
+  justify-items: center; min-height: 68px; gap: 8px; padding: 12px 25px; border-radius: 100px;
+  position: relative; isolation: isolate; color: white; font-size: 18px; font-weight: 500;
+  letter-spacing: -.01em; line-height: 1.5; text-shadow: 0 1px 6px #050a3580;
+  -webkit-backdrop-filter: blur(15px) saturate(162%); backdrop-filter: blur(15px) saturate(162%);
+  background: linear-gradient(114deg, #a4c6ff21, transparent 29%, #475aff22 84%, #92adff30), linear-gradient(180deg, #a7bdff2e, #617eff0d 50%, #12236c21 74%, #5b6ffd2b), #1a267055;
+  box-shadow: inset 0 1px 3px #f1f7ff5c, inset 1px 0 7px #8ba5ff30, inset 0 -3px 9px #3446fb52, 0 5px 13px -6px #020317cc;
+  transition: background-color .18s var(--ease), transform .16s var(--ease);
+}
+.pill::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--edge-band);
+  padding: 1px; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude; pointer-events: none;
+}
+.pill:first-child { background-color: #2438d296; }
+.pill .bio-arrow { color: #d5e0ff; }
+.profiles {
+  display: grid; align-items: center; grid-template-columns: repeat(6, minmax(44px, 1fr));
+  justify-items: center; justify-content: center; max-width: 366px; margin: 24px auto 0;
+}
+.profiles .social svg { display: block; }
+.profiles .social:focus-visible { outline-offset: 0; }
+.profiles .social {
+  display: grid; place-items: center; height: 50px; width: min(100%, 50px); color: #e3e9ff;
+  border-radius: 50%; transition: background-color .18s var(--ease), transform .16s var(--ease);
+}
+.profiles [data-network="LinkedIn"] svg { width: 27px; height: 27px; }
+
+@media (hover: hover) {
+  .pill:hover { background-color: #344aec94; transform: translateY(-2px); }
+  .profiles a:hover { background-color: #7b92ff30; color: white; transform: translateY(-2px); }
+}
+.pill:active, .profiles a:active { transform: scale(.978); background-color: #354beaab; }
+
+@media (max-width: 760px) {
+  .opening {
+    --photo: clamp(275px, min(113vw, 55svh), 570px); --safe: env(safe-area-inset-top, 0px);
+    align-items: center; justify-items: center; grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--safe) calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+  .bio-sky { background: var(--sky-phone) center 55%/cover no-repeat; opacity: .65; }
+  .opening::before {
+    background: radial-gradient(ellipse 75% 40% at 5% 65%, #1f38fb55, transparent), linear-gradient(0deg, var(--bg), transparent 30%, #07091891 75%, var(--bg));
+  }
+  .bio-panel { width: min(85%, 408px); margin: 0; padding: 0; }
+  .opening .portrait {
+    top: 0; right: auto; left: 0; width: 100%; max-height: none;
+    height: calc(var(--photo) + var(--safe) + 25px); object-fit: cover; object-position: 86% 14%;
+    transform: none;
+    mask-image: linear-gradient(#0007, #000 9%, #000 39%, #0009 62%, #0003 80%, transparent);
+    mask-composite: add;
+  }
+  .bio-identity {
+    display: flex; align-items: center; justify-content: flex-end; flex-direction: column;
+    min-height: calc(var(--photo) - 18px);
+  }
+  .bio-identity h1 { width: 100%; filter: drop-shadow(0 1px 6px #080716); }
+  .bio-location { font-size: 14px; letter-spacing: .14em; margin-top: 8px; }
+  .pill {
+    min-height: clamp(54px, 7.35svh, 64px); font-size: 17px; padding: 12px 20px;
+    grid-template-columns: 24px minmax(0, 1fr) 24px;
+  }
+  .bio-links { gap: 14px; margin-top: clamp(22px, 4svh, 32px); }
+  .profiles { margin-top: 18px; max-width: 346px; }
+}
+
+@media (max-width: 760px) and (max-height: 680px) {
+  .opening { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .bio-identity { min-height: max(212px, var(--photo)); }
+  .bio-links { gap: 11px; margin-top: 18px; }
+  .profiles { margin-top: 12px; }
+  .pill { min-height: 52px; font-size: 16px; }
+}
+
+@media (max-width: 350px) {
+  .bio-location { letter-spacing: .105em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill, .profiles a { transition: none; transform: none !important; }
+}
+
+@media (min-width: 535px) and (orientation: landscape) {
+  .opening { padding: 0; justify-items: start; }
+  .opening .portrait {
+    width: 84%; top: 50%; object-position: 62% 23%; left: auto; right: 0; height: auto; max-height: 100%; object-fit: cover;
+    transform: translateY(-50%);
+    mask-image: linear-gradient(90deg, transparent 2%, #0002 15%, #000b 32%, #000 43%), linear-gradient(transparent, #000 11%, #000 76%, transparent);
+    mask-composite: intersect;
+  }
+  .bio-panel {
+    width: max(248px, 37vw); margin-inline-start: max(6vw, env(safe-area-inset-left));
+    padding-block: 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+  .bio-identity { min-height: 0; }
+  .bio-identity h1 { width: min(100%, 260px); margin: auto; }
+  .bio-location { font-size: 14px; margin: 4px 0 0; letter-spacing: .1em; }
+  .bio-links { gap: 10px; margin-top: 16px; }
+  .pill { min-height: 46px; font-size: 16px; padding: 9px 18px; }
+  .profiles { margin-top: 8px; }
+  .profiles .social { width: 44px; height: 44px; }
+}
+
+@media (min-width: 535px) and (max-width: 760px) and (orientation: landscape) {
+  .bio-panel { width: max(248px, 40vw); }
+}
+
+@media (min-width: 535px) and (max-height: 345px) and (orientation: landscape) {
+  .bio-panel { padding-block: 6px; }
+  .bio-identity h1 { max-width: 195px; }
+  .bio-links { margin-top: 10px; gap: 8px; }
+  .profiles { margin-top: 6px; }
+  .pill { padding-block: 7px; min-height: 44px; }
+}
+
+@media (max-width: 760px) and (max-height: 680px) and (orientation: portrait) {
+  .opening { --photo: clamp(276px, 51svh, 350px); }
+}
+
+@media (max-width: 534px) and (orientation: landscape) {
+  .opening { --photo: max(63vw, 257px); }
+}
+
+@media (max-width: 310px) {
+  .profiles { grid-template-columns: repeat(3, minmax(44px, 1fr)); max-width: 195px; }
+}
+
+/* Keep shared links to specific sections and projects usable on phones. */
+@media (max-width: 700px), (orientation: landscape) and (max-height: 500px) and (max-width: 960px) and (any-pointer: coarse) {
+  body:not(:has(main :target)) .opening { display: grid; }
+  body:has(.opening):not(:has(main :target)) > :not(main),
+  body:has(.opening):not(:has(main :target)) main > :not(.opening) { display: none; }
+}
+
+/* Three standalone pages reached from the phone menu. */
+.destination main { padding-bottom: var(--space); }
+.destination #work { padding-top: calc(var(--head) + 25px); }
+.destination #about { padding-top: 32px; }
+.destination .now { grid-template-columns: 1.14fr .86fr; }
+.destination .contact { margin-top: 0; min-height: 100svh; display: grid; align-items: center; padding-block: calc(var(--head) + 36px) 64px; }
+.destination main:has(.contact) { padding-bottom: 0; }
+.destination .footer { padding-bottom: 75px; }
+@media (max-width: 840px) {
+  .destination .now { grid-template-columns: 1fr; }
+}

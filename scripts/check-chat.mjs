@@ -104,7 +104,7 @@ test('follow-ups use the visible project, with fixed roles and safe links', asyn
   await assert.rejects(reply(message, 'test-only', async () => Response.json({ stop_reason: 'max_tokens' })));
 });
 
-test('the private server serves all nine pages, guards the API and limits requests', async t => {
+test('the private server serves every page, guards the API and limits requests', async t => {
   let calls = 0;
   const server = previewServer(async data => {
     calls++;
@@ -120,8 +120,19 @@ test('the private server serves all nine pages, guards the API and limits reques
     method: 'POST', headers: { origin, 'Content-Type': 'application/json', ...headers },
     body: JSON.stringify(body)
   });
-  for (const path of ['/', ...projects.map(p => '/projects/' + p.slug + '/')]) {
+  const destinations = ['/work.html', '/about.html', '/contact.html'];
+  for (const path of ['/', ...destinations, ...projects.map(p => '/projects/' + p.slug + '/')]) {
     const html = await (await fetch(origin + path)).text();
+    if (path === '/') {
+      const opening = html.match(/<section class="opening"[\s\S]*?<\/section>/)[0];
+      assert.deepEqual([...opening.matchAll(/<a class="pill" href="([^"]+)"/g)].map(m => '/' + m[1]), destinations);
+      assert.deepEqual([...opening.matchAll(/<a class="social" data-network="([^"]+)"/g)].map(m => m[1]), ['LinkedIn', 'GitHub']);
+      assert.equal(opening.match(/<span class="social"/g)?.length, 4);
+    } else if (destinations.includes(path)) {
+      assert.match(html, /href="index.html" class="brand"/);
+      assert.doesNotMatch(html, /<span>Home<\/span>|class="opening"/);
+      assert.ok(html.includes('id="' + path.slice(1, -5) + '"'));
+    }
     assert.equal(html.match(/<textarea id="clip-input"/g)?.length, 1);
     assert.equal(html.match(/class="clip-hand"/g)?.length, 1);
     assert.match(html, /class="line-msg reply">I’m Super Clip, Daniel’s personal assistant/);

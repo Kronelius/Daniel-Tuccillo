@@ -3,6 +3,9 @@
   "pages": [
     "/",
     "/#work",
+    "/work.html",
+    "/about.html",
+    "/contact.html",
     "/projects/forge/",
     "/projects/polishpoint/",
     "/projects/clean-corner/",
@@ -15,7 +18,7 @@
   "panels": [
     {
       "name": "Header contact card",
-      "page": "/",
+      "page": "/work.html",
       "sizes": [
         "desktop",
         "phone"
@@ -64,6 +67,17 @@
       "name": "Super Clip chat on the homepage",
       "page": "/",
       "sizes": [
+        "desktop"
+      ],
+      "open": [
+        "#clip-launch"
+      ],
+      "root": "#clip[open]"
+    },
+    {
+      "name": "Super Clip chat on the splash destinations",
+      "page": "/about.html",
+      "sizes": [
         "desktop",
         "phone"
       ],
@@ -86,7 +100,7 @@
     },
     {
       "name": "Super Clip booking",
-      "page": "/",
+      "page": "/contact.html",
       "sizes": [
         "desktop",
         "phone"

@@ -12,7 +12,8 @@ const types = {
   '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png',
   '.svg': 'image/svg+xml'
 };
-const pages = new Set(['/index.html', ...projects.map(p => '/projects/' + p.slug + '/index.html')]);
+const pages = new Set(['/index.html', '/work.html', '/about.html', '/contact.html',
+  ...projects.map(p => '/projects/' + p.slug + '/index.html')]);
 const root = new URL('../', import.meta.url);
 const maxBytes = 32 * 1024;
 
