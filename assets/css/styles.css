@@ -466,7 +466,7 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
   .gallery .identity { gap: 12px; }
   .gallery .pitch { border: none; padding: 0; }
   .gallery .pitch strong { display: inline; margin-right: 4px; }
-  .gallery .pitch p { display: inline; }
+  .gallery .pitch p:only-of-type { display: inline; }
   .gallery .showcase {
     grid-template-areas: 'desk desk' 'story phone'; grid-template-rows: auto auto;
     column-gap: 24px; align-items: start;
