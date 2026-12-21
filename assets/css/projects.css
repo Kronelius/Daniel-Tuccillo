@@ -934,8 +934,23 @@ body:has(#contact-card:not([inert])) #clip-hello { display: none; }
 @media(prefers-reduced-motion:reduce) { #clip-launch.hello img,#clip-hello{animation: none; } }
 #clip { height: min(555px, var(--view-h,100dvh) - 44px); }
 #clip .clip-content { padding-bottom: 0; overflow-wrap: anywhere; }
+#clip .clip-flow { display: contents; }
+#clip.compact-keyboard .clip-flow:has(.clip-content:not([hidden])) {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#clip.compact-keyboard .clip-content { overflow: visible; }
 #clip .book-actions { padding: 8px 16px; flex: none; }
-#clip .primary,#clip .minor { display: inline-flex; align-items: center; justify-content: center; line-height: 1.4; padding: 10px 17px; min-height: 44px; border-radius: 26px; font-size: 15px; font-weight: 500; }
+#clip .book-actions:not([hidden]) { display: grid; gap: 8px; }
+#clip .book-actions .minor { width: 100%; }
+#clip .warning { margin: 12px 0; }
+#clip:has(.book-actions .minor:not([hidden])) #clip-input {
+  max-height: clamp(44px, calc(var(--view-h, 100dvh) - 280px), 164px);
+}
+#clip .primary,#clip .minor:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; line-height: 1.4; padding: 10px 17px; min-height: 44px; border-radius: 26px; font-size: 15px; font-weight: 500; }
 #clip .primary { width: 100%; }
 #clip .minor { background: #202e5b; }
 #clip .backchat { display: flex; gap: 8px; align-items: center; min-height: 44px; color: #bdcaff; margin: 0 0 5px; }

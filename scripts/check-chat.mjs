@@ -212,3 +212,43 @@ test('only booking requests with the expected fields reach the calendar handler'
     return Response.json({ slots: [] });
   }, env);
 });
+
+test('only explicitly shared exchanges reach Forge and its private data never comes back', async () => {
+  const { book } = await import('./forge-bridge.mjs');
+  const seen = [];
+  const handle = createHandler(() => assert.fail('No model calls'), Date.now, data => book(data, async payload => {
+    seen.push(payload);
+    return { saved: true, email: 'private', deal: 'private', conversation: ['private'] };
+  }));
+  const contact = { name: 'Jamie', email: 'jamie@example.org' };
+  const conversation = Array.from({ length: 36 }, (_, i) => ({ question: 'Which screen ' + i, answer: 'a'.repeat(1000) }));
+  const share = { action: 'share', ...contact, handoff: { consent: true, conversation } };
+  const send = data => handle(chatRequest({ origin: pages, body: data }));
+  for (const fields of [{ start: 1 }, { line: 'a' }, { email: 'bad' }, { name: '' }, { handoff: {} },
+      { handoff: { consent: false, conversation } }, { handoff: { consent: true, conversation: [] } },
+      { handoff: { consent: true, conversation: [{ question: 'q', answer: 'a', draft: 'x' }] } }]) {
+    assert.equal((await send({ ...share, ...fields })).status, 400);
+  }
+  assert.equal(seen.length, 0);
+  assert.deepEqual(await (await send(share)).json(), { saved: true });
+  assert.deepEqual(seen, [share]);
+  assert.equal((await send({ ...share, junk: 'a'.repeat(262144) })).status, 413);
+  assert.deepEqual(await book(share, async () => ({})), { saved: false });
+});
+
+test('a booked time and a saved conversation have independent receipts', async () => {
+  const { book } = await import('./forge-bridge.mjs');
+  const confirmation = { action: 'confirm', confirmed: true, name: 'Jamie', email: 'jamie@example.org',
+    token: '0147fd2d-a8aa-47fd-b301-67f381501a24', start: 1900000000000,
+    handoff: { consent: true, conversation: [] } };
+  for (const saved of [false, true]) {
+    assert.deepEqual(await book(confirmation, async data => {
+      assert.deepEqual(data, confirmation);
+      return { status: 'booked', saved, extras: 'private' };
+    }), { status: 'booked', saved });
+  }
+  for (const status of ['taken', 'unavailable', 'unknown']) {
+    assert.deepEqual(await book(confirmation, async () => ({ status, saved: true })), { status });
+  }
+  await assert.rejects(book({ ...confirmation, handoff: { consent: false, conversation: [] } }, () => assert.fail()));
+});

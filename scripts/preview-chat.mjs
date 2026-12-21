@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { extname } from 'node:path';
 import { reply, validChat } from './super-clip.mjs';
-import { validBooking } from './forge-bridge.mjs';
+import { validBooking, maxHandoffBytes, tooLarge } from './forge-bridge.mjs';
 import projects from '../assets/js/projects.js';
 
 const types = {
@@ -15,17 +15,16 @@ const types = {
 const pages = new Set(['/index.html', '/work.html', '/about.html', '/contact.html',
   ...projects.map(p => '/projects/' + p.slug + '/index.html')]);
 const root = new URL('../', import.meta.url);
-const maxBytes = 32 * 1024;
 
 async function payload(req) {
   let size = 0;
   const parts = [];
   for await (const part of req) {
     size += part.length;
-    if (size > maxBytes) return null;
+    if (size > maxHandoffBytes) return null;
     parts.push(part);
   }
-  try { return JSON.parse(Buffer.concat(parts).toString()); }
+  try { return { data: JSON.parse(Buffer.concat(parts).toString()), size }; }
   catch { return null; }
 }
 
@@ -49,8 +48,9 @@ export function previewServer(ask, booking = async () => ({ status: 'unavailable
       if (req.method !== 'POST') return finish(405);
       if (req.headers.origin !== 'http://' + req.headers.host) return finish(403);
       if (req.headers['content-type']?.split(';')[0] !== 'application/json') return finish(415);
-      if (+req.headers['content-length'] > maxBytes) return finish(413);
-      const data = await payload(req).catch(() => null);
+      if (+req.headers['content-length'] > maxHandoffBytes) return finish(413);
+      const { data, size } = await payload(req).catch(() => null) ?? {};
+      if (tooLarge(size, data)) return finish(413);
       const isBooking = data?.action !== undefined;
       if (isBooking ? !validBooking(data) : !validChat(data)) return finish(400);
       recent = recent.filter(t => t > Date.now() - 60000);

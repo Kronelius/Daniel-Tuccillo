@@ -1,13 +1,31 @@
 // Server-only. No URL, credential, calendar ID, recipient list or event body comes from chat.
+export const maxHandoffBytes = 256 * 1024;
+export function tooLarge(bytes, data) {
+  return bytes > (data?.action === 'share' || (data?.action === 'confirm' && data.handoff)
+    ? maxHandoffBytes : 32 * 1024);
+}
+
+const message = text => typeof text === 'string' && text.trim() && text.length <= 1200;
+function validHandoff(value, booking) {
+  return value?.consent === true && Object.keys(value).length === 2 &&
+    Array.isArray(value.conversation) && (booking || value.conversation.length > 0) &&
+    value.conversation.length <= 256 && value.conversation.every(turn =>
+      message(turn?.question) && message(turn?.answer) && Object.keys(turn).length === 2);
+}
+
 export function validBooking(data) {
   if (data?.action === 'slots') return Object.keys(data).length === 1;
-  return data?.action === 'confirm' && data.confirmed === true &&
-    Object.keys(data).length === 6 &&
+  if (typeof data?.name !== 'string' || !data.name.trim() || data.name.length > 100 ||
+      /[<>\p{Cc}]/u.test(data.name) || typeof data.email !== 'string' || data.email.length > 254 ||
+      /\p{Cc}/u.test(data.email) || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(data.email)) return false;
+  if (data.action === 'share') return Object.keys(data).length === 4 && validHandoff(data.handoff, false);
+  // Existing pages may still send the original calendar-only confirmation.
+  return data.action === 'confirm' && data.confirmed === true &&
+    (Object.hasOwn(data, 'handoff')
+      ? Object.keys(data).length === 7 && validHandoff(data.handoff, true)
+      : Object.keys(data).length === 6) &&
     Number.isSafeInteger(data.start) && typeof data.token === 'string' &&
-    /^[a-f0-9-]{36}$/.test(data.token) &&
-    typeof data.name === 'string' && data.name.trim().length > 0 && data.name.length <= 100 &&
-    !/[<>\p{Cc}]/u.test(data.name) && typeof data.email === 'string' && data.email.length <= 254 &&
-    /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(data.email);
+    /^[a-f0-9-]{36}$/.test(data.token);
 }
 
 export async function forge(payload, request = fetch, env = process.env) {
@@ -18,7 +36,7 @@ export async function forge(payload, request = fetch, env = process.env) {
   if (url.protocol !== 'https:' || !url.hostname.endsWith('.ts.net') || url.origin !== origin) {
     throw Error('Invalid connection');
   }
-  const timeout = { match: 2000, slots: 14500, confirm: 40000 }[payload.action];
+  const timeout = { match: 2000, slots: 14500, share: 12000, confirm: 40000 }[payload.action];
   if (!timeout) throw Error('Invalid operation');
   const result = await request(new URL('/website-assistant', url), {
     method: 'POST', redirect: 'error', signal: AbortSignal.timeout(timeout),
@@ -41,7 +59,9 @@ export async function book(data, call = forge) {
       return { start, token };
     }) };
   }
+  if (data.action === 'share') return { saved: result.saved === true };
   const status = ['taken', 'booked', 'unavailable'].includes(result.status) ? result.status : 'unknown';
+  if (status === 'booked' && data.handoff) return { status, saved: result.saved === true };
   return { status };
 }
 

@@ -26,7 +26,7 @@
       const saved = JSON.parse(sessionStorage.getItem(memory));
       if (Array.isArray(saved) && saved.every(t => typeof t?.question === 'string' && typeof t.answer === 'string')) {
         greeted = true;
-        thread = saved.slice(-24);
+        thread = saved;
       }
     } catch { /* Private browsing may only allow in-memory chat. */ }
     content.replaceChildren(content.firstElementChild);
@@ -57,22 +57,44 @@
     return project ? project.slug + ':0' : 'home';
   }
 
+  // With a very short keyboard viewport, scroll the actions with the messages.
+  // Stop on the last bubble while typing. Both actions stay reachable directly after it.
+  function followReply() {
+    if (!pinned || content.childElementCount < 2) return;
+    if (dialog.classList.contains('compact-keyboard')) {
+      flow.scrollTop = content.offsetHeight - flow.clientHeight;
+    } else content.scrollTop = content.scrollHeight;
+  }
+
   function layout() {
+    share.hidden = !thread.length;
+    times.disabled = share.disabled = pending;
     send.disabled = pending || !input.value.trim();
     if (!dialog.open || form.hidden) return;
     input.style.height = 'auto';
     input.style.height = Math.max(44, input.scrollHeight) + 'px';
     // On a short keyboard viewport, read the greeting from its first line.
-    if (pinned && content.childElementCount > 1) content.scrollTop = content.scrollHeight;
+    followReply();
+  }
+
+  function revealContact() {
+    const email = sheet.querySelector('input[name=email]');
+    if (!email || document.activeElement !== email) return;
+    const bounds = sheet.getBoundingClientRect();
+    const bottom = sheet.querySelector('.slot-actions').getBoundingClientRect().bottom;
+    const room = email.parentElement.getBoundingClientRect().top - bounds.top;
+    // Scroll only the sheet. Keep the email label above the keyboard with its submit action.
+    sheet.scrollTop += Math.max(0, Math.min(room, bottom + 12 - bounds.bottom));
   }
 
   function viewport() {
     if (!dialog.open) return;
     const v = window.visualViewport;
-    dialog.classList.toggle('compact-keyboard', !!v && v.height < 220 && v.height < innerHeight - 80);
+    dialog.classList.toggle('compact-keyboard', !!v && v.height < 320 && v.height < innerHeight - 80);
     dialog.style.setProperty('--view-h', (v?.height || innerHeight) + 'px');
     dialog.style.setProperty('--view-y', (v?.offsetTop || 0) + 'px');
     layout();
+    if (!sheet.hidden) revealContact();
   }
 
   function animate(reverse) {
@@ -141,7 +163,7 @@
       // Let long unbroken strings wrap normally without creating blank lines below the text.
       const word = letters.slice(cursor, cursor + 25).join('').split(/\s/, 1)[0];
       progress.dataset.tail = /\s/.test(letters[cursor - 1]) || word.length > 24 ? '' : word;
-      if (pinned) content.scrollTop = content.scrollHeight;
+      followReply();
       await pause(34);
     }
   }
@@ -221,7 +243,6 @@
       if (typeof answer !== 'string' || !answer.trim()) throw new Error('No reply');
       // Save the complete exchange before typing so navigation never restores half a reply.
       thread.push({ question, answer, link });
-      thread = thread.slice(-24);
       try { sessionStorage.setItem(memory, JSON.stringify(thread)); } catch { /* In-memory only. */ }
       await typeReply(progress, answer);
       if (!progress.isConnected) return;
@@ -241,7 +262,9 @@
   };
 
   content.addEventListener('scroll', () => {
-    pinned = content.scrollHeight - content.clientHeight - content.scrollTop < 24;
+    if (!dialog.classList.contains('compact-keyboard')) {
+      pinned = content.scrollHeight - content.clientHeight - content.scrollTop < 24;
+    }
   }, { passive: true });
   if (matchMedia('(hover: hover)').matches) {
     for (const box of [content, input, sheet]) {
@@ -264,14 +287,27 @@
       if (!send.disabled) form.requestSubmit();
     }
   };
+  const bookActions = dialog.querySelector('.book-actions');
+  const flow = document.createElement('div');
+  flow.className = 'clip-flow';
+  content.before(flow);
+  flow.append(content, bookActions);
+  flow.addEventListener('scroll', () => {
+    if (dialog.classList.contains('compact-keyboard')) {
+      pinned = content.offsetHeight - flow.clientHeight - flow.scrollTop < 24;
+    }
+  }, { passive: true });
+  const times = document.getElementById('clip-times');
+  const share = button(bookActions, 'minor', 'Share chat with Daniel', () => contactForm());
   restore();
+  layout();
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
     restore();
+    layout();
     if (greeted) dismiss();
   });
   const hello = document.getElementById('clip-hello');
-  const bookActions = dialog.querySelector('.book-actions');
   const days = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/Los_Angeles', weekday: 'long', month: 'long', day: 'numeric'
   });
@@ -287,6 +323,7 @@
     try { sessionStorage.setItem(memory, '[]'); } catch { /* In-memory only. */ }
   }
   function chat() {
+    ++generation;
     sheet.hidden = true;
     content.hidden = form.hidden = bookActions.hidden = false;
     viewport();
@@ -313,6 +350,7 @@
     const b = add(parent, 'button', cls, text);
     b.type = 'button';
     b.onclick = action;
+    return b;
   }
   function page(title, back = true) {
     sheet.hidden = false;
@@ -361,31 +399,49 @@
           add(sheet, 'div', 'step', day);
           group = add(sheet, 'div', 'slots', '');
         }
-        button(group, 'time', clock.format(slot.start), () => confirmSlot(slot));
+        button(group, 'time', clock.format(slot.start), () => contactForm(slot));
       }
     } catch {
       if (id === generation && !sheet.hidden) unavailable(false);
     }
   }
-  function confirmSlot(slot) {
-    page('Confirm your call');
-    summary(slot);
+  function contactForm(slot) {
+    const id = ++generation;
+    const conversation = thread.map(({ question, answer }) => ({ question, answer }));
+    // Leave room for the name, email and calendar token inside the request limit.
+    const tooLong = conversation.length > 256 || new Blob([JSON.stringify(conversation)]).size > 254 * 1024;
+    page(slot ? 'Book a call with Daniel' : 'Share chat with Daniel');
+    if (slot) summary(slot);
+    if (tooLong) {
+      note('This conversation is too long to share in full. You can email Daniel instead.');
+      emailDaniel();
+      if (!slot) return;
+    } else if (!slot) {
+      note('Daniel will get your name, email and this conversation so he can follow up with you. This won’t book a call.');
+    }
+    const handoff = { consent: true, conversation: tooLong ? [] : conversation };
     const details = add(sheet, 'form', 'details', '');
     for (const key of ['name', 'email']) {
-      const label = add(details, 'label', '', key === 'name' ? 'Your name' : 'Invite email');
+      const label = add(details, 'label', '', key === 'name' ? 'Your name' : slot ? 'Invite email' : 'Your email');
       const field = add(label, 'input', '', '');
       field.name = field.autocomplete = key;
       field.type = key === 'name' ? 'text' : 'email';
       field.maxLength = key === 'name' ? 100 : 254;
       field.required = true;
       field.oninput = () => field.setCustomValidity('');
+      if (key === 'email') field.onfocus = () => requestAnimationFrame(revealContact);
+    }
+    if (slot) {
+      const info = handoff.conversation.length ? 'name, email and this conversation' : 'name and email';
+      add(details, 'p', 'small warning', 'When you confirm, Daniel gets your ' + info + ' along with the appointment.');
     }
     const actions = add(details, 'div', 'slot-actions', '');
-    add(actions, 'button', 'primary', 'Confirm booking').type = 'submit';
-    button(actions, 'minor', 'Change time', () => listTimes());
+    const submit = add(actions, 'button', 'primary', slot ? 'Confirm booking' : 'Share my chat');
+    submit.type = 'submit';
+    if (slot) button(actions, 'minor', 'Change time', () => listTimes());
     details.onsubmit = async event => {
       event.preventDefault();
-      if (booking) return;
+      if (submit.disabled || (slot && booking) || id !== generation) return;
       const name = details.elements.namedItem('name');
       const email = details.elements.namedItem('email');
       if (!name.value.trim() || /[<>]/.test(name.value)) {
@@ -396,24 +452,50 @@
         email.setCustomValidity('Enter your email address.');
         return email.reportValidity();
       }
-      booking = { slot, email: email.value, status: 'checking' };
+      const contact = { name: name.value.trim(), email: email.value, handoff };
+      if (!slot) {
+        submit.disabled = name.disabled = email.disabled = true;
+        submit.textContent = 'Sharing…';
+        try {
+          const result = await post({ action: 'share', ...contact }, AbortSignal.timeout(15000));
+          if (id !== generation) return;
+          if (result.saved !== true) throw Error('Not saved');
+          page('Chat shared with Daniel');
+          note('Daniel can follow up with you at ' + contact.email + '.');
+        } catch {
+          if (id !== generation) return;
+          submit.disabled = name.disabled = email.disabled = false;
+          submit.textContent = 'Try again';
+          if (!details.querySelector('[role="alert"]')) {
+            const warning = add(details, 'p', 'small warning', 'I couldn’t confirm that Daniel got your chat. Try again or email Daniel.');
+            warning.setAttribute('role', 'alert');
+            actions.before(warning);
+            emailDaniel();
+          }
+          submit.focus();
+        }
+        return;
+      }
+      booking = { slot, email: contact.email, status: 'checking' };
       receipt();
       try {
         // Only this form can confirm. Never infer permission from a chat message.
         const result = await post({
           action: 'confirm', confirmed: true, token: slot.token, start: slot.start,
-          name: name.value.trim(), email: email.value
+          ...contact
         }, AbortSignal.timeout(45000));
         if (result.status === 'taken' || result.status === 'unavailable') {
           booking = undefined;
+          if (id !== generation) return;
           if (result.status === 'taken') return listTimes(true);
           return unavailable(false);
         }
+        booking.partial = result.saved !== true;
         booking.status = result.status === 'booked' ? 'booked' : 'unknown';
       } catch {
         booking.status = 'unknown';
       }
-      receipt();
+      if (id === generation) receipt();
     };
   }
   function receipt() {
@@ -426,6 +508,10 @@
       page('Your call is booked.');
       summary(slot);
       add(sheet, 'p', 'done', 'The Google Meet invitation goes to ' + email + '.');
+      if (booking.partial) {
+        if (thread.length) add(sheet, 'p', 'small warning', 'Your call is confirmed, but I couldn’t save the chat. Go back to chat to share it without booking again.');
+        else emailDaniel();
+      }
       return;
     }
     page('I couldn’t verify your booking.');
@@ -435,7 +521,7 @@
   }
   launch.hidden = false;
   launch.onclick = hello.querySelector('.prompt').onclick = openClip;
-  document.getElementById('clip-times').onclick = () => listTimes();
+  times.onclick = () => listTimes();
   hello.querySelector('.skip').onclick = () => { dismiss(); launch.focus({ preventScroll: true }); };
   if (!greeted && !location.hash && !document.querySelector('dialog[open]')) {
     launch.classList.add('hello');

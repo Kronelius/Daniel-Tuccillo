@@ -1,10 +1,9 @@
 import { reply, validChat } from '../scripts/super-clip.mjs';
 
-import { book, validBooking, trainedReply } from '../scripts/forge-bridge.mjs';
+import { book, validBooking, trainedReply, maxHandoffBytes, tooLarge } from '../scripts/forge-bridge.mjs';
 
 const hosts = new Set(['https://workwithdanielt.com', 'https://workwithdanielt.vercel.app']);
 const pages = 'https://kronelius.github.io';
-const maxBytes = 32 * 1024;
 
 // Each warm instance keeps only timestamps and a count, never conversation text.
 export function createHandler(ask, now = Date.now, booking = book) {
@@ -26,12 +25,13 @@ export function createHandler(ask, now = Date.now, booking = book) {
     }
     if (request.method !== 'POST') return empty(405);
     if (request.headers.get('content-type')?.split(';')[0] !== 'application/json') return empty(415);
-    if (Number(request.headers.get('content-length')) > maxBytes) return empty(413);
+    if (Number(request.headers.get('content-length')) > maxHandoffBytes) return empty(413);
     let data;
     try {
       const body = await request.arrayBuffer();
-      if (body.byteLength > maxBytes) return empty(413);
+      if (body.byteLength > maxHandoffBytes) return empty(413);
       data = JSON.parse(new TextDecoder().decode(body));
+      if (tooLarge(body.byteLength, data)) return empty(413);
     } catch { return empty(400); }
     const isBooking = data?.action !== undefined;
     if (isBooking ? !validBooking(data) : !validChat(data)) return empty(400);

@@ -72,7 +72,7 @@ Use the Forge preview for real conversations. The desktop homepage, the three sp
 and each project page share the same chat. Enter sends a message and Shift+Enter inserts a line break.
 The chat remembers the project or feature in view when it opens. Closing and reopening it keeps
 the draft while the page is open. Successful messages follow links in this tab on the same
-origin. Up to 24 exchanges remain in session storage and the last four provide context for each
+origin. Completed exchanges stay in this tab and only the last four provide context for each
 reply. Booking fields never enter that storage or the model request. Super Clip greets visitors
 with a desktop speech bubble or a raised hand beside the character at the bottom right on phones.
 The greeting stays through scrolling until the visitor opens chat or dismisses the desktop bubble.
@@ -89,6 +89,13 @@ test before publication. The server requests an approved answer for the current 
 If there is no match or the Studio is offline, the catalog chat still works. No website route
 lists drafts or edits the trainer. Calendar data goes through the dedicated availability and
 confirmation actions. Only a visitor pressing Confirm booking can request an invitation.
+
+After a completed reply, visitors can share their name, email and conversation with Daniel for follow-up.
+Booking discloses the same handoff before confirmation. The private Studio route writes the Daniel pipeline
+line only after an explicit share or successful booking. A failed save leaves the calendar result intact.
+The form never sends drafts, links or contact fields to the model. Chats over 256 exchanges or the byte
+limit get an email alternative. No partial transcript is sent. The calendar can still book without it.
+Install the Forge receiver before releasing the new website. Older calendar-only forms still work.
 
 The server bridge requires the Studio’s existing HTTPS Funnel origin in `FORGE_CLIP_ORIGIN`
 (no path or trailing slash) and a separate private `FORGE_CLIP_KEY` of at least 32 random characters
