@@ -33,6 +33,7 @@ assets/img/gld/         GLD icon and six phone screenshots
 assets/img/dealmate/    DealMate Portal icon, four desktop and four phone screenshots
 assets/img/shots/       ReciFeast icon and phone screens, plus the other desktop captures
 assets/img/             og-image.jpg for shared links
+assets/email-signature/ Email signature pieces that sent emails load. Never move, rename, replace or delete them
 scripts/                Project page renderer and website checks
 ```
 
@@ -172,6 +173,14 @@ from the export and verify the homepage, splash destinations, project pages and 
   Close it with Escape, the close button or a press outside. The bottom Contact section
   remains available at `#contact`. Keep the email address, subject, LinkedIn and GitHub
   links in `#contact-card` and `#contact` in sync. There is no form to set up.
+
+## Email signature
+
+The 16 pictures in [assets/email-signature/](assets/email-signature/README.md) are the pieces of the email signature
+for daniel@workwithdanielt.com, which Forge puts under each email it sends from that address (Super Clip's idea #1805).
+No page links to them or shows them. Emails already sent load them from
+`https://workwithdanielt.com/assets/email-signature/` for good, so never move, rename, replace or delete one.
+A new design gets a new folder.
 
 ## Run it locally
 
