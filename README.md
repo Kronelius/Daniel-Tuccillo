@@ -34,7 +34,8 @@ assets/img/dealmate/    DealMate Portal icon, four desktop and four phone screen
 assets/img/shots/       ReciFeast icon and phone screens, plus the other desktop captures
 assets/img/             og-image.jpg for shared links
 assets/email-signature/ Email signature pieces that sent emails load. Never move, rename, replace or delete them
-scripts/                Project page renderer and website checks
+print/business-card/    Business card files to upload to a printer, used by no page
+scripts/                Project page renderer, business card maker and website checks
 ```
 
 ## Page structure
@@ -181,6 +182,22 @@ for daniel@workwithdanielt.com, which Forge puts under each email it sends from 
 No page links to them or shows them. Emails already sent load them from
 `https://workwithdanielt.com/assets/email-signature/` for good, so never move, rename, replace or delete one.
 A new design gets a new folder.
+
+## Business card
+
+[print/business-card/](print/business-card/) holds the front of the business card, ready to upload (task #1806). Each
+size comes as a PDF with vector type and a PNG at 600 dpi, and all of them are cut to 3.5 × 2 in:
+
+- `front-vistaprint-3.61x2.11in`, from [VistaPrint's size guide](https://www.vistaprint.com/hub/business-card-dimensions)
+- `front-moo-3.66x2.16in`, from [MOO's guide](https://www.moo.com/us/business-cards/design-guidelines)
+- `front-standard-3.75x2.25in`, for printers that ask for an eighth of an inch of bleed on each side
+
+`front-art.png` is the cut-paper art, by GPT Image, without words. The name, title, sizes and colors are in
+[scripts/print-card.swift](scripts/print-card.swift). After changing them or the art, run `npm run card` on a Mac to
+make all six files again. They are in sRGB, so the printer converts them to its own inks. Expect the bright blues to
+print calmer than they look on a screen.
+
+No page uses this folder, and it isn't part of the Vercel export. The repo is public, so keep private details out of it.
 
 ## Run it locally
 
