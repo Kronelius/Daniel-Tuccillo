@@ -34,7 +34,9 @@ function validText(value) {
 }
 
 export function validChat(data) {
-  return data && (data.context === 'home' || links.includes(data.context)) &&
+  // A page cached before chats had names sends none.
+  return data && (data.chat === undefined || (typeof data.chat === 'string' && /^[a-f0-9-]{36}$/.test(data.chat))) &&
+    (data.context === 'home' || links.includes(data.context)) &&
     validText(data.question) && Array.isArray(data.history) && data.history.length <= 4 &&
     data.history.every(turn => validText(turn?.question) && validText(turn?.answer));
 }

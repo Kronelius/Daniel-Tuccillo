@@ -36,7 +36,7 @@ export async function forge(payload, request = fetch, env = process.env) {
   if (url.protocol !== 'https:' || !url.hostname.endsWith('.ts.net') || url.origin !== origin) {
     throw Error('Invalid connection');
   }
-  const timeout = { match: 2000, slots: 14500, share: 12000, confirm: 40000 }[payload.action];
+  const timeout = { match: 2000, replied: 1000, slots: 14500, share: 12000, confirm: 40000 }[payload.action];
   if (!timeout) throw Error('Invalid operation');
   const result = await request(new URL('/website-assistant', url), {
     method: 'POST', redirect: 'error', signal: AbortSignal.timeout(timeout),
@@ -66,10 +66,17 @@ export async function book(data, call = forge) {
 }
 
 export async function trainedReply(data, fallback, call = forge) {
-  // The trainer sees only this question for matching, never history, drafts or contact fields.
+  const { question, chat } = data;
+  // Forge gets this question and the chat's random name, never history, drafts or contact fields.
   try {
-    const { answer } = await call({ action: 'match', question: data.question });
+    const { answer } = await call({ action: 'match', question, ...(chat && { chat }) });
     if (typeof answer === 'string' && answer.trim() && answer.length <= 1200) return { answer, link: null };
   } catch { /* Calendar outages must not take down the catalog chat. */ }
-  return fallback(data);
+  const result = await fallback(data);
+  // Forge keeps its own published answers. Only the site's go back, even after a failed match.
+  if (chat) {
+    try { await call({ action: 'replied', chat, question, answer: result.answer }); }
+    catch { /* The visitor's reply never depends on this. */ }
+  }
+  return result;
 }

@@ -18,8 +18,10 @@
   const rows = [...document.querySelectorAll('.feature-layout')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const memory = 'workwithdanielt:clip:v1';
+  const named = 'workwithdanielt:clip:chat:v1';
   let greeted = false;
   let thread = [];
+  let chatId;
   // Only successful exchanges follow links in this tab. No booking details or unsent drafts.
   function restore() {
     try {
@@ -35,6 +37,14 @@
       line('reply', turn.answer);
       if (typeof turn.link === 'string') linkTo(turn.link);
     }
+  }
+  // One random name per tab, made with its first message, so Forge can tell two visitors' chats apart.
+  // Read again each time: Back can show a page kept from before another page made it.
+  function chatName() {
+    try { chatId = sessionStorage.getItem(named) || chatId; } catch { /* In-memory only. */ }
+    if (!/^[a-f0-9-]{36}$/.test(chatId)) chatId = crypto.randomUUID?.();
+    try { if (chatId) sessionStorage.setItem(named, chatId); } catch { /* In-memory only. */ }
+    return chatId;
   }
   let closing = false;
   let pending = false;
@@ -232,7 +242,8 @@
     const earliestReply = performance.now() + 2000;
     try {
       const { answer, link } = await post({
-        context, question, history: thread.slice(-4).map(({ question, answer }) => ({ question, answer }))
+        context, question, history: thread.slice(-4).map(({ question, answer }) => ({ question, answer })),
+        chat: chatName()
       }, controller.signal).finally(async () => {
         // The request and the dots run together. A slow reply needs no extra delay.
         clearTimeout(timeout);

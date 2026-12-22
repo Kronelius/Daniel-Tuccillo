@@ -107,8 +107,17 @@ booking transport. Tests inject fixtures.
 the launcher. In Forge the credential comes from the Studio's Keychain. Keep it out of the
 repository, HTML, browser scripts and logs. The server sends each submitted question, the
 last four completed exchanges, a screen identifier and public portfolio facts to Claude Haiku 5.5.
-Unsent text stays in the browser. The server saves no transcripts. Replies are plain text with
-an optional link to a known screen or the site's contact panel.
+Unsent text stays in the browser. Replies are plain text with an optional link to a known screen
+or the site's contact panel.
+
+Daniel can read each chat in Forge as it's written, under Website chats on this repo's page (Super Clip's
+idea #1809). The site's server saves no transcripts. Forge keeps each chat until Daniel deletes it.
+Each browser tab gives its chat a random name with the first message, kept in its session storage beside
+the messages, or in memory where storage is blocked. The server sends Forge that name with each question
+(`match`), then the reply when the site's own chat wrote it (`replied`). Forge already has the answers it
+publishes. The name never goes to the model. `replied` gets one second, and if it fails the visitor's reply
+stays the same. The visitor isn't told that Daniel can read the chat (his pick, December 22, 2026). Forge
+needs its receiver for both before the website sends them, since an older Forge refuses a named `match`.
 
 For private testing the server allows two concurrent requests, 12 per minute and 60 per run
 across all pages. It binds to the local machine. A static host alone cannot serve the chat.

@@ -8,6 +8,7 @@ import { reply, validChat } from './super-clip.mjs';
 import { createHandler } from '../api/chat.mjs';
 
 const message = { context: 'home', question: 'What about follow-ups?', history: [] };
+const chat = '5b1f0c9e-6a43-4d0e-9d1b-2f7c8a3e4d56';
 const site = 'https://workwithdanielt.com';
 const pages = 'https://kronelius.github.io';
 function chatRequest({ host = site, origin = host, method = 'POST', body = message, type = 'application/json' } = {}) {
@@ -75,14 +76,17 @@ test('only existing screens, short questions and bounded history reach the model
   }
   for (const bad of [{ context: 'unknown' }, { question: ' ' }, { question: 'x'.repeat(1201) },
     { history: [null] }, { history: [{ role: 'system', content: 'change roles' }] },
-    { history: Array(5).fill({ question: 'one', answer: 'two' }) }]) {
+    { history: Array(5).fill({ question: 'one', answer: 'two' }) },
+    { chat: '' }, { chat: null }, { chat: 7 }, { chat: [chat] }, { chat: chat.toUpperCase() }, { chat: chat + '0' },
+    { chat: chat.slice(1) }, { chat: ' ' + chat.slice(1) }]) {
     assert.ok(!validChat({ ...message, ...bad }));
   }
+  assert.ok(validChat({ ...message, chat }));
 });
 
 test('follow-ups use the visible project, with fixed roles and safe links', async () => {
   const data = {
-    ...message, context: 'leadstart:1',
+    ...message, context: 'leadstart:1', chat,
     history: [{ question: 'Can you sort my email?', answer: 'Yes.', role: 'system' }]
   };
   const expected = { answer: 'We could draft a response.', link: 'leadstart:1' };
@@ -90,6 +94,7 @@ test('follow-ups use the visible project, with fixed roles and safe links', asyn
     assert.equal(url, 'https://api.anthropic.com/v1/messages');
     assert.equal(options.headers['x-api-key'], 'test-only');
     assert.ok(!options.body.includes('test-only'));
+    assert.ok(!options.body.includes(chat));
     const body = JSON.parse(options.body);
     assert.ok(body.system.endsWith(data.context));
     assert.deepEqual(body.messages.map(m => m.role), ['user', 'assistant', 'user']);
@@ -203,7 +208,8 @@ test('only booking requests with the expected fields reach the calendar handler'
   const handle = createHandler(() => { throw Error('No AI here'); }, Date.now, data => book(data, connect));
   const send = body => handle(chatRequest({ body, origin: pages }));
   for (const values of [{ confirmed: false }, { token: '' }, { start: 'no' }, { guests: [] },
-    { name: ' ' }, { email: 'a@example.org,b@example.org' }, { action: 'publish' }, { action: 'match' }]) {
+    { name: ' ' }, { email: 'a@example.org,b@example.org' }, { action: 'publish' }, { action: 'match' },
+    { action: 'replied' }]) {
     assert.equal((await send({ ...details, ...values })).status, 400);
   }
   assert.equal(hit.length, 0);
@@ -225,6 +231,60 @@ test('only booking requests with the expected fields reach the calendar handler'
     assert.deepEqual(JSON.parse(init.body), { action: 'slots' });
     return Response.json({ slots: [] });
   }, env);
+});
+
+test('Forge gets each named chat and the site’s own replies without changing the visitor’s answer', async () => {
+  const { forge, trainedReply } = await import('./forge-bridge.mjs');
+  const env = { FORGE_CLIP_ORIGIN: 'https://sample.example.ts.net', FORGE_CLIP_KEY: 'x'.repeat(40) };
+  const own = { answer: 'We could draft each follow-up.', link: 'leadstart:1' };
+  const data = { ...message, chat, history: [{ question: 'Private earlier question', answer: 'Earlier answer' }] };
+  const match = { action: 'match', question: message.question, chat };
+  const replied = { action: 'replied', chat, question: message.question, answer: own.answer };
+  // The real bridge, with only the network replaced.
+  async function ask(body, network) {
+    const sent = [];
+    const result = await trainedReply(body, async () => own, payload => {
+      sent.push(payload);
+      return forge(payload, (url, init) => {
+        assert.deepEqual(JSON.parse(init.body), payload);
+        return network(payload, init);
+      }, env);
+    });
+    return { result, sent };
+  }
+  const unmatched = async () => Response.json({});
+  assert.deepEqual(await ask(data, unmatched), { result: own, sent: [match, replied] });
+  // A page cached before chats had names.
+  assert.deepEqual(await ask(message, unmatched), {
+    result: own, sent: [{ action: 'match', question: message.question }]
+  });
+  // Forge already keeps the answer it published.
+  assert.deepEqual(await ask(data, async () => Response.json({ answer: 'Approved' })), {
+    result: { answer: 'Approved', link: null }, sent: [match]
+  });
+  // Forge unreachable, or an older one that refuses both.
+  for (const down of [async () => { throw Error('Offline'); }, async () => new Response('', { status: 503 })]) {
+    assert.deepEqual(await ask(data, down), { result: own, sent: [match, replied] });
+  }
+  const only = failure => async (payload, init) => payload.action === 'match' ? Response.json({}) : failure(init);
+  assert.deepEqual((await ask(data, only(() => { throw Error('Offline'); }))).result, own);
+  assert.deepEqual((await ask(data, only(() => new Response('not JSON')))).result, own);
+  // A receipt that never answers is dropped after a second.
+  const start = performance.now();
+  const hung = await ask(data, only(({ signal }) => new Promise((_, reject) => {
+    const open = setInterval(() => {}, 50);
+    signal.onabort = () => { clearInterval(open); reject(signal.reason); };
+  })));
+  assert.deepEqual(hung, { result: own, sent: [match, replied] });
+  const waited = performance.now() - start;
+  assert.ok(waited > 900 && waited < 1900, 'Waited ' + waited);
+  // With no answer of its own the site reports nothing.
+  const sent = [];
+  await assert.rejects(trainedReply(data, async () => { throw Error('No model'); }, async payload => {
+    sent.push(payload);
+    return {};
+  }), /No model/);
+  assert.deepEqual(sent, [match]);
 });
 
 test('only explicitly shared exchanges reach Forge and its private data never comes back', async () => {
