@@ -176,8 +176,12 @@ from the export and verify the homepage, splash destinations, project pages and 
 - **[DealMate Portal](index.html#dealmate)** follows one seller through Home, Offers, Compare and
   Messages on desktop and phone. Both galleries use sample data and advance independently.
 - **Now** is `#about`'s left column. Keep it fresh, and update its "Updated" line.
-- **Contact** in the header opens an email card without scrolling the page. At widths of
-  700 px or less the header shows only the DT logo and Contact.
+- **Phone navigation** uses the same screen sizes as the splash. The splash has no header.
+  On the destination pages, project pages and direct links to homepage sections, the floating
+  bar holds the DT logo, Contact and a menu button. The full-screen menu links to Web apps,
+  Mobile apps, How I work, What I do, About me and Contact me. While it is open, Super Clip
+  is hidden. The X or Escape closes the menu and preserves the position on the page.
+- **Contact** in the header opens an email card without scrolling the page.
   Close it with Escape, the close button or a press outside. The bottom Contact section
   remains available at `#contact`. Keep the email address, subject, LinkedIn and GitHub
   links in `#contact-card` and `#contact` in sync. There is no form to set up.

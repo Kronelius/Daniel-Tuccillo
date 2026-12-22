@@ -20,6 +20,7 @@ function fragment(start, end) {
 function shared(start, end) {
   return fragment(start, end)
     .replaceAll('"assets/', '"' + prefix + 'assets/')
+    .replace(/href="(?=[\w-]+\.html\b)/g, 'href="' + prefix)
     .replaceAll('href="#', 'href="' + prefix + 'index.html#');
 }
 

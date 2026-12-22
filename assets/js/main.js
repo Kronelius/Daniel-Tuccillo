@@ -64,6 +64,50 @@
   window.addEventListener('resize', reposition);
   document.fonts.ready.then(reposition);
 
+  // On phones the bar stays usable above the menu. Leave the splash and desktop alone.
+  const phone = matchMedia('(max-width: 700px), (orientation: landscape) and (max-height: 500px) and (max-width: 960px) and (any-pointer: coarse)');
+  const toggle = header.querySelector('.menu-trigger');
+  const menu = document.getElementById('phone-menu');
+  const background = document.querySelectorAll('main, .footer, #clip-launch, #clip-hello');
+  toggle.hidden = false;
+
+  function showMenu(open, restoreFocus = false) {
+    if (open === !menu.inert || (open && !toggle.getClientRects().length)) return;
+    if (!card.inert) showContact(false, false);
+    if (open) menu.scrollTop = 0;
+    menu.inert = !open;
+    for (const part of background) part.inert = open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (restoreFocus) toggle.focus({ preventScroll: true });
+  }
+
+  toggle.addEventListener('click', () => showMenu(menu.inert));
+  header.querySelector('.brand').addEventListener('click', () => showMenu(false));
+  menu.addEventListener('click', event => showMenu(false, !event.target.closest('a')));
+  document.addEventListener('keydown', event => {
+    if (menu.inert) return;
+    // Escape dismisses the contact card first when it sits over the menu.
+    if (event.key === 'Escape' && card.inert) {
+      event.preventDefault();
+      showMenu(false, true);
+    } else if (event.key === 'Tab' && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      // Mobile Safari can skip every link on Tab. Cycle within the topmost panel.
+      const controls = card.inert
+        ? [...header.querySelectorAll('a.brand, button'), ...menu.querySelectorAll('a')]
+        : [...card.querySelectorAll('button, a')];
+      const current = controls.indexOf(document.activeElement);
+      const next = event.shiftKey ? current - 1 : current + 1;
+      event.preventDefault();
+      if (current < 0) controls.at(event.shiftKey ? -1 : 0).focus();
+      else controls.at(next % controls.length).focus();
+    }
+  }, { capture: true });
+
+  // Unlock the document on rotation and before the browser caches it for Back.
+  phone.addEventListener('change', () => { if (!phone.matches) showMenu(false); });
+  window.addEventListener('pagehide', () => showMenu(false));
+  window.addEventListener('hashchange', () => showMenu(false));
 
   // Header turns solid once you leave the top
   function onScrollHeader() { if (header) header.classList.toggle('scrolled', window.scrollY > 24); }

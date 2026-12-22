@@ -17,6 +17,17 @@
   ],
   "panels": [
     {
+      "name": "Full-screen phone menu",
+      "page": "/work.html",
+      "sizes": [
+        "phone"
+      ],
+      "open": [
+        ".menu-trigger"
+      ],
+      "root": "#phone-menu:not([inert])"
+    },
+    {
       "name": "Header contact card",
       "page": "/work.html",
       "sizes": [

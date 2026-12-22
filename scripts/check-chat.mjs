@@ -121,8 +121,22 @@ test('the private server serves every page, guards the API and limits requests',
     body: JSON.stringify(body)
   });
   const destinations = ['/work.html', '/about.html', '/contact.html'];
+  const phoneLinks = ['work.html#web-apps', 'work.html#mobile-apps', 'work.html#how',
+    'work.html#approach', 'about.html', 'contact.html'];
+  const work = await (await fetch(origin + '/work.html')).text();
+  for (const link of phoneLinks) {
+    const id = link.split('#')[1];
+    if (id) assert.ok(work.includes(`id="${id}"`), 'Missing phone menu target ' + link);
+  }
   for (const path of ['/', ...destinations, ...projects.map(p => '/projects/' + p.slug + '/')]) {
     const html = await (await fetch(origin + path)).text();
+    assert.match(html, /class="menu-trigger"[^>]*aria-controls="phone-menu"/);
+    const menu = html.match(/<nav [^>]*id="phone-menu"[^>]* inert>[\s\S]*?<\/nav>/)?.[0];
+    assert.ok(menu, 'Missing closed phone menu on ' + path);
+    // The same links must resolve from nested project pages on GitHub Pages.
+    const base = origin + '/Daniel-Tuccillo';
+    assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map(m => new URL(m[1], base + path).href),
+      phoneLinks.map(link => base + '/' + link), 'Phone menu on ' + path);
     if (path === '/') {
       const opening = html.match(/<section class="opening"[\s\S]*?<\/section>/)[0];
       assert.deepEqual([...opening.matchAll(/<a class="pill" href="([^"]+)"/g)].map(m => '/' + m[1]), destinations);

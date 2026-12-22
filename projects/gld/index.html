@@ -30,9 +30,24 @@
         <a href="../../index.html#how">How I work</a>
         <a href="../../index.html#about">About</a>
         <a href="../../index.html#contact" class="reach">Contact</a>
+        <button type="button" class="menu-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="phone-menu" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+            <rect x="3" y="5" width="18" height="2" rx="1"/><rect x="3" y="11" width="18" height="2" rx="1"/><rect x="3" y="17" width="18" height="2" rx="1"/>
+          </svg>
+        </button>
       </nav>
     </div>
   </header>
+  <nav class="phone-menu" id="phone-menu" aria-label="Explore" inert>
+    <div class="menu-links">
+      <a href="../../work.html#web-apps">Web apps</a>
+      <a href="../../work.html#mobile-apps">Mobile apps</a>
+      <a href="../../work.html#how">How I work</a>
+      <a href="../../work.html#approach">What I do</a>
+      <a href="../../about.html">About me</a>
+      <a href="../../contact.html">Contact me</a>
+    </div>
+  </nav>
 
   <div class="contact-guard" hidden></div>
   <div class="contact-card" id="contact-card" role="dialog" aria-labelledby="contact-title" inert>
