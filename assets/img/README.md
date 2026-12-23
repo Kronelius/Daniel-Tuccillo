@@ -4,12 +4,23 @@
 - The [Magnificence artwork](magnificence/) comes from Forge. The opening and contact sections use
   the left and right sky images on desktop and the phone image at widths up to 700 CSS pixels.
 
+## Pan Pal
+
+The chat and its button use four pictures on every page. [stand.svg](pan-pal/stand.svg) and
+[wave.svg](pan-pal/wave.svg) share one 111 × 106 frame, so he stays put when the greeting ends and his paw
+comes down. The wave is animated inside its own file, which can’t tell when Reduce Motion is on, so the page
+shows [wave-still.svg](pan-pal/wave-still.svg) then.
+[face.svg](pan-pal/face.svg) is his face in a circle for the top of the chat. To change his look, replace the
+four files at the same proportions.
+
+All eight [Forge screenshots](forge/) were taken while Forge's orchestrator was still Super Clip. His face is
+on each of them, and three show his name. Retake them once Forge itself shows Pan Pal.
+
 ## Selected work
 
 The [PolishPoint workday](polishpoint/cleaner.webp) and
 [Clean Corner checklist](shots/clean-corner-cleaner.webp) show the cleaner app with sample
-visits. Each appears on its own project page. The [Super Clip artwork](forge/super-clip.webp)
-is shared between the chat and its launcher.
+visits. Each appears on its own project page.
 
 Use real app screens with sample data. Capture the desktop galleries at 1422 × 921 CSS pixels and
 double resolution. In Forge the session sidebar should take up about a quarter of the width, with
@@ -21,7 +32,7 @@ The Forge [dashboard](forge/desktop.webp), [Sessions](forge/sessions-desktop.web
 use the base Forge theme in dark mode. Keep the space
 theme on all five [phone screens](forge/), each 804 × 1748 pixels. Keep the Repos view at the same
 scale as the other screens, even when more projects appear below the fold. Use the current GLD mark,
-Classic Super Clip, and no Focus selections. The Repos capture uses an idle list without status badges.
+the classic orchestrator face, and no Focus selections. The Repos capture uses an idle list without status badges.
 
 The [PolishPoint images](polishpoint/) show a single sample visit to Flagler Townhomes in the offline
 demo. The 2844 × 1842 office record includes all five clock entries. The [schedule](polishpoint/schedule.webp),

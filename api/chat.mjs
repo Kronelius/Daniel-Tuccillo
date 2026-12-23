@@ -1,4 +1,4 @@
-import { reply, validChat } from '../scripts/super-clip.mjs';
+import { reply, validChat } from '../scripts/pan-pal.mjs';
 
 import { book, validBooking, trainedReply, maxHandoffBytes, tooLarge } from '../scripts/forge-bridge.mjs';
 

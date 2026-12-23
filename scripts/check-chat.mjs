@@ -4,7 +4,7 @@ import { once } from 'node:events';
 import { test } from 'node:test';
 import projects from '../assets/js/projects.js';
 import { previewServer } from './preview-chat.mjs';
-import { reply, validChat } from './super-clip.mjs';
+import { reply, validChat } from './pan-pal.mjs';
 import { createHandler } from '../api/chat.mjs';
 
 const message = { context: 'home', question: 'What about follow-ups?', history: [] };
@@ -97,6 +97,7 @@ test('follow-ups use the visible project, with fixed roles and safe links', asyn
     assert.ok(!options.body.includes(chat));
     const body = JSON.parse(options.body);
     assert.ok(body.system.endsWith(data.context));
+    assert.ok(body.system.startsWith('You are Pan Pal, '));
     assert.deepEqual(body.messages.map(m => m.role), ['user', 'assistant', 'user']);
     assert.equal(body.messages.at(-1).content, data.question);
     return model(expected)();
@@ -153,8 +154,13 @@ test('the private server serves every page, guards the API and limits requests',
       assert.ok(html.includes('id="' + path.slice(1, -5) + '"'));
     }
     assert.equal(html.match(/<textarea id="clip-input"/g)?.length, 1);
-    assert.equal(html.match(/class="clip-hand"/g)?.length, 1);
-    assert.match(html, /class="line-msg reply">I’m Super Clip, Daniel’s personal assistant/);
+    assert.deepEqual([...html.matchAll(/<img class="clip-art[^>]*src="([^"]+)"/g)].map(m => new URL(m[1], origin + path).pathname),
+      ['stand', 'wave', 'face'].map(name => '/assets/img/pan-pal/' + name + '.svg'), 'Pan Pal on ' + path);
+    // A picture can't read Reduce Motion for itself, so the page swaps in the still one.
+    assert.match(html, /<source media="\(prefers-reduced-motion: reduce\)" srcset="(?:\.\.\/)*assets\/img\/pan-pal\/wave-still\.svg">/);
+    // Pan Pal took over from Super Clip (idea #1831). His old name stays out of every page.
+    assert.doesNotMatch(html, /super.?clip|clippy/i, 'Old name on ' + path);
+    assert.match(html, /class="line-msg reply">I’m Pan Pal, Daniel’s personal assistant/);
     assert.match(html, /id="clip-times"/);
     assert.doesNotMatch(html, /clip-ask|clip-book|clip-switch|Guided demo|ANTHROPIC_API_KEY|Sample replies/);
     const icons = [...html.matchAll(/<link rel="icon" [^>]*href="([^"]+)"/g)];
@@ -175,7 +181,7 @@ test('the private server serves every page, guards the API and limits requests',
   const header = Buffer.from(await touchIcon.arrayBuffer());
   // PNG's IHDR: width and height at bytes 16 and 20, colour type at 25 (2 is RGB, no see-through corners).
   assert.deepEqual([header.readUInt32BE(16), header.readUInt32BE(20), header[25]], [180, 180, 2]);
-  for (const path of ['/.git/config', '/scripts/preview-chat.mjs', '/mockups/super-clip-chat.html']) {
+  for (const path of ['/.git/config', '/scripts/preview-chat.mjs', '/mockups/pan-pal-chat.html']) {
     assert.equal((await fetch(origin + path)).status, 404);
   }
   assert.equal((await fetch(api)).status, 405);

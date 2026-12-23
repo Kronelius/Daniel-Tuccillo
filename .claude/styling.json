@@ -75,7 +75,7 @@
       "root": "#feature-pop[open]"
     },
     {
-      "name": "Super Clip chat on the homepage",
+      "name": "Pan Pal chat on the homepage",
       "page": "/",
       "sizes": [
         "desktop"
@@ -86,7 +86,7 @@
       "root": "#clip[open]"
     },
     {
-      "name": "Super Clip chat on the splash destinations",
+      "name": "Pan Pal chat on the splash destinations",
       "page": "/about.html",
       "sizes": [
         "desktop",
@@ -98,7 +98,7 @@
       "root": "#clip[open]"
     },
     {
-      "name": "Super Clip chat on project pages",
+      "name": "Pan Pal chat on project pages",
       "page": "/projects/forge/",
       "sizes": [
         "desktop",
@@ -110,7 +110,7 @@
       "root": "#clip[open]"
     },
     {
-      "name": "Super Clip booking",
+      "name": "Pan Pal booking",
       "page": "/contact.html",
       "sizes": [
         "desktop",

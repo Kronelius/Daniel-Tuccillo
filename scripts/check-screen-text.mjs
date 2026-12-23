@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Each feature's words come from its own screenshot (Super Clip's flag #316, December 18, 2026).
+// Each feature's words come from its own screenshot (Pan Pal's flag #316, December 18, 2026).
 //
 // A preview of the project pages told one three-step story per project beside screenshots that showed
 // something else: Forge's dashboard sat beside a story about a silent test call. Its pages also showed one
@@ -35,8 +35,8 @@ const MIN_SHARED = 0.3
 // The Dec 18 preview's story beside Forge's dashboard, and one more like it: each must fail.
 const STORIES = [
   { image: 'assets/img/forge/desktop.webp', heading: 'Research', text: 'Goga Fetch got the test call to connect. It ended in silence. The connection worked, but the test hadn’t proved that anyone could hear a reply.' },
-  { image: 'assets/img/forge/desktop.webp', heading: 'Hand off the failed test', text: 'Daniel approved the switch to his plan. Super Clip gave the coding agent in the Forge repo the original request, the research and the failed call. The test microphone hadn’t sent any audio.' },
-  { image: 'assets/img/forge/desktop.webp', heading: 'Check the result', text: 'With audio reaching the model, the call got a spoken reply. The coding agent tested interruptions too. Once the code was in, Super Clip checked both reports against the assignment before closing it.' },
+  { image: 'assets/img/forge/desktop.webp', heading: 'Hand off the failed test', text: 'Daniel approved the switch to his plan. Pan Pal gave the coding agent in the Forge repo the original request, the research and the failed call. The test microphone hadn’t sent any audio.' },
+  { image: 'assets/img/forge/desktop.webp', heading: 'Check the result', text: 'With audio reaching the model, the call got a spoken reply. The coding agent tested interruptions too. Once the code was in, Pan Pal checked both reports against the assignment before closing it.' },
   { image: 'assets/img/shots/cleancorner-inspections.webp', heading: 'Reconnect', text: 'The phone sends the saved clock-out when it gets a connection. The server records the time and checks for unfinished work.' }
 ]
 

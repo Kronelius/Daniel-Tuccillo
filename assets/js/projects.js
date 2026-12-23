@@ -1,4 +1,4 @@
-// Shared by the static project pages and the Super Clip chat.
+// Shared by the static project pages and the Pan Pal chat.
 const portfolioProjects = [
   {
     "slug": "forge",
@@ -13,7 +13,7 @@ const portfolioProjects = [
       "MCP"
     ],
     "technical": "Codex communicates with Forge on the always-on Mac Studio at home over JSON-RPC. WebSockets carry live updates and replies between the phone and the Mac over Tailscale.",
-    "question": "How does Super Clip know when to bring me in?",
+    "question": "How does Pan Pal know when to bring me in?",
     "answer": "Forge pins the agent’s question above the other sessions. On a phone, the same session shows Review. Tailscale carries the answer back to the Mac Studio at home.",
     "features": [
       {
@@ -61,7 +61,7 @@ const portfolioProjects = [
             "A studio for building creatives and those many workflows, an onboard CRM, invoicing and e-sign system, all in one!"
           ],
           [
-            "Call Super Clip",
+            "Call Pan Pal",
             "I hold that same button and ask what needs my attention. The booking form is ready for review."
           ],
           [

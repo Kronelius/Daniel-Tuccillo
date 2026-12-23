@@ -204,7 +204,7 @@ h2, h3, h4 { font-weight: 600; letter-spacing: -0.04em; color: var(--fg); line-h
     color: #cad3ef; text-wrap: pretty;
   }
 }
-/* Leave room above the signature for Super Clip's greeting on tablets. */
+/* Leave room above the signature for Pan Pal's greeting on tablets. */
 @media (min-width: 701px) and (max-width: 999px) {
   .hero .wrap { padding-top: 108px; }
   .hero .portrait { top: calc(var(--head) + 290px); }

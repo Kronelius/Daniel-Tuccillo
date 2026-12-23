@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { extname } from 'node:path';
-import { reply, validChat } from './super-clip.mjs';
+import { reply, validChat } from './pan-pal.mjs';
 import { validBooking, maxHandoffBytes, tooLarge } from './forge-bridge.mjs';
 import projects from '../assets/js/projects.js';
 
@@ -83,6 +83,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (!key) throw new Error('Missing private Anthropic credential');
   const server = previewServer(data => reply(data, key));
   server.listen(Number(process.env.PORT || 0), '127.0.0.1', () => {
-    console.log('Private Super Clip preview at http://127.0.0.1:' + server.address().port + '/');
+    console.log('Private Pan Pal preview at http://127.0.0.1:' + server.address().port + '/');
   });
 }

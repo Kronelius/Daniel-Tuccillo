@@ -1,7 +1,7 @@
 # Email signature
 
 These 16 JPEGs are the pieces of the email signature for daniel@workwithdanielt.com. Forge puts the
-signature under each email it sends from that address (Super Clip's idea #1805) and loads every piece from
+signature under each email it sends from that address (Pan Pal's idea #1805) and loads every piece from
 `https://workwithdanielt.com/assets/email-signature/<name>.jpg`.
 
 **Never move, rename, replace or delete a file here.** Emails already sent load these addresses for good, so a

@@ -1,4 +1,4 @@
-// One Super Clip per tab across the entire portfolio. Only submitted messages go to the private server.
+// One Pan Pal per tab across the entire portfolio. Only submitted messages go to the private server.
 (function () {
   'use strict';
 
@@ -135,7 +135,7 @@
   function thinking() {
     const progress = line('pending', '');
     progress.setAttribute('role', 'status');
-    progress.setAttribute('aria-label', 'Super Clip is thinking');
+    progress.setAttribute('aria-label', 'Pan Pal is thinking');
     for (let n = 0; n < 3; n++) {
       const dot = document.createElement('i');
       dot.setAttribute('aria-hidden', 'true');

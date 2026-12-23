@@ -525,7 +525,7 @@ html:has(.clip-pane[open]) {
   }
 }
 
-/* Super Clip launcher and conversation */
+/* Pan Pal launcher and conversation */
 .clip-launch[hidden] {
   display: none;
 }
@@ -534,18 +534,30 @@ html:has(.clip-pane[open]) {
   z-index: 13;
   bottom: calc(20px + env(safe-area-inset-bottom));
   right: clamp(12px, 1.7vw, 34px);
-  display: flex;
-  align-items: center;
+  display: grid;
   background: transparent;
   border-radius: 36px;
   padding: 0;
 }
+/* Two pictures in one place: standing, and waving while the greeting is up. The pale edge keeps his
+   black ears, paws and feet clear of the dark page. */
 .clip-launch img {
   display: block;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 13px #3d5cff80);
-  width: 97.5px;
-  height: 120px;
+  grid-area: 1 / 1;
+  filter: drop-shadow(0 0 .7px #c9d3ff) drop-shadow(0 0 .7px #c9d3ff) drop-shadow(0 4px 13px #3d5cff80);
+  width: 120px;
+  height: auto;
+  transition: opacity .16s ease-in;
+}
+.clip-launch picture {
+  display: contents;
+}
+.clip-launch .waving,
+.clip-launch.hello .standing {
+  opacity: 0;
+}
+.clip-launch.hello .waving {
+  opacity: 1;
 }
 html:has(dialog[open]) .clip-launch,
 body:has(#contact-card:not([inert])) .clip-launch {
@@ -582,9 +594,8 @@ body:has(#contact-card:not([inert])) .clip-launch {
   flex: none;
 }
 .clip-head img {
-  width: 42px;
-  height: 51px;
-  object-fit: contain;
+  width: 46px;
+  height: 46px;
 }
 .clip-head h2 {
   font-size: 18px;
@@ -750,8 +761,8 @@ body:has(#contact-card:not([inert])) .clip-launch {
     padding: calc(9px + env(safe-area-inset-top)) 14px 9px;
   }
   .clip-head img {
-    width: 34px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
   }
   .clip-head button {
     order: -1;
@@ -798,7 +809,7 @@ body:has(#contact-card:not([inert])) .clip-launch {
 .compact-keyboard #clip-input {
   max-height: 44px;
 }
-/* One shared Super Clip invitation and booking form. */
+/* One shared Pan Pal invitation and booking form. */
 #clip-hello[hidden], #clip [hidden],
 html:has(dialog[open]) #clip-hello,
 body:has(#contact-card:not([inert])) #clip-hello { display: none; }
@@ -813,16 +824,13 @@ body:has(#contact-card:not([inert])) #clip-hello { display: none; }
 #clip .sheet input { font: inherit; min-width: 0; }
 #clip .sheet { overflow-wrap: anywhere; }
 #clip .sheet h3 { outline: none; }
-#clip-launch img { transform-origin: 50% 80%; }
-#clip-launch.hello img { animation: clip-nod 980ms var(--ease) both; }
-@keyframes clip-nod{0%,100%{transform:none}28%{transform:translate(0,-6px) rotate(-8deg)}60%{transform:translateY(-2px) rotate(5deg)}}
-/* The tail turns toward Super Clip in the corner, beside the nav or above the greeting. */
+/* The tail turns toward Pan Pal in the corner, beside the nav or above the greeting. */
 #clip-hello {
   --bubble: #3445c4;
   position: fixed;
   z-index: 12;
   bottom: calc(71px + env(safe-area-inset-bottom));
-  right: calc(clamp(12px, 1.7vw, 34px) + 111px);
+  right: calc(clamp(12px, 1.7vw, 34px) + 126px);
   width: min(262px, 100vw - 28px);
   background: var(--bubble);
   color: white;
@@ -869,12 +877,12 @@ body:has(#contact-card:not([inert])) #clip-hello { display: none; }
 }
 @media (max-width: 1369px) {
   .clip-launch {
-    inset: 0 auto auto 26%;
+    inset: 4px auto auto 25%;
     transform: translateX(-50%);
   }
-  .clip-launch img { width: 75px; height: 90px; }
+  .clip-launch img { width: 84px; }
   #clip-hello {
-    inset: 10px auto auto calc(26% + 54px);
+    inset: 10px auto auto calc(25% + 66px);
   }
   #clip-hello::before {
     left: -19px;
@@ -886,7 +894,7 @@ body:has(#contact-card:not([inert])) #clip-hello { display: none; }
 @media (max-width: 999px) {
   #clip-hello {
     top: 108px;
-    left: 26%;
+    left: 25%;
     translate: -50% 0;
   }
   #clip-hello::before {
@@ -897,41 +905,22 @@ body:has(#contact-card:not([inert])) #clip-hello { display: none; }
   .journey { padding-top: 196px; }
   html:has(#clip-hello:not([hidden])) { scroll-padding-top: 190px; }
 }
-.clip-hand { display: none; }
 @media (max-width: 700px), (pointer: coarse) and (max-height: 500px) {
   .clip-launch {
     inset: auto calc(14px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) auto;
     transform: none;
   }
-  .clip-launch img { width: 51.75px; height: 60.75px; }
+  .clip-launch img { width: 72px; }
+  /* His raised paw is the whole greeting on a phone. */
   #clip-hello { display: none; }
-  .clip-launch.hello .clip-hand {
-    display: block;
-    position: absolute;
-    top: 3px;
-    left: -14px;
-    transform-origin: 54% 85%;
-    transform: rotate(-14deg);
-    filter: drop-shadow(0 1px 1px #070d27) drop-shadow(0 0 5px #101633);
-  }
-  .clip-launch.hello::after {
-    content: "";
-    position: absolute;
-    inset: 0 0 0 -17px;
-  }
   .journey { padding-top: calc(var(--head) + 54px); }
-  html:has(#clip-hello:not([hidden])) { scroll-padding: calc(var(--head) + 20px) 0 88px; }
-  .footer { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  html:has(#clip-hello:not([hidden])) { scroll-padding: calc(var(--head) + 20px) 0 96px; }
+  .footer { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
-@keyframes clip-wave {
-  0%, 40%, 100% { transform: rotate(-14deg); }
-  8%, 24% { transform: rotate(-34deg); }
-  16%, 32% { transform: rotate(3deg); }
+@media (prefers-reduced-motion: reduce) {
+  #clip-hello { animation: none; }
+  .clip-launch img { transition: none; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .clip-launch.hello .clip-hand { animation: clip-wave 2.7s .08s ease-in-out 2; }
-}
-@media(prefers-reduced-motion:reduce) { #clip-launch.hello img,#clip-hello{animation: none; } }
 #clip { height: min(555px, var(--view-h,100dvh) - 44px); }
 #clip .clip-content { padding-bottom: 0; overflow-wrap: anywhere; }
 #clip .clip-flow { display: contents; }

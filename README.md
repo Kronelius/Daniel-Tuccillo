@@ -1,7 +1,7 @@
 # Daniel Tuccillo: portfolio
 
 The portfolio uses static HTML, CSS and JavaScript. GitHub Pages publishes `main`.
-The public domain workwithdanielt.com and Super Clip's chat endpoint are hosted separately on Vercel.
+The public domain workwithdanielt.com and Pan Pal's chat endpoint are hosted separately on Vercel.
 
 The page stays dark in both system appearances. It uses Forge’s Magnificence sky, cobalt lighting and
 locally hosted Poppins. The galleries and in-page links respect reduced motion. The Halo effect is on
@@ -17,16 +17,17 @@ about.html              Introduction, background and current projects
 contact.html            Email and profile links
 assets/css/styles.css   Design tokens in :root at the top
 assets/js/main.js       Navigation, galleries, screenshot viewer and scroll animations
-assets/css/projects.css Project pages and the Super Clip panel
+assets/css/projects.css Project pages and the Pan Pal panel
 assets/js/projects.js   Shared source for the project pages and chat
-assets/js/super-clip.js Chat composer, message history and links
-scripts/super-clip.mjs  Server-side Anthropic request and project context
+assets/js/pan-pal.js    Chat composer, message history and links
+scripts/pan-pal.mjs     Server-side Anthropic request and project context
 api/chat.mjs            Vercel handler for the production chat
 scripts/preview-chat.mjs Local preview server
 projects/               Static HTML pages linked from Selected work
 assets/fonts/           Poppins Latin weights 400 to 700 and the SIL Open Font License
 assets/img/magnificence/ Forge sky artwork for desktop and phone
 assets/img/daniel-seattle.webp Homepage portrait, separate from the link preview
+assets/img/pan-pal/     Pan Pal standing, waving, waving held still and his face for the chat
 assets/img/forge/       Forge icon, three desktop and five phone screenshots
 assets/img/polishpoint/ PolishPoint icon, four desktop and three phone screenshots
 assets/img/gld/         GLD icon and six phone screenshots
@@ -44,7 +45,7 @@ The main address opens on the phone splash at widths up to 700 CSS pixels and on
 screens in landscape up to 960 × 500. The three links open [My work](work.html),
 [About me](about.html) and [Contact me](contact.html) in the same tab so browser Back
 and Forward work normally. LinkedIn and GitHub have profile links. The other four social
-icons have no links yet. The header and Super Clip are available on the destination pages.
+icons have no links yet. The header and Pan Pal are available on the destination pages.
 
 Desktop visitors and direct links to sections still get the full portfolio. Its introduction
 pairs Daniel’s signature and text with the Seattle portrait. On the phone About page the
@@ -66,25 +67,25 @@ Each Explore link leads to a separate project page. Screenshots alternate sides 
 At 760 CSS pixels and below each image sits above its description. Reduced motion shows the
 content immediately. The text and images are available even with JavaScript disabled.
 
-## Super Clip
+## Pan Pal
 
 Use the Forge preview for real conversations. The desktop homepage, the three splash destinations
 and each project page share the same chat. Enter sends a message and Shift+Enter inserts a line break.
 The chat remembers the project or feature in view when it opens. Closing and reopening it keeps
 the draft while the page is open. Successful messages follow links in this tab on the same
 origin. Completed exchanges stay in this tab and only the last four provide context for each
-reply. Booking fields never enter that storage or the model request. Super Clip greets visitors
-with a desktop speech bubble or a raised hand beside the character at the bottom right on phones.
+reply. Booking fields never enter that storage or the model request. Pan Pal greets visitors
+with a desktop speech bubble and a wave. On phones he waves from the bottom right without a bubble.
 The greeting stays through scrolling until the visitor opens chat or dismisses the desktop bubble.
 This choice lasts for the tab. Chat opens with an introduction and a booking shortcut.
 
 When someone sends a message, the request starts immediately. Three dots stay visible for
-at least two seconds while Super Clip waits for the answer. New replies appear progressively,
+at least two seconds while Pan Pal waits for the answer. New replies appear progressively,
 with any related link at the end. With Reduce Motion enabled, the dots stay still and the
 answer appears in full after the same wait. Opening chat history and checking the calendar
 do not use this delay.
 
-The Website trainer in Forge’s Super Clip page manages draft examples and offers a private
+The Website trainer in Forge’s Pan Pal page manages draft examples and offers a private
 test before publication. The server requests an approved answer for the current question only.
 If there is no match or the Studio is offline, the catalog chat still works. No website route
 lists drafts or edits the trainer. Calendar data goes through the dedicated availability and
@@ -110,7 +111,7 @@ last four completed exchanges, a screen identifier and public portfolio facts to
 Unsent text stays in the browser. Replies are plain text with an optional link to a known screen
 or the site's contact panel.
 
-Daniel can read each chat in Forge as it's written, under Website chats on this repo's page (Super Clip's
+Daniel can read each chat in Forge as it's written, under Website chats on this repo's page (Pan Pal's
 idea #1809). The site's server saves no transcripts. Forge keeps each chat until Daniel deletes it.
 Each browser tab gives its chat a random name with the first message, kept in its session storage beside
 the messages, or in memory where storage is blocked. The server sends Forge that name with each question
@@ -136,7 +137,7 @@ After pushing to `main`, check the GitHub Pages build and deploy the same commit
 the existing `workwithdanielt` project on Kronelius's Vercel account. Use a fresh export
 directory linked to that project. Put the tracked `index.html`, `work.html`, `about.html`,
 `contact.html`, `assets/` and `projects/`
-under `public/`. Include `api/chat.mjs`, `scripts/super-clip.mjs`, `scripts/forge-bridge.mjs` and `assets/js/projects.js`
+under `public/`. Include `api/chat.mjs`, `scripts/pan-pal.mjs`, `scripts/forge-bridge.mjs` and `assets/js/projects.js`
 at their original paths outside `public/` for the function. Keep drafts, credentials
 and local preview scripts out of the export. Run `cx kronelius vercel deploy --prod`
 from the export and verify the homepage, splash destinations, project pages and chat on both hosts.
@@ -150,7 +151,7 @@ from the export and verify the homepage, splash destinations, project pages and 
 
 - **Project pages** use [the project list](assets/js/projects.js) for the screenshots, features,
   stack and chat. Forge’s phone notes are grouped with its Sessions screenshot. After editing
-  this list or the shared header, footer or Super Clip markup in the homepage, run
+  this list or the shared header, footer or Pan Pal markup in the homepage, run
   `npm run projects` and commit the updated pages. GitHub Pages serves the files directly.
 
 - **Backend details** sit below each project’s screenshots in Selected work. In the project’s
@@ -188,7 +189,7 @@ from the export and verify the homepage, splash destinations, project pages and 
 - **Phone navigation** uses the same screen sizes as the splash. The splash has no header.
   On the destination pages, project pages and direct links to homepage sections, the floating
   bar holds the DT logo, Contact and a menu button. The full-screen menu links to Web apps,
-  Mobile apps, How I work, What I do, About me and Contact me. While it is open, Super Clip
+  Mobile apps, How I work, What I do, About me and Contact me. While it is open, Pan Pal
   is hidden. The X or Escape closes the menu and preserves the position on the page.
 - **Contact** in the header opens an email card without scrolling the page.
   Close it with Escape, the close button or a press outside. The bottom Contact section
@@ -198,7 +199,7 @@ from the export and verify the homepage, splash destinations, project pages and 
 ## Email signature
 
 The 16 pictures in [assets/email-signature/](assets/email-signature/README.md) are the pieces of the email signature
-for daniel@workwithdanielt.com, which Forge puts under each email it sends from that address (Super Clip's idea #1805).
+for daniel@workwithdanielt.com, which Forge puts under each email it sends from that address (Pan Pal's idea #1805).
 No page links to them or shows them. Emails already sent load them from
 `https://workwithdanielt.com/assets/email-signature/` for good, so never move, rename, replace or delete one.
 A new design gets a new folder.
@@ -242,7 +243,7 @@ It uses the Mac’s text reader to save the words in `scripts/screen-text.json`.
 `npm test` also fails if [CLAUDE.md](CLAUDE.md) loses any part of its "Say back the reading first" rule
 ([scripts/check-ask-first.mjs](scripts/check-ask-first.mjs), flag #317).
 
-## Redesign, December 2026 (Super Clip's idea #1399)
+## Redesign, December 2026 (Pan Pal's idea #1399)
 
 The first refresh of this site (earlier in December) was rebuilt as the Gilt Editorial direction. Three directions
 were drawn first with GPT Image 2 through Codex, and the Gilt Editorial one was picked. The original design used
