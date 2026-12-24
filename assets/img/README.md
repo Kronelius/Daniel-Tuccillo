@@ -31,9 +31,6 @@ are made again, keep these (the first two went wrong on the iOS 27.3 simulator w
   pinks turn dull next to the sitting picture.
 - The held-up paw is the clip's frame 100. The master's own still has the tip of the lowered paw on his belly.
 
-All eight [Forge screenshots](forge/) were taken while Forge's orchestrator was still Super Clip. His face is
-on each of them, and three show his name. Retake them once Forge itself shows Pan Pal.
-
 ## Selected work
 
 The [PolishPoint workday](polishpoint/cleaner.webp) and
@@ -50,7 +47,11 @@ The Forge [dashboard](forge/desktop.webp), [Sessions](forge/sessions-desktop.web
 use the base Forge theme in dark mode. Keep the space
 theme on all five [phone screens](forge/), each 804 × 1748 pixels. Keep the Repos view at the same
 scale as the other screens, even when more projects appear below the fold. Use the current GLD mark,
-the classic orchestrator face, and no Focus selections. The Repos capture uses an idle list without status badges.
+Pan Pal's own face, and no Focus selections. The Repos capture uses an idle list without status badges.
+
+All eight were retaken on December 24, 2026, after Forge's orchestrator became Pan Pal. They come from Forge's built
+screens with the same sample sessions as before and the clock set to Thursday, December 17, 10:34 PM Pacific. His
+small faces wear the Santa hat Forge gives him until another accessory is chosen. The panel is opened from Sessions.
 
 The [PolishPoint images](polishpoint/) show a single sample visit to Flagler Townhomes in the offline
 demo. The 2844 × 1842 office record includes all five clock entries. The [schedule](polishpoint/schedule.webp),
