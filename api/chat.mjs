@@ -52,9 +52,9 @@ export function createHandler(ask, now = Date.now, booking = book) {
 }
 
 export default {
-  fetch: createHandler(data => trainedReply(data, async () => {
+  fetch: createHandler(data => trainedReply(data, async voice => {
     const key = process.env.ANTHROPIC_API_KEY;
     if (!key) throw new Error('Chat unavailable');
-    return reply(data, key);
+    return reply(data, key, fetch, voice);
   }))
 };

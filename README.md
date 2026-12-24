@@ -96,7 +96,17 @@ do not use this delay.
 The Website trainer in Forge’s Pan Pal page manages draft examples and offers a private
 test before publication. The server requests an approved answer for the current question only.
 If there is no match or the Studio is offline, the catalog chat still works. No website route
-lists drafts or edits the trainer. Calendar data goes through the dedicated availability and
+lists drafts or edits the trainer.
+
+With no approved answer, Forge sends the server the wording rules from Daniel's private voice guide instead
+(`voice`: the guide's "Website chat" part, the hard rules and his word lists, without his quoted messages).
+The model gets them after the site's own instructions. They decide how a reply is worded. The site's rules still
+decide the facts, limits, booking, safety and format. An edit to the guide reaches the next reply with no release.
+With the Studio offline, or a Forge too old to send them, the chat keeps the wording advice built into
+`scripts/pan-pal.mjs`. The guide never goes to the browser and its text stays out of this public repo. The local
+preview has no Forge connection, so it answers without the guide.
+
+Calendar data goes through the dedicated availability and
 confirmation actions. Only a visitor pressing Confirm booking can request an invitation.
 
 Booking a call sends Daniel the visitor's name, email and conversation, and says so before confirmation. The
@@ -116,6 +126,7 @@ booking transport. Tests inject fixtures.
 the launcher. In Forge the credential comes from the Studio's Keychain. Keep it out of the
 repository, HTML, browser scripts and logs. The server sends each submitted question, the
 last four completed exchanges, a screen identifier and public portfolio facts to Claude Haiku 5.5.
+In production the voice guide's rules go with them.
 Unsent text stays in the browser. Replies are plain text with an optional link to a known screen
 or the site's contact panel.
 

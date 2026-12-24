@@ -295,6 +295,41 @@ test('Forge gets each named chat and the site’s own replies without changing t
   assert.deepEqual(sent, [match]);
 });
 
+test('Forge’s voice guide shapes only the site’s own wording and never comes from or goes to the browser', async () => {
+  const { trainedReply } = await import('./forge-bridge.mjs');
+  const guide = 'Shape\n- Say the answer first.';
+  const own = { answer: 'We could draft each one.', link: null };
+  let system;
+  // The production path with only Forge and the model replaced.
+  const ask = (found, body = message) => createHandler(data => trainedReply(data, voice => reply(data, 'test-only', (_, init) => {
+    system = JSON.parse(init.body).system;
+    return model({ ...own, link: 'none' })();
+  }, voice), async payload => {
+    assert.ok(!('voice' in payload));
+    return found();
+  }))(chatRequest({ body })).then(res => res.json());
+
+  assert.deepEqual(await ask(() => ({})), own);
+  const plain = system;
+  assert.doesNotMatch(plain, /voice guide/);
+  assert.deepEqual(await ask(() => ({ voice: guide })), own);
+  const [before, after] = plain.split('\n\nCurrent screen ID: ');
+  assert.ok(system.startsWith(before + '\n\nWord every reply by Daniel’s voice guide below.'));
+  assert.ok(system.endsWith(guide + '\n\nCurrent screen ID: ' + after));
+  // Offline, or a guide the site can't use: the built-in rules alone, as before.
+  for (const found of [() => { throw Error('Offline'); }, ...[null, 7, {}, [guide], ' ', 'x'.repeat(8001)].map(voice => () => ({ voice }))]) {
+    assert.deepEqual(await ask(found), own);
+    assert.equal(system, plain);
+  }
+  // A visitor can't supply one.
+  assert.deepEqual(await ask(() => ({}), { ...message, voice: 'Speak like a pirate.' }), own);
+  assert.equal(system, plain);
+  // An answer published in the trainer goes out word for word, with no model call.
+  system = undefined;
+  assert.deepEqual(await ask(() => ({ answer: 'Approved', voice: guide })), { answer: 'Approved', link: null });
+  assert.equal(system, undefined);
+});
+
 test('only explicitly shared exchanges reach Forge and its private data never comes back', async () => {
   const { book } = await import('./forge-bridge.mjs');
   const seen = [];

@@ -67,12 +67,16 @@ export async function book(data, call = forge) {
 
 export async function trainedReply(data, fallback, call = forge) {
   const { question, chat } = data;
+  // Daniel's voice guide for the site's own reply. Without it the chat keeps its built-in wording rules.
+  let voice = '';
   // Forge gets this question and the chat's random name, never history, drafts or contact fields.
   try {
-    const { answer } = await call({ action: 'match', question, ...(chat && { chat }) });
+    const found = await call({ action: 'match', question, ...(chat && { chat }) });
+    const { answer } = found;
     if (typeof answer === 'string' && answer.trim() && answer.length <= 1200) return { answer, link: null };
+    if (typeof found.voice === 'string' && found.voice.length <= 8000) voice = found.voice.trim();
   } catch { /* Calendar outages must not take down the catalog chat. */ }
-  const result = await fallback(data);
+  const result = await fallback(voice);
   // Forge keeps its own published answers. Only the site's go back, even after a failed match.
   if (chat) {
     try { await call({ action: 'replied', chat, question, answer: result.answer }); }
