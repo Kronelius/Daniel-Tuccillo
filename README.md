@@ -27,7 +27,7 @@ projects/               Static HTML pages linked from Selected work
 assets/fonts/           Poppins Latin weights 400 to 700 and the SIL Open Font License
 assets/img/magnificence/ Forge sky artwork for desktop and phone
 assets/img/daniel-seattle.webp Homepage portrait, separate from the link preview
-assets/img/pan-pal/     Pan Pal standing, waving, waving held still and his face for the chat
+assets/img/pan-pal/     Pan Pal sitting, his wave as a clip and held still, and his face for the chat
 assets/img/forge/       Forge icon, three desktop and five phone screenshots
 assets/img/polishpoint/ PolishPoint icon, four desktop and three phone screenshots
 assets/img/gld/         GLD icon and six phone screenshots
@@ -76,6 +76,8 @@ the draft while the page is open. Successful messages follow links in this tab o
 origin. Completed exchanges stay in this tab and only the last four provide context for each
 reply. Booking fields never enter that storage or the model request. Pan Pal greets visitors
 with a desktop speech bubble and a wave. On phones he waves from the bottom right without a bubble.
+The wave is a short clip that loads after the page and plays while the greeting is up, then he sits.
+With Reduce Motion on, or when a phone saving power refuses the clip, he holds his paw up instead.
 The greeting stays through scrolling until the visitor opens chat or dismisses the desktop bubble.
 This choice lasts for the tab. Chat opens with an introduction and a booking shortcut.
 

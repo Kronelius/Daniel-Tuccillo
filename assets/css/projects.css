@@ -539,25 +539,40 @@ html:has(.clip-pane[open]) {
   border-radius: 36px;
   padding: 0;
 }
-/* Two pictures in one place: standing, and waving while the greeting is up. The pale edge keeps his
-   black ears, paws and feet clear of the dark page. */
-.clip-launch img {
+/* His blue glow. An iPhone drops a filter's glow from a moving clip, so it sits behind him instead, the same
+   in every pose. His thin pale edge, which keeps his black ears and paws clear of the dark page, is in the art. */
+.clip-launch::before {
+  content: "";
+  grid-area: 1 / 1;
+  margin: 20% 24% 15%;
+  border-radius: 40%;
+  box-shadow: 0 4px 26px 10px #3d5cff80;
+}
+/* One place for all three: sitting, waving while the greeting is up, and his paw held up where the wave
+   can't play. */
+.clip-launch > * {
   display: block;
   grid-area: 1 / 1;
-  filter: drop-shadow(0 0 .7px #c9d3ff) drop-shadow(0 0 .7px #c9d3ff) drop-shadow(0 4px 13px #3d5cff80);
+  pointer-events: none;
   width: 120px;
   height: auto;
+  aspect-ratio: 1;
   transition: opacity .16s ease-in;
 }
-.clip-launch picture {
-  display: contents;
-}
 .clip-launch .waving,
-.clip-launch.hello .standing {
+.clip-launch:is(.moving, .held) .sitting {
   opacity: 0;
 }
-.clip-launch.hello .waving {
+.clip-launch.moving .waving {
   opacity: 1;
+}
+/* Out of the layout until it's needed, so it isn't loaded for nothing. */
+.clip-launch:not(.held) .still {
+  display: none;
+}
+/* The wave starts from the sitting picture, so it takes over at once. Only the way back fades. */
+.clip-launch.moving > * {
+  transition: none;
 }
 html:has(dialog[open]) .clip-launch,
 body:has(#contact-card:not([inert])) .clip-launch {
@@ -880,7 +895,7 @@ body:has(#contact-card:not([inert])) #clip-hello { display: none; }
     inset: 4px auto auto 25%;
     transform: translateX(-50%);
   }
-  .clip-launch img { width: 84px; }
+  .clip-launch > * { width: 84px; }
   #clip-hello {
     inset: 10px auto auto calc(25% + 66px);
   }
@@ -910,7 +925,7 @@ body:has(#contact-card:not([inert])) #clip-hello { display: none; }
     inset: auto calc(14px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) auto;
     transform: none;
   }
-  .clip-launch img { width: 72px; }
+  .clip-launch > * { width: 72px; }
   /* His raised paw is the whole greeting on a phone. */
   #clip-hello { display: none; }
   .journey { padding-top: calc(var(--head) + 54px); }
@@ -919,7 +934,7 @@ body:has(#contact-card:not([inert])) #clip-hello { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   #clip-hello { animation: none; }
-  .clip-launch img { transition: none; }
+  .clip-launch > * { transition: none; }
 }
 #clip { height: min(555px, var(--view-h,100dvh) - 44px); }
 #clip .clip-content { padding-bottom: 0; overflow-wrap: anywhere; }

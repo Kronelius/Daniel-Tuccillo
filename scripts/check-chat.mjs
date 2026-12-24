@@ -154,10 +154,10 @@ test('the private server serves every page, guards the API and limits requests',
       assert.ok(html.includes('id="' + path.slice(1, -5) + '"'));
     }
     assert.equal(html.match(/<textarea id="clip-input"/g)?.length, 1);
-    assert.deepEqual([...html.matchAll(/<img class="clip-art[^>]*src="([^"]+)"/g)].map(m => new URL(m[1], origin + path).pathname),
-      ['stand', 'wave', 'face'].map(name => '/assets/img/pan-pal/' + name + '.svg'), 'Pan Pal on ' + path);
-    // A picture can't read Reduce Motion for itself, so the page swaps in the still one.
-    assert.match(html, /<source media="\(prefers-reduced-motion: reduce\)" srcset="(?:\.\.\/)*assets\/img\/pan-pal\/wave-still\.svg">/);
+    // Safari takes the first clip it can play and only the .mov keeps him cut out there, so the order matters.
+    assert.deepEqual([...html.matchAll(/(?:<img class="clip-art|<source)[^>]*src="([^"]+)"/g)].map(m => new URL(m[1], origin + path).pathname),
+      ['sitting.webp', 'wave-still.webp', 'wave.mov', 'wave.webm', 'face.svg'].map(name => '/assets/img/pan-pal/' + name), 'Pan Pal on ' + path);
+    assert.match(html, /<video class="waving"[^>]* muted loop playsinline preload="none"/);
     // Pan Pal took over from Super Clip (idea #1831). His old name stays out of every page.
     assert.doesNotMatch(html, /super.?clip|clippy/i, 'Old name on ' + path);
     assert.match(html, /class="line-msg reply">I’m Pan Pal, Daniel’s personal assistant/);

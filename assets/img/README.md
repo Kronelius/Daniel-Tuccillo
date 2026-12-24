@@ -6,12 +6,30 @@
 
 ## Pan Pal
 
-The chat and its button use four pictures on every page. [stand.svg](pan-pal/stand.svg) and
-[wave.svg](pan-pal/wave.svg) share one 111 × 106 frame, so he stays put when the greeting ends and his paw
-comes down. The wave is animated inside its own file, which can’t tell when Reduce Motion is on, so the page
-shows [wave-still.svg](pan-pal/wave-still.svg) then.
-[face.svg](pan-pal/face.svg) is his face in a circle for the top of the chat. To change his look, replace the
-four files at the same proportions.
+His look is the cloud fluff panda Daniel approved on December 23, 2026. The master art is in the Forge repo's
+`art/pan-pal/`, and every page here uses five files:
+
+| File | Where it shows |
+|---|---|
+| [sitting.webp](pan-pal/sitting.webp) | The chat button at rest |
+| [wave.mov](pan-pal/wave.mov) | The wave in Safari and on iPhone (HEVC). Listed first |
+| [wave.webm](pan-pal/wave.webm) | The wave in Chrome, Edge and Firefox (VP9) |
+| [wave-still.webp](pan-pal/wave-still.webp) | His paw held up, under Reduce Motion or when a phone refuses the clip |
+| [face.svg](pan-pal/face.svg) | His face in a circle at the top of the chat |
+
+The first four share one square frame with his body in the same spot, and the clip starts and ends on the sitting
+picture, so nothing shifts. The button draws them at 120, 84 or 72 pixels, so the clips are 240 square. Replace
+them together, at the same proportions.
+
+The two pictures and both clips were made here from the master art and the wave's own 226 frames. If they
+are made again, keep these (the first two went wrong on the iOS 27.3 simulator without them):
+
+- His thin pale edge (`#c9d3ff`) is drawn into the art and his blue glow is a layer behind him. Safari on an
+  iPhone drops a CSS `drop-shadow` glow from a playing clip and roughens the edge.
+- The `.mov` has its colours premultiplied by its transparency. Otherwise the soft edge turns into a hard outline.
+- Both clips have tagged colours (BT.709, and the sRGB curve for the `.mov`). Untagged, Safari guesses and his
+  pinks turn dull next to the sitting picture.
+- The held-up paw is the clip's frame 100. The master's own still has the tip of the lowered paw on his belly.
 
 All eight [Forge screenshots](forge/) were taken while Forge's orchestrator was still Super Clip. His face is
 on each of them, and three show his name. Retake them once Forge itself shows Pan Pal.

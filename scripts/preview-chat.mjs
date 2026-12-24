@@ -10,7 +10,7 @@ import projects from '../assets/js/projects.js';
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png',
-  '.svg': 'image/svg+xml'
+  '.svg': 'image/svg+xml', '.mov': 'video/quicktime', '.webm': 'video/webm'
 };
 const pages = new Set(['/index.html', '/work.html', '/about.html', '/contact.html',
   ...projects.map(p => '/projects/' + p.slug + '/index.html')]);
@@ -72,8 +72,17 @@ export function previewServer(ask, booking = async () => ({ status: 'unavailable
     if (!pages.has(file) && !(type && /^\/assets\/(css|js|fonts|img)\/[\w/-]+\.[a-z0-9]+$/.test(file))) {
       return finish(404);
     }
-    try { return finish(200, await readFile(new URL(file.slice(1), root)), type); }
-    catch { return finish(404); }
+    try {
+      const body = await readFile(new URL(file.slice(1), root));
+      // Safari only plays a clip it can ask for in parts, as both live hosts allow.
+      const part = type.startsWith('video/') && /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '');
+      if (!part) return finish(200, body, type);
+      const from = +part[1];
+      const to = Math.min(part[2] ? +part[2] : Infinity, body.length - 1);
+      if (from > to) return finish(416);
+      res.setHeader('Content-Range', `bytes ${from}-${to}/${body.length}`);
+      return finish(206, body.subarray(from, to + 1), type);
+    } catch { return finish(404); }
   });
 }
 

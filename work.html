@@ -478,11 +478,12 @@
   </main>
 
   <button id="clip-launch" hidden class="clip-launch" type="button" aria-label="Ask Pan Pal" aria-haspopup="dialog">
-    <img class="clip-art standing" width="111" height="106" alt="" src="assets/img/pan-pal/stand.svg">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/pan-pal/wave-still.svg">
-      <img class="clip-art waving" width="111" height="106" alt="" src="assets/img/pan-pal/wave.svg">
-    </picture>
+    <img class="clip-art sitting" width="120" height="120" alt="" src="assets/img/pan-pal/sitting.webp">
+    <img class="clip-art still" width="120" height="120" alt="" loading="lazy" src="assets/img/pan-pal/wave-still.webp">
+    <video class="waving" width="120" height="120" muted loop playsinline preload="none" aria-hidden="true">
+      <source src="assets/img/pan-pal/wave.mov" type='video/quicktime; codecs="hvc1"'>
+      <source src="assets/img/pan-pal/wave.webm" type="video/webm">
+    </video>
   </button>
   <div id="clip-hello" hidden>
     <button type="button" class="skip" aria-label="Dismiss greeting">

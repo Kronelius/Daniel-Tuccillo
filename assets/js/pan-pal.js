@@ -317,6 +317,7 @@
     restore();
     layout();
     if (greeted) dismiss();
+    else greet();
   });
   const hello = document.getElementById('clip-hello');
   const days = new Intl.DateTimeFormat('en-US', {
@@ -325,9 +326,35 @@
   const clock = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit'
   });
+  const wave = launch.querySelector('.waving');
+  // He waves while the greeting is up. The clip waits for the page, and shows from its first drawn frame.
+  function greet() {
+    if (hello.hidden) return;
+    if (reduced.matches) return holdPaw();
+    wave.play().then(() => {
+      const show = () => {
+        if (hello.hidden || reduced.matches) return;
+        launch.classList.remove('held');
+        launch.classList.add('moving');
+      };
+      wave.requestVideoFrameCallback ? wave.requestVideoFrameCallback(show) : show();
+    }, holdPaw);
+  }
+  // Reduce Motion, or a phone saving power that refuses the clip: his paw stays up instead.
+  function holdPaw() {
+    const still = launch.querySelector('.still');
+    wave.pause();
+    still.loading = 'eager';
+    still.decode().then(() => {
+      if (hello.hidden) return;
+      launch.classList.remove('moving');
+      launch.classList.add('held');
+    }, () => { /* He sits, as he does after the greeting. */ });
+  }
   function dismiss() {
     hello.hidden = true;
-    launch.classList.remove('hello');
+    launch.classList.remove('moving', 'held');
+    setTimeout(() => wave.pause(), 200);
     if (greeted) return;
     greeted = true;
     // An empty conversation marks an explicit open or dismissal, never a page view.
@@ -535,8 +562,14 @@
   times.onclick = () => listTimes();
   hello.querySelector('.skip').onclick = () => { dismiss(); launch.focus({ preventScroll: true }); };
   if (!greeted && !location.hash && !document.querySelector('dialog[open]')) {
-    launch.classList.add('hello');
     hello.hidden = false;
+    // The phone's opening page has no chat, so the clip only loads once he's on the screen.
+    const watch = () => new IntersectionObserver(seen => seen.at(-1).isIntersecting ? greet() : wave.pause()).observe(launch);
+    if (document.readyState === 'complete') watch();
+    else window.addEventListener('load', watch, { once: true });
+    reduced.addEventListener('change', greet);
+    // A phone stops the clip while its tab is away.
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) greet(); });
   }
   dialog.querySelector('.clip-head button').onclick = close;
   dialog.addEventListener('cancel', event => {
