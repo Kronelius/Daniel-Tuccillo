@@ -157,10 +157,12 @@ test('the private server serves every page, guards the API and limits requests',
     // Safari takes the first clip it can play and only the .mov keeps him cut out there, so the order matters.
     assert.deepEqual([...html.matchAll(/(?:<img class="clip-art|<source)[^>]*src="([^"]+)"/g)].map(m => new URL(m[1], origin + path).pathname),
       ['sitting.webp', 'wave-still.webp', 'wave.mov', 'wave.webm', 'face.svg'].map(name => '/assets/img/pan-pal/' + name), 'Pan Pal on ' + path);
-    assert.match(html, /<video class="waving"[^>]* muted loop playsinline preload="none"/);
+    assert.match(html, /<video class="waving"[^>]* muted playsinline preload="none"/);
     // Pan Pal took over from Super Clip (idea #1831). His old name stays out of every page.
     assert.doesNotMatch(html, /super.?clip|clippy/i, 'Old name on ' + path);
     assert.match(html, /class="line-msg reply">I’m Pan Pal, Daniel’s personal assistant/);
+    assert.match(html, /I can do the same for your business! What would you like to automate\?/);
+    assert.equal(html.match(/<div class="clip-starters"[\s\S]*?<\/div>/)?.[0].match(/<button type="button">/g)?.length, 3);
     assert.match(html, /id="clip-times"/);
     assert.doesNotMatch(html, /clip-ask|clip-book|clip-switch|Guided demo|ANTHROPIC_API_KEY|Sample replies/);
     const icons = [...html.matchAll(/<link rel="icon" [^>]*href="([^"]+)"/g)];

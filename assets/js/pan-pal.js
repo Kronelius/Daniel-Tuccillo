@@ -14,9 +14,13 @@
   const sheet = dialog.querySelector('.sheet');
   const input = form.querySelector('textarea');
   const send = form.querySelector('button');
+  const intro = content.firstElementChild;
+  const asks = content.querySelector('.clip-starters');
   const current = document.querySelector('.journey')?.dataset.project;
   const rows = [...document.querySelectorAll('.feature-layout')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // Phones get the whole screen, and the keyboard waits until the visitor taps the box.
+  const phone = matchMedia('(max-width: 700px) and (pointer: coarse)');
   const memory = 'workwithdanielt:clip:v1';
   const named = 'workwithdanielt:clip:chat:v1';
   let greeted = false;
@@ -31,7 +35,8 @@
         thread = saved;
       }
     } catch { /* Private browsing may only allow in-memory chat. */ }
-    content.replaceChildren(content.firstElementChild);
+    content.replaceChildren(intro);
+    if (!thread.length) content.append(asks);
     for (const turn of thread) {
       line('me', turn.question);
       line('reply', turn.answer);
@@ -47,6 +52,11 @@
     return chatId;
   }
   let closing = false;
+  let raised = false;
+  let gliding = false;
+  let glideEnds = 0;
+  let glideTimer;
+  let keyboardRoom = .53;
   let pending = false;
   let pinned = true;
   let context;
@@ -70,15 +80,14 @@
   // With a very short keyboard viewport, scroll the actions with the messages.
   // Stop on the last bubble while typing. Both actions stay reachable directly after it.
   function followReply() {
-    if (!pinned || content.childElementCount < 2) return;
+    if (!pinned || !content.querySelector('.me')) return;
     if (dialog.classList.contains('compact-keyboard')) {
       flow.scrollTop = content.offsetHeight - flow.clientHeight;
     } else content.scrollTop = content.scrollHeight;
   }
 
   function layout() {
-    share.hidden = !thread.length;
-    times.disabled = share.disabled = pending;
+    times.disabled = pending;
     send.disabled = pending || !input.value.trim();
     if (!dialog.open || form.hidden) return;
     input.style.height = 'auto';
@@ -100,6 +109,15 @@
   function viewport() {
     if (!dialog.open) return;
     const v = window.visualViewport;
+    const up = !!v && v.height < innerHeight - 120;
+    // iOS reports the keyboard once it has moved. Until then the chat keeps the size it's gliding to.
+    if (performance.now() < glideEnds && up !== gliding) return;
+    if (up && document.activeElement === input) keyboardRoom = v.height / innerHeight;
+    // Android can put the keyboard away and leave the cursor in the box.
+    if (up !== raised) {
+      raised = up;
+      typing(up && document.activeElement === input);
+    }
     dialog.classList.toggle('compact-keyboard', !!v && v.height < 320 && v.height < innerHeight - 80);
     dialog.style.setProperty('--view-h', (v?.height || innerHeight) + 'px');
     dialog.style.setProperty('--view-y', (v?.offsetTop || 0) + 'px');
@@ -107,11 +125,29 @@
     if (!sheet.hidden) revealContact();
   }
 
+  // Only the message box stays above a phone's keyboard. Booking comes back when the keyboard goes.
+  function typing(on) {
+    dialog.classList.toggle('typing', on && phone.matches);
+    followReply();
+  }
+  // Start with the keyboard, sized for its last height (about half the screen the first time).
+  function glide(up) {
+    if (!phone.matches || !dialog.open || form.hidden) return;
+    gliding = up;
+    glideEnds = performance.now() + 700;
+    dialog.classList.toggle('rising', up);
+    dialog.classList.toggle('falling', !up);
+    dialog.style.setProperty('--view-h', Math.round(innerHeight * (up ? keyboardRoom : 1)) + 'px');
+    clearTimeout(glideTimer);
+    // With no keyboard on the screen, go back to the real size.
+    glideTimer = setTimeout(viewport, 720);
+  }
+
   function animate(reverse) {
     if (reduced.matches || !dialog.animate) return;
     return dialog.animate([
       { opacity: 0, transform: 'translateY(14px)' },
-      { opacity: 1, transform: 'translateY(0)' }
+      { opacity: 1, transform: 'none' }
     ], { duration: 165, easing: 'ease-out', direction: reverse ? 'reverse' : 'normal' }).finished.catch(() => {});
   }
 
@@ -226,16 +262,13 @@
     return response.json();
   }
 
-  form.onsubmit = async event => {
-    event.preventDefault();
-    const question = input.value.trim();
+  async function ask(question) {
     if (!question || pending) return;
     pending = pinned = true;
-    input.value = '';
+    asks.remove();
     line('me', question);
     const progress = thinking();
     layout();
-    input.focus({ preventScroll: true });
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 35000);
@@ -270,7 +303,23 @@
       pending = false;
       layout();
     }
+  }
+
+  form.onsubmit = event => {
+    event.preventDefault();
+    const question = input.value.trim();
+    if (!question || pending) return;
+    input.value = '';
+    ask(question);
+    input.focus({ preventScroll: true });
   };
+  for (const button of asks.children) {
+    button.onclick = () => {
+      ask(button.textContent);
+      // The pressed question is gone, so the cursor moves on. On a phone the keyboard stays down.
+      settle();
+    };
+  }
 
   content.addEventListener('scroll', () => {
     if (!dialog.classList.contains('compact-keyboard')) {
@@ -292,6 +341,15 @@
     }
   }
   input.oninput = layout;
+  // Left to a tap, iOS slides the whole page to the box. Focused from here, nothing but the box moves.
+  input.addEventListener('touchend', event => {
+    if (!phone.matches || document.activeElement === input) return;
+    event.preventDefault();
+    input.focus({ preventScroll: true });
+  });
+  input.onfocus = () => { typing(true); glide(true); };
+  input.onblur = () => { typing(false); glide(false); };
+  dialog.addEventListener('transitionend', followReply);
   input.onkeydown = event => {
     if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
       event.preventDefault();
@@ -309,7 +367,6 @@
     }
   }, { passive: true });
   const times = document.getElementById('clip-times');
-  const share = button(bookActions, 'minor', 'Share chat with Daniel', () => contactForm());
   restore();
   layout();
   window.addEventListener('pageshow', event => {
@@ -327,10 +384,21 @@
     timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit'
   });
   const wave = launch.querySelector('.waving');
-  // He waves while the greeting is up. The clip waits for the page, and shows from its first drawn frame.
+  const rest = 30000;
+  let nextWave = 0;
+  let waveTimer;
+  // While the greeting is up he waves, then sits for 30 seconds before the next one. The clip waits for the
+  // page, and shows from its first drawn frame.
   function greet() {
-    if (hello.hidden) return;
+    clearTimeout(waveTimer);
+    if (hello.hidden || document.hidden) return;
     if (reduced.matches) return holdPaw();
+    const wait = nextWave - performance.now();
+    if (wait > 0) {
+      launch.classList.remove('held');
+      waveTimer = setTimeout(greet, wait);
+      return;
+    }
     wave.play().then(() => {
       const show = () => {
         if (hello.hidden || reduced.matches) return;
@@ -340,6 +408,11 @@
       wave.requestVideoFrameCallback ? wave.requestVideoFrameCallback(show) : show();
     }, holdPaw);
   }
+  wave.onended = () => {
+    nextWave = performance.now() + rest;
+    launch.classList.remove('moving');
+    greet();
+  };
   // Reduce Motion, or a phone saving power that refuses the clip: his paw stays up instead.
   function holdPaw() {
     const still = launch.querySelector('.still');
@@ -353,6 +426,7 @@
   }
   function dismiss() {
     hello.hidden = true;
+    clearTimeout(waveTimer);
     launch.classList.remove('moving', 'held');
     setTimeout(() => wave.pause(), 200);
     if (greeted) return;
@@ -365,7 +439,10 @@
     sheet.hidden = true;
     content.hidden = form.hidden = bookActions.hidden = false;
     viewport();
-    input.focus({ preventScroll: true });
+    settle();
+  }
+  function settle() {
+    (phone.matches ? dialog : input).focus({ preventScroll: true });
   }
   function openClip() {
     dismiss();
@@ -374,7 +451,7 @@
     chat();
     dialog.showModal();
     viewport();
-    input.focus({ preventScroll: true });
+    settle();
     animate(false);
   }
   function add(parent, tag, cls, text) {
@@ -448,19 +525,16 @@
     const conversation = thread.map(({ question, answer }) => ({ question, answer }));
     // Leave room for the name, email and calendar token inside the request limit.
     const tooLong = conversation.length > 256 || new Blob([JSON.stringify(conversation)]).size > 254 * 1024;
-    page(slot ? 'Book a call with Daniel' : 'Share chat with Daniel');
-    if (slot) summary(slot);
+    page('Book a call with Daniel');
+    summary(slot);
     if (tooLong) {
       note('This conversation is too long to share in full. You can email Daniel instead.');
       emailDaniel();
-      if (!slot) return;
-    } else if (!slot) {
-      note('Daniel will get your name, email and this conversation so he can follow up with you. This won’t book a call.');
     }
     const handoff = { consent: true, conversation: tooLong ? [] : conversation };
     const details = add(sheet, 'form', 'details', '');
     for (const key of ['name', 'email']) {
-      const label = add(details, 'label', '', key === 'name' ? 'Your name' : slot ? 'Invite email' : 'Your email');
+      const label = add(details, 'label', '', key === 'name' ? 'Your name' : 'Invite email');
       const field = add(label, 'input', '', '');
       field.name = field.autocomplete = key;
       field.type = key === 'name' ? 'text' : 'email';
@@ -469,17 +543,15 @@
       field.oninput = () => field.setCustomValidity('');
       if (key === 'email') field.onfocus = () => requestAnimationFrame(revealContact);
     }
-    if (slot) {
-      const info = handoff.conversation.length ? 'name, email and this conversation' : 'name and email';
-      add(details, 'p', 'small warning', 'When you confirm, Daniel gets your ' + info + ' along with the appointment.');
-    }
+    const info = handoff.conversation.length ? 'name, email and this conversation' : 'name and email';
+    add(details, 'p', 'small warning', 'When you confirm, Daniel gets your ' + info + ' along with the appointment.');
     const actions = add(details, 'div', 'slot-actions', '');
-    const submit = add(actions, 'button', 'primary', slot ? 'Confirm booking' : 'Share my chat');
+    const submit = add(actions, 'button', 'primary', 'Confirm booking');
     submit.type = 'submit';
-    if (slot) button(actions, 'minor', 'Change time', () => listTimes());
+    button(actions, 'minor', 'Change time', () => listTimes());
     details.onsubmit = async event => {
       event.preventDefault();
-      if (submit.disabled || (slot && booking) || id !== generation) return;
+      if (submit.disabled || booking || id !== generation) return;
       const name = details.elements.namedItem('name');
       const email = details.elements.namedItem('email');
       if (!name.value.trim() || /[<>]/.test(name.value)) {
@@ -491,29 +563,6 @@
         return email.reportValidity();
       }
       const contact = { name: name.value.trim(), email: email.value, handoff };
-      if (!slot) {
-        submit.disabled = name.disabled = email.disabled = true;
-        submit.textContent = 'Sharing…';
-        try {
-          const result = await post({ action: 'share', ...contact }, AbortSignal.timeout(15000));
-          if (id !== generation) return;
-          if (result.saved !== true) throw Error('Not saved');
-          page('Chat shared with Daniel');
-          note('Daniel can follow up with you at ' + contact.email + '.');
-        } catch {
-          if (id !== generation) return;
-          submit.disabled = name.disabled = email.disabled = false;
-          submit.textContent = 'Try again';
-          if (!details.querySelector('[role="alert"]')) {
-            const warning = add(details, 'p', 'small warning', 'I couldn’t confirm that Daniel got your chat. Try again or email Daniel.');
-            warning.setAttribute('role', 'alert');
-            actions.before(warning);
-            emailDaniel();
-          }
-          submit.focus();
-        }
-        return;
-      }
       booking = { slot, email: contact.email, status: 'checking' };
       receipt();
       try {
@@ -547,8 +596,8 @@
       summary(slot);
       add(sheet, 'p', 'done', 'The Google Meet invitation goes to ' + email + '.');
       if (booking.partial) {
-        if (thread.length) add(sheet, 'p', 'small warning', 'Your call is confirmed, but I couldn’t save the chat. Go back to chat to share it without booking again.');
-        else emailDaniel();
+        if (thread.length) add(sheet, 'p', 'small warning', 'Your call is confirmed, but I couldn’t save the chat. You can email Daniel anything he should know first.');
+        emailDaniel();
       }
       return;
     }
@@ -564,7 +613,11 @@
   if (!greeted && !location.hash && !document.querySelector('dialog[open]')) {
     hello.hidden = false;
     // The phone's opening page has no chat, so the clip only loads once he's on the screen.
-    const watch = () => new IntersectionObserver(seen => seen.at(-1).isIntersecting ? greet() : wave.pause()).observe(launch);
+    const watch = () => new IntersectionObserver(seen => {
+      if (seen.at(-1).isIntersecting) return greet();
+      clearTimeout(waveTimer);
+      wave.pause();
+    }).observe(launch);
     if (document.readyState === 'complete') watch();
     else window.addEventListener('load', watch, { once: true });
     reduced.addEventListener('change', greet);

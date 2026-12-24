@@ -166,7 +166,7 @@
   <button id="clip-launch" hidden class="clip-launch" type="button" aria-label="Ask Pan Pal" aria-haspopup="dialog">
     <img class="clip-art sitting" width="120" height="120" alt="" src="../../assets/img/pan-pal/sitting.webp">
     <img class="clip-art still" width="120" height="120" alt="" loading="lazy" src="../../assets/img/pan-pal/wave-still.webp">
-    <video class="waving" width="120" height="120" muted loop playsinline preload="none" aria-hidden="true">
+    <video class="waving" width="120" height="120" muted playsinline preload="none" aria-hidden="true">
       <source src="../../assets/img/pan-pal/wave.mov" type='video/quicktime; codecs="hvc1"'>
       <source src="../../assets/img/pan-pal/wave.webm" type="video/webm">
     </video>
@@ -177,7 +177,7 @@
     </button>
     <button type="button" class="prompt" aria-haspopup="dialog" aria-controls="clip">What part of your work could an agent handle?</button>
   </div>
-  <dialog class="clip-pane" id="clip" aria-labelledby="clip-title">
+  <dialog class="clip-pane" id="clip" autofocus aria-labelledby="clip-title">
     <div class="clip-head">
       <img class="clip-art" alt="" width="46" height="46" src="../../assets/img/pan-pal/face.svg">
       <div><h2 id="clip-title">Pan Pal</h2><p class="clip-sub">AI chat with Claude</p></div>
@@ -187,12 +187,17 @@
       </button>
     </div>
     <div class="clip-content" role="log" aria-label="Conversation with Pan Pal" aria-live="polite" tabindex="0">
-      <p class="line-msg reply">I’m Pan Pal, Daniel’s personal assistant. In Forge, I run all the other AI agents across his businesses. What would you like to automate?</p>
+      <p class="line-msg reply">I’m Pan Pal, Daniel’s personal assistant. In Forge, I run all the other AI agents across his businesses. I can do the same for your business! What would you like to automate?</p>
+      <div class="clip-starters" role="group" aria-label="Questions to start with">
+        <button type="button">What could an agent take off my plate?</button>
+        <button type="button">Does it work with my software?</button>
+        <button type="button">How much does something like this cost?</button>
+      </div>
     </div>
     <div class="book-actions"><button class="primary" id="clip-times">Book a call with Daniel</button></div>
     <form class="composer">
       <div class="writing">
-        <textarea id="clip-input" aria-label="Message Pan Pal" rows="1" maxlength="1200" placeholder="Message Pan Pal" autocomplete="off" enterkeyhint="send" autofocus></textarea>
+        <textarea id="clip-input" aria-label="Message Pan Pal" rows="1" maxlength="1200" placeholder="Message Pan Pal" autocomplete="off" enterkeyhint="send"></textarea>
         <button type="submit" aria-label="Send message" disabled>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
         </button>
