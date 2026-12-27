@@ -153,6 +153,13 @@ test('the private server serves every page, guards the API and limits requests',
       assert.doesNotMatch(html, /<span>Home<\/span>|class="opening"/);
       assert.ok(html.includes('id="' + path.slice(1, -5) + '"'));
     }
+    // Task #1949: open times on Contact, and one way there from the contact card on every page.
+    const card = html.match(/<div [^>]*id="contact-card"[\s\S]*?class="contact-profiles"/)?.[0];
+    assert.ok(card, 'Missing contact card on ' + path);
+    assert.deepEqual([...card.matchAll(/href="([^"]*#book)"/g)].map(m => new URL(m[1], base + path).href),
+      [base + '/contact.html#book'], 'Book a call on ' + path);
+    assert.equal(html.match(/ id="book"/g)?.length || 0, ['/', '/contact.html'].includes(path) ? 1 : 0, 'Booking box on ' + path);
+    assert.match(html, /<noscript><style>#book \{ display: none; \}<\/style><\/noscript>/);
     assert.equal(html.match(/<textarea id="clip-input"/g)?.length, 1);
     // Safari takes the first clip it can play and only the .mov keeps him cut out there, so the order matters.
     assert.deepEqual([...html.matchAll(/(?:<img class="clip-art|<source)[^>]*src="([^"]+)"/g)].map(m => new URL(m[1], origin + path).pathname),

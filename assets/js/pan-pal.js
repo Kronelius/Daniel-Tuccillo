@@ -4,7 +4,8 @@
 
   const launch = document.getElementById('clip-launch');
   const dialog = document.getElementById('clip');
-  if (!dialog?.showModal || typeof portfolioProjects === 'undefined') return;
+  const book = document.getElementById('book');
+  if (!dialog?.showModal || typeof portfolioProjects === 'undefined') return book?.remove();
   const root = new URL('../../', document.currentScript.src);
   // Pages hosts the same static files but cannot run the chat function.
   const onPages = root.href === 'https://kronelius.github.io/Daniel-Tuccillo/';
@@ -327,7 +328,7 @@
     }
   }, { passive: true });
   if (matchMedia('(hover: hover)').matches) {
-    for (const box of [content, input, sheet]) {
+    for (const box of [content, input, sheet, book].filter(Boolean)) {
       let timer;
       const hide = () => box.classList.remove('scroll-active');
       function reveal() {
@@ -379,6 +380,9 @@
   const hello = document.getElementById('clip-hello');
   const days = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/Los_Angeles', weekday: 'long', month: 'long', day: 'numeric'
+  });
+  const brief = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric'
   });
   const clock = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit'
@@ -435,7 +439,7 @@
     try { sessionStorage.setItem(memory, '[]'); } catch { /* In-memory only. */ }
   }
   function chat() {
-    ++generation;
+    inChat.leave();
     sheet.hidden = true;
     content.hidden = form.hidden = bookActions.hidden = false;
     viewport();
@@ -467,148 +471,215 @@
     b.onclick = action;
     return b;
   }
-  function page(title, back = true) {
-    sheet.hidden = false;
-    content.hidden = form.hidden = bookActions.hidden = true;
-    sheet.replaceChildren();
-    if (back) button(sheet, 'backchat', '← Back to chat', chat);
-    const h = add(sheet, 'h3', '', title);
-    h.tabIndex = -1;
-    h.focus({ preventScroll: true });
-    sheet.scrollTop = 0;
-  }
-  function note(text) { add(sheet, 'p', 'small', text); }
-  function emailDaniel() {
-    add(sheet, 'a', 'alt', 'Email Daniel').href = 'mailto:daniel@workwithdanielt.com';
-  }
-  function summary(slot) {
-    const value = add(sheet, 'div', 'summary', '');
-    add(value, 'strong', '', days.format(slot.start) + ' at ' + clock.format(slot.start) + ' PT');
-    add(value, 'span', 'small', '30 minutes · Google Meet');
-  }
-  function unavailable(empty) {
-    page(empty ? 'No open times right now.' : 'I can’t check the calendar right now.');
-    note('Nothing has been booked. You can reach Daniel by email.');
-    emailDaniel();
-  }
+  const lost = 'That time was just taken. Pick another opening.';
+  // One booking per page, whether it's made in the chat or in the box on Contact. Each shows what the other did.
   let booking;
-  let generation = 0;
-  async function listTimes(taken = false) {
-    if (booking) return receipt();
-    const id = ++generation;
-    page('Book a call with Daniel');
-    note('30 minutes · Google Meet · Pacific time');
-    if (taken) add(sheet, 'div', 'summary', 'That time was just taken. Pick another opening.');
-    const loading = add(sheet, 'p', 'small', 'Checking open times…');
-    try {
-      const { slots } = await post({ action: 'slots' }, AbortSignal.timeout(18000));
-      if (id !== generation || sheet.hidden) return;
-      if (!Array.isArray(slots)) return unavailable(false);
-      if (!slots.length) return unavailable(true);
-      loading.remove();
-      let last, group;
-      for (const slot of slots) {
-        const day = days.format(slot.start);
-        if (last !== day) {
-          last = day;
-          add(sheet, 'div', 'step', day);
-          group = add(sheet, 'div', 'slots', '');
-        }
-        button(group, 'time', clock.format(slot.start), () => contactForm(slot));
+  const bookers = [];
+  function booker(box, onPage) {
+    let generation = 0;
+    let step;
+    function page(title, back = true, quiet = false) {
+      if (!onPage) {
+        sheet.hidden = false;
+        content.hidden = form.hidden = bookActions.hidden = true;
       }
-    } catch {
-      if (id === generation && !sheet.hidden) unavailable(false);
+      step = '';
+      box.replaceChildren();
+      if (back && !onPage) button(box, 'backchat', '← Back to chat', chat);
+      const h = add(box, 'h3', '', title);
+      h.tabIndex = -1;
+      // Times that load by themselves never take the cursor from the visitor.
+      if (!quiet) h.focus({ preventScroll: true });
+      box.scrollTop = 0;
+      return h;
     }
-  }
-  function contactForm(slot) {
-    const id = ++generation;
-    const conversation = thread.map(({ question, answer }) => ({ question, answer }));
-    // Leave room for the name, email and calendar token inside the request limit.
-    const tooLong = conversation.length > 256 || new Blob([JSON.stringify(conversation)]).size > 254 * 1024;
-    page('Book a call with Daniel');
-    summary(slot);
-    if (tooLong) {
-      note('This conversation is too long to share in full. You can email Daniel instead.');
+    function note(text) { add(box, 'p', 'small', text); }
+    // The box on Contact stands right over the page's own Email Daniel.
+    function emailDaniel() {
+      if (!onPage) add(box, 'a', 'alt', 'Email Daniel').href = 'mailto:daniel@workwithdanielt.com';
+    }
+    function summary(slot) {
+      const value = add(box, 'div', 'summary', '');
+      add(value, 'strong', '', days.format(slot.start) + ' at ' + clock.format(slot.start) + ' PT');
+      add(value, 'span', 'small', '30 minutes · Google Meet');
+    }
+    function unavailable(empty, quiet) {
+      page(empty ? 'No open times right now.' : 'I can’t check the calendar right now.', true, quiet);
+      note('Nothing has been booked. You can reach Daniel by email.');
       emailDaniel();
     }
-    const handoff = { consent: true, conversation: tooLong ? [] : conversation };
-    const details = add(sheet, 'form', 'details', '');
-    for (const key of ['name', 'email']) {
-      const label = add(details, 'label', '', key === 'name' ? 'Your name' : 'Invite email');
-      const field = add(label, 'input', '', '');
-      field.name = field.autocomplete = key;
-      field.type = key === 'name' ? 'text' : 'email';
-      field.maxLength = key === 'name' ? 100 : 254;
-      field.required = true;
-      field.oninput = () => field.setCustomValidity('');
-      if (key === 'email') field.onfocus = () => requestAnimationFrame(revealContact);
-    }
-    const info = handoff.conversation.length ? 'name, email and this conversation' : 'name and email';
-    add(details, 'p', 'small warning', 'When you confirm, Daniel gets your ' + info + ' along with the appointment.');
-    const actions = add(details, 'div', 'slot-actions', '');
-    const submit = add(actions, 'button', 'primary', 'Confirm booking');
-    submit.type = 'submit';
-    button(actions, 'minor', 'Change time', () => listTimes());
-    details.onsubmit = async event => {
-      event.preventDefault();
-      if (submit.disabled || booking || id !== generation) return;
-      const name = details.elements.namedItem('name');
-      const email = details.elements.namedItem('email');
-      if (!name.value.trim() || /[<>]/.test(name.value)) {
-        name.setCustomValidity('Enter your name.');
-        return name.reportValidity();
-      }
-      if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email.value)) {
-        email.setCustomValidity('Enter your email address.');
-        return email.reportValidity();
-      }
-      const contact = { name: name.value.trim(), email: email.value, handoff };
-      booking = { slot, email: contact.email, status: 'checking' };
-      receipt();
+    async function listTimes(taken = false, quiet = false) {
+      if (booking) return receipt(quiet);
+      const id = ++generation;
+      page('Book a call with Daniel', true, quiet);
+      note(taken && onPage ? lost : '30 minutes · Google Meet · Pacific time');
+      if (taken && !onPage) add(box, 'div', 'summary', lost);
+      const loading = add(box, 'p', 'small', 'Checking open times…');
       try {
-        // Only this form can confirm. Never infer permission from a chat message.
-        const result = await post({
-          action: 'confirm', confirmed: true, token: slot.token, start: slot.start,
-          ...contact
-        }, AbortSignal.timeout(45000));
-        if (result.status === 'taken' || result.status === 'unavailable') {
-          booking = undefined;
-          if (id !== generation) return;
-          if (result.status === 'taken') return listTimes(true);
-          return unavailable(false);
+        const { slots } = await post({ action: 'slots' }, AbortSignal.timeout(18000));
+        if (id !== generation || box.hidden) return;
+        if (!Array.isArray(slots)) return unavailable(false, quiet);
+        if (!slots.length) return unavailable(true, quiet);
+        loading.remove();
+        step = 'times';
+        const listed = Date.now();
+        let last, group;
+        for (const slot of slots) {
+          const day = days.format(slot.start);
+          if (last !== day) {
+            last = day;
+            add(box, 'div', 'step', day);
+            group = add(box, 'div', 'slots', '');
+          }
+          button(group, 'time', clock.format(slot.start), () => contactForm({ ...slot, listed }));
         }
-        booking.partial = result.saved !== true;
-        booking.status = result.status === 'booked' ? 'booked' : 'unknown';
       } catch {
-        booking.status = 'unknown';
+        if (id === generation && !box.hidden) unavailable(false, quiet);
       }
-      if (id === generation) receipt();
-    };
-  }
-  function receipt() {
-    const { slot, status, email } = booking;
-    if (status === 'checking') {
-      page('Checking this time again…', false);
-      return summary(slot);
     }
-    if (status === 'booked') {
-      page('Your call is booked.');
-      summary(slot);
-      add(sheet, 'p', 'done', 'The Google Meet invitation goes to ' + email + '.');
-      if (booking.partial) {
-        if (thread.length) add(sheet, 'p', 'small warning', 'Your call is confirmed, but I couldn’t save the chat. You can email Daniel anything he should know first.');
+    function contactForm(slot) {
+      if (booking) return receipt();
+      const id = ++generation;
+      // The box on Contact says it sends a name and email, so a chat in this tab stays out of it.
+      const conversation = onPage ? [] : thread.map(({ question, answer }) => ({ question, answer }));
+      // Leave room for the name, email and calendar token inside the request limit.
+      const tooLong = conversation.length > 256 || new Blob([JSON.stringify(conversation)]).size > 254 * 1024;
+      const title = page(onPage ? brief.format(slot.start) + ' at ' + clock.format(slot.start) + ' PT' : 'Book a call with Daniel');
+      if (onPage) note('30 minutes · Google Meet');
+      else summary(slot);
+      if (tooLong) {
+        note('This conversation is too long to share in full. You can email Daniel instead.');
         emailDaniel();
       }
-      return;
+      const handoff = { consent: true, conversation: tooLong ? [] : conversation };
+      const details = add(box, 'form', 'details', '');
+      for (const key of ['name', 'email']) {
+        const label = add(details, 'label', '', key === 'name' ? 'Your name' : 'Invite email');
+        const field = add(label, 'input', '', '');
+        field.name = field.autocomplete = key;
+        field.type = key === 'name' ? 'text' : 'email';
+        field.maxLength = key === 'name' ? 100 : 254;
+        field.required = true;
+        field.oninput = () => field.setCustomValidity('');
+        if (key === 'email' && !onPage) field.onfocus = () => requestAnimationFrame(revealContact);
+      }
+      const info = handoff.conversation.length ? 'name, email and this conversation' : 'name and email';
+      add(details, 'p', 'small warning', 'When you confirm, Daniel gets your ' + info + ' along with the appointment.');
+      const actions = add(details, 'div', 'slot-actions', '');
+      const submit = add(actions, 'button', 'primary', 'Confirm booking');
+      submit.type = 'submit';
+      button(actions, 'minor', 'Change time', () => listTimes());
+      if (onPage && matchMedia('(hover: hover)').matches) {
+        // With a mouse the cursor goes straight in the first box. A phone's keyboard waits for a tap.
+        title.id = 'book-time';
+        const first = details.elements.namedItem('name');
+        first.setAttribute('aria-describedby', title.id);
+        first.focus({ preventScroll: true });
+      }
+      details.onsubmit = async event => {
+        event.preventDefault();
+        if (submit.disabled || booking || id !== generation) return;
+        const name = details.elements.namedItem('name');
+        const email = details.elements.namedItem('email');
+        if (!name.value.trim() || /[<>]/.test(name.value)) {
+          name.setCustomValidity('Enter your name.');
+          return name.reportValidity();
+        }
+        if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email.value)) {
+          email.setCustomValidity('Enter your email address.');
+          return email.reportValidity();
+        }
+        const contact = { name: name.value.trim(), email: email.value, handoff };
+        booking = { slot, email: contact.email, status: 'checking', chat: !onPage && thread.length > 0 };
+        receipt();
+        let status, saved;
+        try {
+          const token = onPage ? await offer(slot) : slot.token;
+          if (!token) status = 'taken';
+          else {
+            // Only this form can confirm. Never infer permission from a chat message.
+            const result = await post({
+              action: 'confirm', confirmed: true, token, start: slot.start,
+              ...contact
+            }, AbortSignal.timeout(45000));
+            ({ status, saved } = result);
+          }
+        } catch (error) {
+          status = error === unasked ? 'unavailable' : 'unknown';
+        }
+        if (status === 'taken' || status === 'unavailable') booking = undefined;
+        else {
+          booking.partial = saved !== true;
+          booking.status = status === 'booked' ? 'booked' : 'unknown';
+        }
+        for (const other of bookers) if (other !== me) other.update();
+        if (id !== generation) return;
+        if (status === 'taken') return listTimes(true);
+        if (status === 'unavailable') return unavailable(false);
+        receipt();
+      };
     }
-    page('I couldn’t verify your booking.');
-    note('Check your inbox before trying again. If there’s no invitation, contact Daniel to confirm the time.');
-    summary(slot);
-    emailDaniel();
+    function receipt(quiet) {
+      const { slot, status, email } = booking;
+      if (status === 'checking') {
+        page('Checking this time again…', false, quiet);
+        summary(slot);
+      } else if (status === 'booked') {
+        page('Your call is booked.', true, quiet);
+        summary(slot);
+        add(box, 'p', 'done', 'The Google Meet invitation goes to ' + email + '.');
+        if (booking.partial) {
+          if (booking.chat) add(box, 'p', 'small warning', 'Your call is confirmed, but I couldn’t save the chat. You can email Daniel anything he should know first.');
+          emailDaniel();
+        }
+      } else {
+        page('I couldn’t verify your booking.', true, quiet);
+        note('Check your inbox before trying again. If there’s no invitation, contact Daniel to confirm the time.');
+        summary(slot);
+        emailDaniel();
+      }
+      step = 'receipt';
+    }
+    const me = {
+      list: listTimes,
+      leave() { ++generation; step = ''; },
+      // The other place booked, or its try fell through.
+      update() { if (!box.hidden && (onPage && booking || step === 'receipt')) listTimes(false, true); },
+      stale: () => step === 'times'
+    };
+    bookers.push(me);
+    return me;
+  }
+  // Forge holds an offered time for 10 minutes. The box on Contact loads its times by itself, so renew one that's
+  // been up longer, or an open time would be called taken. Nothing has been sent yet if this fails.
+  const unasked = new Error('Calendar unavailable');
+  async function offer(slot) {
+    if (Date.now() - slot.listed < 8 * 60000) return slot.token;
+    try {
+      const { slots } = await post({ action: 'slots' }, AbortSignal.timeout(18000));
+      return slots.find(({ start }) => start === slot.start)?.token;
+    } catch { throw unasked; }
+  }
+  const inChat = booker(sheet, false);
+  if (book) {
+    const onContact = booker(book, true);
+    // The homepage asks for the times once Contact is close, not on every visit.
+    const near = new IntersectionObserver(seen => {
+      if (!seen.at(-1).isIntersecting) return;
+      near.disconnect();
+      onContact.list(false, true);
+    }, { rootMargin: '300px' });
+    near.observe(book);
+    // Back in a tab left open: don't leave old times up.
+    let away = 0;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) away = Date.now();
+      else if (away && Date.now() - away > 10 * 60000 && onContact.stale()) onContact.list(false, true);
+    });
   }
   launch.hidden = false;
   launch.onclick = hello.querySelector('.prompt').onclick = openClip;
-  times.onclick = () => listTimes();
+  times.onclick = () => inChat.list();
   hello.querySelector('.skip').onclick = () => { dismiss(); launch.focus({ preventScroll: true }); };
   if (!greeted && !location.hash && !document.querySelector('dialog[open]')) {
     hello.hidden = false;

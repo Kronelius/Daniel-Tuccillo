@@ -14,12 +14,12 @@ CLAUDE.md               Rules every session here starts with, Claude and GPT ali
 index.html              Phone splash, desktop portfolio, shared header, contact panel and footer
 work.html               Project galleries, process and services
 about.html              Introduction, background and current projects
-contact.html            Email and profile links
+contact.html            Booking a call, email and profile links
 assets/css/styles.css   Design tokens in :root at the top
 assets/js/main.js       Navigation, galleries, screenshot viewer and scroll animations
 assets/css/projects.css Project pages and the Pan Pal panel
 assets/js/projects.js   Shared source for the project pages and chat
-assets/js/pan-pal.js    Chat composer, message history and links
+assets/js/pan-pal.js    Chat composer, message history, links and booking a call, in the chat and on Contact
 scripts/pan-pal.mjs     Server-side Anthropic request and project context
 api/chat.mjs            Vercel handler for the production chat
 scripts/preview-chat.mjs Local preview server
@@ -116,6 +116,20 @@ The form never sends drafts, links or contact fields to the model. Chats over 25
 limit get an email alternative. No partial transcript is sent. The calendar can still book without it.
 Install the Forge receiver before releasing the new website. Older calendar-only forms still work.
 
+The box on Contact (`#book`, task #1949) books the same way, with the open times on the page. The Contact page and the
+homepage's Contact section both have it, and Book a call in the header's contact card goes to `contact.html#book`.
+It runs the chat's booking steps (`booker` in `assets/js/pan-pal.js`), so a change to those reaches both. What differs:
+
+- It sends a name and email only, never the chat, even when this tab has one.
+- It asks for times once the box is within 300 pixels of the screen, so a homepage visit that stops short of Contact
+  doesn't ask. Each ask counts toward the `/api/chat` limits below.
+- Forge holds an offered time for 10 minutes. A time that's been up for over 8 is asked for again before the booking
+  is sent, and times left in a hidden tab for over 10 minutes load again when the visitor returns.
+- The box keeps one height for every step: 304px on a computer, 408px at 700px and below, 484px below 360px. A longer
+  message scrolls inside it.
+- A booking made in the box shows in the chat too, and the other way round.
+- With JavaScript off the box is hidden and Email Daniel stays.
+
 The server bridge requires the Studio’s existing HTTPS Funnel origin in `FORGE_CLIP_ORIGIN`
 (no path or trailing slash) and a separate private `FORGE_CLIP_KEY` of at least 32 random characters
 matching the Studio keychain item. Keep both in server settings only. Without the connection the
@@ -210,10 +224,11 @@ from the export and verify the homepage, splash destinations, project pages and 
   bar holds the DT logo, Contact and a menu button. The full-screen menu links to Web apps,
   Mobile apps, How I work, What I do, About me and Contact me. While it is open, Pan Pal
   is hidden. The X or Escape closes the menu and preserves the position on the page.
-- **Contact** in the header opens an email card without scrolling the page.
+- **Contact** in the header opens a card with Book a call and email, without scrolling the page.
   Close it with Escape, the close button or a press outside. The bottom Contact section
   remains available at `#contact`. Keep the email address, subject, LinkedIn and GitHub
-  links in `#contact-card` and `#contact` in sync. There is no form to set up.
+  links in `#contact-card` and `#contact` in sync. Booking needs no setup of its own (see
+  [Pan Pal](#pan-pal)).
 
 ## Email signature
 
