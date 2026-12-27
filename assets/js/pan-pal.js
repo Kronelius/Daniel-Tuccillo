@@ -5,6 +5,8 @@
   const launch = document.getElementById('clip-launch');
   const dialog = document.getElementById('clip');
   const book = document.getElementById('book');
+  // Start a chat, on the Agents page.
+  const start = document.getElementById('pal-chat');
   if (!dialog?.showModal || typeof portfolioProjects === 'undefined') return book?.remove();
   const root = new URL('../../', document.currentScript.src);
   // Pages hosts the same static files but cannot run the chat function.
@@ -53,6 +55,7 @@
     return chatId;
   }
   let closing = false;
+  let opener;
   let raised = false;
   let gliding = false;
   let glideEnds = 0;
@@ -157,7 +160,7 @@
     closing = true;
     await animate(true);
     dialog.close();
-    launch.focus({ preventScroll: true });
+    (opener || launch).focus({ preventScroll: true });
     closing = false;
   }
 
@@ -448,7 +451,8 @@
   function settle() {
     (phone.matches ? dialog : input).focus({ preventScroll: true });
   }
-  function openClip() {
+  function openClip(event) {
+    opener = event.currentTarget === start ? start : launch;
     dismiss();
     context = screen();
     pinned = true;
@@ -679,6 +683,10 @@
   }
   launch.hidden = false;
   launch.onclick = hello.querySelector('.prompt').onclick = openClip;
+  if (start) {
+    start.hidden = false;
+    start.onclick = openClip;
+  }
   times.onclick = () => inChat.list();
   hello.querySelector('.skip').onclick = () => { dismiss(); launch.focus({ preventScroll: true }); };
   if (!greeted && !location.hash && !document.querySelector('dialog[open]')) {

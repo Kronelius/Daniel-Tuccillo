@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agents · Daniel Tuccillo</title>
+  <meta name="description" content="I build AI agents that take on the busywork, so I can stay on the decisions. You can talk to one right here." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Agents · Daniel Tuccillo" />
+  <meta property="og:description" content="I build AI agents that take on the busywork, so I can stay on the decisions. You can talk to one right here." />
+  <meta property="og:image" content="assets/img/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#060815" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/dt.png" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/img/dt.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/projects.css" />
+  <noscript><style>#book { display: none; }</style></noscript>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html#top" class="brand" aria-label="Daniel Tuccillo, home">
+        <svg class="dt" width="54" height="34" aria-hidden="true" viewBox="0 0 67 40"><path fill="currentColor" fill-rule="evenodd" d="M9 4h13c10 0 15 6 13 16S25 36 15 36H1zm8 8-4 16h4a9 9 0 0 0 9-8c1-5-1-8-6-8Z"/><path fill="#a3afff" d="M32 4h34l-2 8H54l-6 24h-9l6-24h-7c-1-3-3-6-6-8Z"/></svg>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <div class="work-item">
+          <a href="index.html#work">Work</a>
+          <button type="button" class="work-more" aria-label="More work" aria-expanded="false" aria-controls="work-menu">
+            <svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.2 6 8l4-3.8"/></svg>
+          </button>
+          <div class="work-menu" id="work-menu" inert>
+            <a href="games.html">Games</a>
+            <a href="agents.html" aria-current="page">Agents</a>
+            <a href="automations.html">Workflow Automations</a>
+          </div>
+        </div>
+        <a href="index.html#how">How I work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact" class="reach">Contact</a>
+        <button type="button" class="menu-trigger" aria-label="Open menu" aria-expanded="false" aria-controls="phone-menu" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+            <rect x="3" y="5" width="18" height="2" rx="1"/><rect x="3" y="11" width="18" height="2" rx="1"/><rect x="3" y="17" width="18" height="2" rx="1"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <nav class="phone-menu" id="phone-menu" aria-label="Explore" inert>
+    <div class="menu-links">
+      <a href="work.html#web-apps">Web apps</a>
+      <a href="work.html#mobile-apps">Mobile apps</a>
+      <a href="games.html">Games</a>
+      <a href="agents.html" aria-current="page">Agents</a>
+      <a href="automations.html">Automations</a>
+      <a href="work.html#how">How I work</a>
+      <a href="work.html#approach">What I do</a>
+      <a href="about.html">About me</a>
+      <a href="contact.html">Contact me</a>
+    </div>
+  </nav>
+
+  <div class="contact-guard" hidden></div>
+  <div class="contact-card" id="contact-card" role="dialog" aria-labelledby="contact-title" inert>
+    <div class="contact-body">
+      <div class="contact-bar">
+        <h2 id="contact-title">Get in touch</h2>
+        <button class="contact-close" type="button" aria-label="Close contact options">
+          <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <a class="btn btn-primary" href="contact.html#book">
+        <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path fill-rule="evenodd" d="M6 2h2.6v2h6.8V2H18v2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2ZM4.4 8.6v1.8h15.2V8.6ZM13 13.4v4.4h4.4v-4.4Z"/></svg>Book a call
+      </a>
+      <a class="contact-email" href="mailto:daniel@workwithdanielt.com"><span>daniel<wbr>@workwithdanielt.com</span></a>
+      <a class="btn btn-primary" href="mailto:daniel@workwithdanielt.com?subject=A%20project%20for%20you">
+        <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM2.7 7.1 12 14l9.3-6.9-.9-1.3L12 12 3.6 5.8Z"/></svg>Email Daniel
+      </a>
+      <div class="contact-profiles">
+        <a href="https://www.linkedin.com/in/danieltuccillo/" target="_blank" rel="noopener">
+          <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M4.5 2A2.5 2.5 0 1 0 4.5 7 2.5 2.5 0 1 0 4.5 2ZM2.3 9h4.4v13H2.3ZM9 9h4.2v1.8h.1c.6-1.2 2-2.2 4-2.2 4.4 0 4.9 2.7 4.9 6.3V22h-4.4v-6.4c0-1.8-.1-3.3-2.1-3.3-2.1 0-2.3 1.7-2.3 3.4V22H9Z"/></svg>LinkedIn
+        </a>
+        <a href="https://github.com/Kronelius" target="_blank" rel="noopener">
+          <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 .9a11.3 11.3 0 0 0-3.6 22c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.4.1-3 0 0 1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0c2.1-1.5 3.1-1.2 3.1-1.2.6 1.6.2 2.7.1 3 .8.8 1.2 1.9 1.2 3.1 0 4.3-2.7 5.3-5.2 5.6.4.4.8 1.1.8 2.2v2.9c0 .3.2.7.8.6A11.3 11.3 0 0 0 12 .9Z"/></svg>GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generated by scripts/create-projects.mjs from scripts/more-work.mjs and index.html. -->
+  <main class="journey more">
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Agents</h1>
+        <p>I build AI agents that take on the busywork, so I can stay on the decisions. You can talk to one right here.</p>
+      </div>
+      <section class="pal-card" aria-labelledby="pal-title">
+        <img src="assets/img/pan-pal/sitting.webp" width="480" height="480" alt="Pan Pal, a small panda in a blue cape.">
+        <div>
+          <h2 id="pal-title">Meet Pan Pal</h2>
+          <p>Ask him about my work, or what an agent could do for yours. He can book you a call with me too.</p>
+          <button type="button" class="btn" id="pal-chat" aria-haspopup="dialog" hidden>Start a chat</button>
+        </div>
+      </section>
+      <section class="team" aria-labelledby="team-title">
+        <h2 id="team-title">The team behind my work</h2>
+        <p>Each agent has its own job in Forge, the app I run my work in.</p>
+        <ul class="tmap">
+          <li><h3>Operations manager</h3><p>Sends each to-do where it belongs and checks finished work.</p></li>
+          <li><h3>Campaigns</h3><p>Plans campaigns and builds them as drafts.</p></li>
+          <li><h3>Socials</h3><p>Writes posts and makes their pictures and videos.</p></li>
+        </ul>
+        <div class="hub"><i class="h"></i><i class="v v1"></i><i class="v v2"></i><i class="v v3"></i><span>I approve</span></div>
+        <ul class="tmap">
+          <li><h3>Client projects</h3><p>Keeps an eye on each project for the morning digest.</p></li>
+          <li><h3>Personal assistant</h3><p>Checks in through the day and keeps my reminders.</p></li>
+          <li><h3>Web worker</h3><p>Looks things up, checks pages and fills in forms.</p></li>
+        </ul>
+          <figure class="shot">
+            <img src="assets/img/workflows/agents.webp" width="2844" height="1560" alt="Forge’s All agents page, with a card for each agent, its role and what it does." loading="lazy" decoding="async">
+            <figcaption>Every agent has a role and a line on what it does. The names here are samples.</figcaption>
+          </figure>
+      </section>
+    </div>
+  </main>
+
+  <button id="clip-launch" hidden class="clip-launch" type="button" aria-label="Ask Pan Pal" aria-haspopup="dialog">
+    <img class="clip-art sitting" width="120" height="120" alt="" src="assets/img/pan-pal/sitting.webp">
+    <img class="clip-art still" width="120" height="120" alt="" loading="lazy" src="assets/img/pan-pal/wave-still.webp">
+    <video class="waving" width="120" height="120" muted playsinline preload="none" aria-hidden="true">
+      <source src="assets/img/pan-pal/wave.mov" type='video/quicktime; codecs="hvc1"'>
+      <source src="assets/img/pan-pal/wave.webm" type="video/webm">
+    </video>
+  </button>
+  <div id="clip-hello" hidden>
+    <button type="button" class="skip" aria-label="Dismiss greeting">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14"/></svg>
+    </button>
+    <button type="button" class="prompt" aria-haspopup="dialog" aria-controls="clip">What part of your work could an agent handle?</button>
+  </div>
+  <dialog class="clip-pane" id="clip" autofocus aria-labelledby="clip-title">
+    <div class="clip-head">
+      <img class="clip-art" alt="" width="46" height="46" src="assets/img/pan-pal/face.svg">
+      <div><h2 id="clip-title">Pan Pal</h2><p class="clip-sub">AI chat with Claude</p></div>
+      <button type="button" aria-label="Close Pan Pal">
+        <svg class="clip-close" fill="none" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8"/></svg>
+        <svg class="clip-back" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
+      </button>
+    </div>
+    <div class="clip-content" role="log" aria-label="Conversation with Pan Pal" aria-live="polite" tabindex="0">
+      <p class="line-msg reply">I’m Pan Pal, Daniel’s personal assistant. In Forge, I run all the other AI agents across his businesses. I can do the same for your business! What would you like to automate?</p>
+      <div class="clip-starters" role="group" aria-label="Questions to start with">
+        <button type="button">What could an agent take off my plate?</button>
+        <button type="button">Does it work with my software?</button>
+        <button type="button">How much does something like this cost?</button>
+      </div>
+    </div>
+    <div class="book-actions"><button class="primary" id="clip-times">Book a call with Daniel</button></div>
+    <form class="composer">
+      <div class="writing">
+        <textarea id="clip-input" aria-label="Message Pan Pal" rows="1" maxlength="1200" placeholder="Message Pan Pal" autocomplete="off" enterkeyhint="send"></textarea>
+        <button type="submit" aria-label="Send message" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
+        </button>
+      </div>
+    </form>
+    <div class="sheet" hidden aria-live="polite"></div>
+  </dialog>
+
+  <footer class="footer">
+    <div class="wrap"><span>AI Business Process Consultant</span><span>&copy; <span id="year">2026</span> Daniel Tuccillo</span></div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/pan-pal.js"></script>
+</body>
+</html>

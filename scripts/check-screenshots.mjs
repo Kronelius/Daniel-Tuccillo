@@ -7,9 +7,10 @@ import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import projects from '../assets/js/projects.js'
+import { pages as morePages } from './more-work.mjs'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
-const pages = ['index.html', 'work.html', 'about.html', 'contact.html', ...projects.map(p => 'projects/' + p.slug + '/index.html')]
+const pages = ['index.html', 'work.html', 'about.html', 'contact.html', ...morePages.map(p => p.file), ...projects.map(p => 'projects/' + p.slug + '/index.html')]
 const temp = mkdtempSync(join(tmpdir(), 'portfolio-screens-'))
 const problems = []
 const decoded = new Map()

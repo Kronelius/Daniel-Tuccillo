@@ -6,6 +6,9 @@
     "/work.html",
     "/about.html",
     "/contact.html",
+    "/games.html",
+    "/agents.html",
+    "/automations.html",
     "/projects/forge/",
     "/projects/polishpoint/",
     "/projects/clean-corner/",
@@ -16,6 +19,17 @@
     "/projects/recifeast/"
   ],
   "panels": [
+    {
+      "name": "Menu under Work",
+      "page": "/games.html",
+      "sizes": [
+        "desktop"
+      ],
+      "open": [
+        ".work-more"
+      ],
+      "root": "#work-menu:not([inert])"
+    },
     {
       "name": "Full-screen phone menu",
       "page": "/work.html",
@@ -106,6 +120,18 @@
       ],
       "open": [
         "#clip-launch"
+      ],
+      "root": "#clip[open]"
+    },
+    {
+      "name": "Pan Pal chat from Start a chat",
+      "page": "/agents.html",
+      "sizes": [
+        "desktop",
+        "phone"
+      ],
+      "open": [
+        "#pal-chat"
       ],
       "root": "#clip[open]"
     },

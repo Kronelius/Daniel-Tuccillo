@@ -64,6 +64,28 @@
   window.addEventListener('resize', reposition);
   document.fonts.ready.then(reposition);
 
+  // The arrow beside Work opens Games, Agents and Workflow Automations. Work itself still goes to the apps.
+  const more = header.querySelector('.work-more');
+  const workMenu = document.getElementById('work-menu');
+  function showWork(open) {
+    more.setAttribute('aria-expanded', String(open));
+    workMenu.inert = !open;
+  }
+  more.addEventListener('click', () => showWork(workMenu.inert));
+  document.addEventListener('click', event => {
+    if (!workMenu.inert && !more.contains(event.target)) showWork(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!workMenu.inert && !more.parentElement.contains(event.target)) showWork(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || workMenu.inert) return;
+    showWork(false);
+    more.focus({ preventScroll: true });
+  });
+  // Closed before the browser keeps the page for Back.
+  window.addEventListener('pagehide', () => showWork(false));
+
   // On phones the bar stays usable above the menu. Leave the splash and desktop alone.
   const phone = matchMedia('(max-width: 700px), (orientation: landscape) and (max-height: 500px) and (max-width: 960px) and (any-pointer: coarse)');
   const toggle = header.querySelector('.menu-trigger');
@@ -459,7 +481,7 @@ function desktopViewer(dialog, shots, select) {
 
 // Project pages use ordinary sections so they also work without animation or JS.
 (function () {
-  const page = document.querySelector('.journey');
+  const page = document.querySelector('.journey[data-project]');
   if (!page) return;
   const popup = document.getElementById('feature-pop');
   const image = popup.querySelector('img');

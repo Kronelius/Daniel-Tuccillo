@@ -15,11 +15,15 @@ index.html              Phone splash, desktop portfolio, shared header, contact 
 work.html               Project galleries, process and services
 about.html              Introduction, background and current projects
 contact.html            Booking a call, email and profile links
+games.html              Bunker Busters, with a link to play it
+agents.html             Pan Pal with Start a chat, and the team of agents in Forge
+automations.html        Four workflows, each as four steps with its screens
 assets/css/styles.css   Design tokens in :root at the top
 assets/js/main.js       Navigation, galleries, screenshot viewer and scroll animations
 assets/css/projects.css Project pages and the Pan Pal panel
 assets/js/projects.js   Shared source for the project pages and chat
 assets/js/pan-pal.js    Chat composer, message history, links and booking a call, in the chat and on Contact
+scripts/more-work.mjs   Words and pictures for the Games, Agents and Workflow Automations pages
 scripts/pan-pal.mjs     Server-side Anthropic request and project context
 api/chat.mjs            Vercel handler for the production chat
 scripts/preview-chat.mjs Local preview server
@@ -28,6 +32,8 @@ assets/fonts/           Poppins Latin weights 400 to 700 and the SIL Open Font L
 assets/img/magnificence/ Forge sky artwork for desktop and phone
 assets/img/daniel-seattle.webp Homepage portrait, separate from the link preview
 assets/img/pan-pal/     Pan Pal sitting, his wave as a clip and held still, and his face for the chat
+assets/img/bunker-busters/ Bunker Busters' icon and three screenshots
+assets/img/workflows/   Screens for the Agents and Workflow Automations pages
 assets/img/forge/       Forge icon, three desktop and five phone screenshots
 assets/img/polishpoint/ PolishPoint icon, four desktop and three phone screenshots
 assets/img/gld/         GLD icon and six phone screenshots
@@ -53,6 +59,7 @@ signature and title sit over the lower left of the portrait.
 Selected work opens with Web Apps (Forge, PolishPoint, Clean Corner, Concordia Floors, LeadStart and
 DealMate Portal). Mobile Apps shows GLD and ReciFeast side by side on desktop. At 700 CSS pixels and
 below, each app’s gallery, description and backend details stay together before the next app begins.
+After the apps, three picture cards lead to Games, Agents and Workflow Automations.
 The rest of the page covers How I work, What I do, Now and About, and Contact.
 
 The homepage signature is drawn in two inline SVGs with a text heading for assistive
@@ -63,14 +70,18 @@ use it, since anything larger than 32 pixels would blur the small PNG. Render bo
 from `dt.svg` at their exact size and never upscale an existing one. Remove `rx="7"`
 from the touch icon because iOS rounds the corners itself.
 
+[Games](games.html), [Agents](agents.html) and [Workflow Automations](automations.html) are pages of their own
+(December 27, 2026). Three places lead to them: the arrow beside Work in the
+desktop header, the phone menu, and the picture cards after the apps on the homepage and My work.
+
 Each Explore link leads to a separate project page. Screenshots alternate sides on desktop.
 At 760 CSS pixels and below each image sits above its description. Reduced motion shows the
 content immediately. The text and images are available even with JavaScript disabled.
 
 ## Pan Pal
 
-Use the Forge preview for real conversations. The desktop homepage, the three splash destinations
-and each project page share the same chat. Enter sends a message and Shift+Enter inserts a line break.
+Use the Forge preview for real conversations. The desktop homepage, the three splash destinations,
+Games, Agents, Workflow Automations and each project page share the same chat. Enter sends a message and Shift+Enter inserts a line break.
 The chat remembers the project or feature in view when it opens. Closing and reopening it keeps
 the draft while the page is open. Successful messages follow links in this tab on the same
 origin. Completed exchanges stay in this tab and only the last four provide context for each
@@ -80,7 +91,9 @@ The wave is a short clip that loads after the page. While the greeting is up he 
 30 seconds before the next one.
 With Reduce Motion on, or when a phone saving power refuses the clip, he holds his paw up instead.
 The greeting stays through scrolling until the visitor opens chat or dismisses the desktop bubble.
-This choice lasts for the tab. Chat opens with an introduction, three questions to start with and a booking
+Start a chat on the Agents page opens it too, and closing it goes back to that button.
+He knows what the three pages say (`more` in `scripts/pan-pal.mjs`), but has no links to them. Update that text when
+the pages change. The greeting choice lasts for the tab. Chat opens with an introduction, three questions to start with and a booking
 shortcut. Pressing a question sends it, and all three go once the conversation starts.
 
 On phones the chat fills the screen, behind the clock and Safari's bar too. The keyboard waits until the
@@ -169,11 +182,11 @@ These limits apply per instance. They do not cap total account spending.
 After pushing to `main`, check the GitHub Pages build and deploy the same commit to
 the existing `workwithdanielt` project on Kronelius's Vercel account. Use a fresh export
 directory linked to that project. Put the tracked `index.html`, `work.html`, `about.html`,
-`contact.html`, `assets/` and `projects/`
+`contact.html`, `games.html`, `agents.html`, `automations.html`, `assets/` and `projects/`
 under `public/`. Include `api/chat.mjs`, `scripts/pan-pal.mjs`, `scripts/forge-bridge.mjs` and `assets/js/projects.js`
 at their original paths outside `public/` for the function. Keep drafts, credentials
 and local preview scripts out of the export. Run `cx kronelius vercel deploy --prod`
-from the export and verify the homepage, splash destinations, project pages and chat on both hosts.
+from the export and verify the homepage, splash destinations, Games, Agents, Workflow Automations, project pages and chat on both hosts.
 
 ## Editing
 
@@ -186,6 +199,10 @@ from the export and verify the homepage, splash destinations, project pages and 
   stack and chat. Forge’s phone notes are grouped with its Sessions screenshot. After editing
   this list or the shared header, footer or Pan Pal markup in the homepage, run
   `npm run projects` and commit the updated pages. GitHub Pages serves the files directly.
+
+- **Games, Agents and Workflow Automations** come from [scripts/more-work.mjs](scripts/more-work.mjs), with the header,
+  footer and Pan Pal from the homepage. Run `npm run projects` after editing either. The Work menu, phone menu and
+  picture cards are in [index.html](index.html). A new page also goes in the export list under [Publishing](#publishing).
 
 - **Backend details** sit below each project’s screenshots in Selected work. In the project’s
   `.backend` block, give each tool its own `span` in `.backend-tools`. A second paragraph is optional.
@@ -222,8 +239,10 @@ from the export and verify the homepage, splash destinations, project pages and 
 - **Phone navigation** uses the same screen sizes as the splash. The splash has no header.
   On the destination pages, project pages and direct links to homepage sections, the floating
   bar holds the DT logo, Contact and a menu button. The full-screen menu links to Web apps,
-  Mobile apps, How I work, What I do, About me and Contact me. While it is open, Pan Pal
+  Mobile apps, Games, Agents, Automations, How I work, What I do, About me and Contact me. While it is open, Pan Pal
   is hidden. The X or Escape closes the menu and preserves the position on the page.
+- **The Work menu** opens from the arrow beside Work in the desktop header. Work itself still goes to the apps. The
+  arrow again, Escape or a press outside closes it, and the page you're on is tinted. Phones don't show it.
 - **Contact** in the header opens a card with Book a call and email, without scrolling the page.
   Close it with Escape, the close button or a press outside. The bottom Contact section
   remains available at `#contact`. Keep the email address, subject, LinkedIn and GitHub
@@ -268,9 +287,10 @@ python3 -m http.server 8766   # then open http://localhost:8766
 against the page. Follow the [capture guide](assets/img/README.md#app-styling) to preserve each app’s
 own borders, dividers and colors.
 
-It also checks that each project feature’s text and each homepage caption match their own screenshot.
+It also checks that each project feature’s text, each homepage caption, and each feature and caption on Games, Agents
+and Workflow Automations match their own screenshot.
 Every figure and name must appear on it, and at least 3 in 10 of the text’s words. List a fact from
-elsewhere in the feature’s `offScreen`, or a caption’s `data-off-screen`, with its source. Project pages
+elsewhere in the feature’s (or screen’s) `offScreen`, or a caption’s `data-off-screen`, with its source. Project pages
 must show every feature in its own section. After adding or changing a screenshot, run `npm run screens`.
 It uses the Mac’s text reader to save the words in `scripts/screen-text.json`. [CLAUDE.md](CLAUDE.md) has the reasons.
 

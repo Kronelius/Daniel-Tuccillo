@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { test } from 'node:test';
 import projects from '../assets/js/projects.js';
+import { pages as morePages } from './more-work.mjs';
 import { previewServer } from './preview-chat.mjs';
 import { reply, validChat } from './pan-pal.mjs';
 import { createHandler } from '../api/chat.mjs';
@@ -98,6 +99,7 @@ test('follow-ups use the visible project, with fixed roles and safe links', asyn
     const body = JSON.parse(options.body);
     assert.ok(body.system.endsWith(data.context));
     assert.ok(body.system.startsWith('You are Pan Pal, '));
+    for (const { title } of morePages) assert.ok(body.system.includes('\n' + title + ': '), 'Pan Pal doesn’t know ' + title);
     assert.deepEqual(body.messages.map(m => m.role), ['user', 'assistant', 'user']);
     assert.equal(body.messages.at(-1).content, data.question);
     return model(expected)();
@@ -127,14 +129,15 @@ test('the private server serves every page, guards the API and limits requests',
     body: JSON.stringify(body)
   });
   const destinations = ['/work.html', '/about.html', '/contact.html'];
-  const phoneLinks = ['work.html#web-apps', 'work.html#mobile-apps', 'work.html#how',
+  const more = ['/games.html', '/agents.html', '/automations.html'];
+  const phoneLinks = ['work.html#web-apps', 'work.html#mobile-apps', ...more.map(p => p.slice(1)), 'work.html#how',
     'work.html#approach', 'about.html', 'contact.html'];
   const work = await (await fetch(origin + '/work.html')).text();
   for (const link of phoneLinks) {
     const id = link.split('#')[1];
     if (id) assert.ok(work.includes(`id="${id}"`), 'Missing phone menu target ' + link);
   }
-  for (const path of ['/', ...destinations, ...projects.map(p => '/projects/' + p.slug + '/')]) {
+  for (const path of ['/', ...destinations, ...more, ...projects.map(p => '/projects/' + p.slug + '/')]) {
     const html = await (await fetch(origin + path)).text();
     assert.match(html, /class="menu-trigger"[^>]*aria-controls="phone-menu"/);
     const menu = html.match(/<nav [^>]*id="phone-menu"[^>]* inert>[\s\S]*?<\/nav>/)?.[0];
@@ -143,6 +146,17 @@ test('the private server serves every page, guards the API and limits requests',
     const base = origin + '/Daniel-Tuccillo';
     assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map(m => new URL(m[1], base + path).href),
       phoneLinks.map(link => base + '/' + link), 'Phone menu on ' + path);
+    // The menu under Work, the same on every page, marking the page it's on.
+    const under = html.match(/<div class="work-menu" id="work-menu" inert>[\s\S]*?<\/div>/)?.[0];
+    assert.ok(under, 'Missing Work menu on ' + path);
+    assert.deepEqual([...under.matchAll(/href="([^"]+)"/g)].map(m => new URL(m[1], base + path).href),
+      more.map(link => base + link), 'Work menu on ' + path);
+    assert.deepEqual([...under.matchAll(/href="([^"]+)" aria-current="page"/g)].map(m => '/' + m[1]),
+      more.filter(link => link === path), 'Current page on ' + path);
+    const doors = html.match(/<nav class="doors"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    assert.deepEqual([...doors.matchAll(/href="([^"]+)"/g)].map(m => '/' + m[1]),
+      ['/', '/work.html'].includes(path) ? more : [], 'Picture cards on ' + path);
+    assert.equal(html.match(/ id="pal-chat"[^>]* hidden>/g)?.length || 0, path === '/agents.html' ? 1 : 0, 'Start a chat on ' + path);
     if (path === '/') {
       const opening = html.match(/<section class="opening"[\s\S]*?<\/section>/)[0];
       assert.deepEqual([...opening.matchAll(/<a class="pill" href="([^"]+)"/g)].map(m => '/' + m[1]), destinations);

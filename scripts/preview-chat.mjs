@@ -6,6 +6,7 @@ import { extname } from 'node:path';
 import { reply, validChat } from './pan-pal.mjs';
 import { validBooking, maxHandoffBytes, tooLarge } from './forge-bridge.mjs';
 import projects from '../assets/js/projects.js';
+import { pages as morePages } from './more-work.mjs';
 
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
@@ -13,6 +14,7 @@ const types = {
   '.svg': 'image/svg+xml', '.mov': 'video/quicktime', '.webm': 'video/webm'
 };
 const pages = new Set(['/index.html', '/work.html', '/about.html', '/contact.html',
+  ...morePages.map(p => '/' + p.file),
   ...projects.map(p => '/projects/' + p.slug + '/index.html')]);
 const root = new URL('../', import.meta.url);
 

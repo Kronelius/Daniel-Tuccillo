@@ -84,6 +84,18 @@ Check the edges of each screenshot where the desktop arrows appear. The arrows d
 dark backgrounds. On the `.screens` element, use `data-ink="dark"` for two light edges or
 `data-ink="split"` for a dark sidebar and a light right edge.
 
+## Games, Agents and Workflow Automations
+
+The [Bunker Busters screens](bunker-busters/) come from the live game at bunker-busters.vercel.app in a 1400 × 788
+window at 1.5 times (2100 × 1182), on December 27, 2026: the title screen, a High ground match about 25 seconds in,
+and the AI Skirmish map picker with no map pointed at. Wait for the counter in the corner to reach 60 fps.
+[icon.svg](bunker-busters/icon.svg) is the game's own favicon.
+
+The [workflow screens](workflows/) are Forge's built screens with made-up clients, the clock at December 17, 2026 and
+double resolution. The two call screens are cropped to the board (1392 × 1312). Keep the report's questions panel out
+of the picture, and any real client's name out of every one. [demo.webp](workflows/demo.webp) is the PolishPoint demo in
+a made-up brand, Harbor & Pine, from a 1200 × 760 window at double resolution.
+
 ## App styling
 
 Keep the borders, dividers, shadows and text at their natural weight. Use the app's own styles

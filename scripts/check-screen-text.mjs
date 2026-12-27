@@ -13,7 +13,7 @@
 //   - shares less than MIN_SHARED of its wording with it.
 // A fact that isn't on the screenshot (one Daniel gave, or one worked out from it) is listed beside the text
 // with where it comes from: `offScreen: { words: [...], from: '...' }` on a feature in assets/js/projects.js,
-// or `data-off-screen="..." data-off-screen-from="..."` on a homepage caption. Daniel's own phone notes are
+// or a shot in scripts/more-work.mjs, or `data-off-screen="..." data-off-screen-from="..."` on a homepage caption. Daniel's own phone notes are
 // his words and aren't checked.
 // It also fails when a project page stops showing each feature as its own section with its own screenshot.
 //
@@ -27,6 +27,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import projects from '../assets/js/projects.js'
+import { pages as morePages } from './more-work.mjs'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const store = join(root, 'scripts', 'screen-text.json')
@@ -59,6 +60,20 @@ function sitePairs () {
         text: feature.text,
         own: project.title,
         offScreen: feature.offScreen
+      })
+    }
+  }
+  // Games, Agents and Workflow Automations: each feature and each caption.
+  for (const page of morePages) {
+    const shots = [...page.features ?? [], page.team?.shot, ...(page.flows ?? []).flatMap(f => f.shots)].filter(Boolean)
+    for (const shot of shots) {
+      pairs.push({
+        where: `${page.title} · ${shot.tag ?? shot.caption} (scripts/more-work.mjs)`,
+        image: 'assets/img/' + shot.image,
+        heading: shot.heading,
+        text: shot.text ?? shot.caption,
+        own: page.title,
+        offScreen: shot.offScreen
       })
     }
   }
@@ -243,6 +258,10 @@ function checkLayout () {
     for (const issue of layoutProblems(html(file), project.features.length)) {
       problems.push(`${file}: ${issue}. Each feature is its own section with its screenshot, one after another down the page (Daniel's pick, December 18, 2026).`)
     }
+  }
+  for (const { file, features } of morePages) {
+    if (!features) continue
+    for (const issue of layoutProblems(html(file), features.length)) problems.push(`${file}: ${issue}. Each feature is its own section with its screenshot.`)
   }
 }
 

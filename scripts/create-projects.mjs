@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import projects from '../assets/js/projects.js';
+import { pages as morePages } from './more-work.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const home = readFileSync(join(root, 'index.html'), 'utf8');
@@ -17,11 +18,19 @@ function fragment(start, end) {
   return home.slice(a, b).trimEnd();
 }
 
-function shared(start, end) {
+function shared(start, end, up = prefix) {
   return fragment(start, end)
-    .replaceAll('"assets/', '"' + prefix + 'assets/')
-    .replace(/href="(?=[\w-]+\.html\b)/g, 'href="' + prefix)
-    .replaceAll('href="#', 'href="' + prefix + 'index.html#');
+    .replaceAll('"assets/', '"' + up + 'assets/')
+    .replace(/href="(?=[\w-]+\.html\b)/g, 'href="' + up)
+    .replaceAll('href="#', 'href="' + up + 'index.html#');
+}
+
+// Each page's own title and description, for search and link previews.
+function named(head, title, intro) {
+  return head
+    .replace(/<title>.*<\/title>/, `<title>${title} · Daniel Tuccillo</title>`)
+    .replace(/((?:name="description"|property="og:description") content=")[^"]*/g, (_, tag) => tag + intro)
+    .replace(/(property="og:title" content=")[^"]*/, (_, tag) => tag + title + ' · Daniel Tuccillo');
 }
 
 const header = shared('<!DOCTYPE html>', '  <main>');
@@ -55,10 +64,7 @@ ${notes.map(([name, detail]) => `                <div>
 function render(project, next) {
   const title = text(project.title);
   const intro = text(project.intro);
-  const pageHead = header
-    .replace(/<title>.*<\/title>/, `<title>${title} · Daniel Tuccillo</title>`)
-    .replace(/((?:name="description"|property="og:description") content=")[^"]*/, (_, tag) => tag + intro)
-    .replace(/(property="og:title" content=")[^"]*/, (_, tag) => tag + title + ' · Daniel Tuccillo');
+  const pageHead = named(header, title, intro);
   const back = `<a class="back-link" href="../../index.html#${project.slug}">← Selected work</a>`;
   const mark = project.mark ? `<img class="mark" width="52" height="52" alt="" src="../../assets/img/${project.mark}">` : '';
   return `${pageHead}
@@ -152,4 +158,92 @@ ${end}`);
 destination('work.html', 'My work', work);
 destination('about.html', 'About me', hero + '\n' + about);
 destination('contact.html', 'Contact me', contact);
-console.log(`${projects.length} project pages and 3 splash destinations ${check ? 'checked' : 'written'}.`);
+
+// Games, Agents and Workflow Automations: pages of their own, from the Work menu, the phone menu and the
+// picture cards after the apps. Like the project pages they lead back into the full homepage.
+const picture = ({ image, width, height, alt }, attrs = '') =>
+  `<img ${attrs}src="assets/img/${image}" width="${width}" height="${height}" alt="${text(alt)}" loading="lazy" decoding="async">`;
+const figure = shot => `          <figure class="shot">
+            ${picture(shot)}
+            <figcaption>${text(shot.caption)}</figcaption>
+          </figure>`;
+
+function gameParts({ game, features }) {
+  return `      <div class="game-head">
+        <img class="mark" src="assets/img/${game.icon}" width="58" height="58" alt="">
+        <h2>${text(game.title)}</h2>
+        <a class="btn" href="${game.link}" target="_blank" rel="noopener">Play it in your browser</a>
+      </div>
+      <div class="feature-feed">
+${features.map((f, i) => `        <section class="feature-layout" aria-labelledby="heading-${i + 1}">
+          <div class="feature-copy">
+            <div class="feature-kind kicker">${String(i + 1).padStart(2, '0')} · ${text(f.tag)}</div>
+            <h2 id="heading-${i + 1}">${text(f.heading)}</h2>
+            <p>${text(f.text)}</p>
+          </div>
+          <figure class="stage">
+            ${picture(f, 'class="tour-img" ')}
+          </figure>
+        </section>`).join('\n')}
+      </div>`;
+}
+
+function agentParts({ chat, team }) {
+  const roles = list => `        <ul class="tmap">
+${list.map(([name, job]) => `          <li><h3>${text(name)}</h3><p>${text(job)}</p></li>`).join('\n')}
+        </ul>`;
+  return `      <section class="pal-card" aria-labelledby="pal-title">
+        <img src="assets/img/pan-pal/sitting.webp" width="480" height="480" alt="${text(chat.alt)}">
+        <div>
+          <h2 id="pal-title">${text(chat.heading)}</h2>
+          <p>${text(chat.text)}</p>
+          <button type="button" class="btn" id="pal-chat" aria-haspopup="dialog" hidden>Start a chat</button>
+        </div>
+      </section>
+      <section class="team" aria-labelledby="team-title">
+        <h2 id="team-title">${text(team.heading)}</h2>
+        <p>${text(team.text)}</p>
+${roles(team.roles.slice(0, 3))}
+        <div class="hub"><i class="h"></i><i class="v v1"></i><i class="v v2"></i><i class="v v3"></i><span>${text(team.center)}</span></div>
+${roles(team.roles.slice(3))}
+${figure(team.shot)}
+      </section>`;
+}
+
+function flowParts({ flows }) {
+  return flows.map((flow, i) => `      <section class="flow-sec" aria-labelledby="flow-${i + 1}">
+        <h2 id="flow-${i + 1}">${text(flow.heading)}</h2>
+        <p>${text(flow.text)}</p>
+        <ol class="fmap">
+${flow.steps.map(([name, line], n) => `          <li><div class="n" aria-hidden="true">${n + 1}</div><h3>${text(name)}</h3><p>${text(line)}</p></li>`).join('\n')}
+        </ol>
+        <div class="shots${flow.shots.length > 1 ? ' pair' : ''}">
+${flow.shots.map(figure).join('\n')}
+        </div>
+      </section>`).join('\n');
+}
+
+for (const page of morePages) {
+  const head = named(shared('<!DOCTYPE html>', '  <main>', ''), text(page.title), text(page.intro))
+    .replaceAll(`href="${page.file}"`, `href="${page.file}" aria-current="page"`);
+  output(page.file, `${head}
+
+  <!-- Generated by scripts/create-projects.mjs from scripts/more-work.mjs and index.html. -->
+  <main class="journey more">
+    <div class="wrap">
+      <div class="page-head">
+        <h1>${text(page.title)}</h1>
+        <p>${text(page.intro)}</p>
+      </div>
+${page.game ? gameParts(page) : page.team ? agentParts(page) : flowParts(page)}
+    </div>
+  </main>
+
+${shared('  <button id="clip-launch"', '  <dialog id="forge-viewer"', '')}
+
+${shared('  <script src="assets/js/main.js"', '</body>', '')}
+</body>
+</html>
+`);
+}
+console.log(`${projects.length} project pages, 3 splash destinations and ${morePages.length} more pages ${check ? 'checked' : 'written'}.`);

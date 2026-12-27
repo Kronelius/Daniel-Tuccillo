@@ -1032,3 +1032,92 @@ body:has(#contact-card:not([inert])) #clip-hello { display: none; }
   html:has(#clip[open]) body > :not(#clip) { visibility: hidden; }
   #clip::backdrop { background: linear-gradient(transparent 50%, #0b1024 50%) #141c3b; }
 }
+
+/* Games, Agents and Workflow Automations. .journey keeps the top of each page clear of Pan Pal. */
+.page-head { padding: 14px 0 clamp(26px, 3vw, 44px); max-width: 760px; }
+@media (min-width: 1370px) {
+  .page-head { padding-top: clamp(48px, 6vw, 84px); }
+}
+.page-head h1 {
+  font-size: clamp(38px, 4.8vw, 66px); line-height: 1.14; letter-spacing: -.05em; font-weight: 600;
+  color: var(--fg); text-wrap: balance;
+}
+.page-head p { margin-top: 14px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: #cbd2f2; text-wrap: pretty; }
+.game-head { display: flex; align-items: center; gap: 16px 22px; flex-wrap: wrap; padding-bottom: 28px; }
+.game-head img { width: 58px; height: 58px; }
+.game-head h2 { font-size: clamp(28px, 3vw, 42px); flex: 1 1 auto; }
+.pal-card {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(18px, 3.4vw, 48px);
+  border-radius: 26px; padding: clamp(20px, 2.6vw, 36px) clamp(20px, 3.4vw, 48px);
+  background: linear-gradient(120deg, #2b36b8, #1a2264 62%, #151c4c);
+}
+.pal-card img { width: clamp(116px, 16vw, 214px); height: auto; }
+.pal-card h2 { font-size: clamp(27px, 3vw, 42px); }
+.pal-card p { color: #dbe1fb; margin: 10px 0 20px; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.55; max-width: 44ch; }
+.journey .pal-card .btn { background: var(--brand); color: white; font-size: 16px; }
+.journey .pal-card .btn:hover { background: #424cff; }
+.journey .pal-card .btn[hidden] { display: none; }
+.team { margin-top: var(--space); padding-bottom: var(--space); }
+.team > h2, .flow-sec > h2 { font-size: clamp(28px, 3.2vw, 46px); text-wrap: balance; }
+.team > p, .flow-sec > p {
+  margin-top: 12px; max-width: 62ch; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; color: #ced5f3; text-wrap: pretty;
+}
+.tmap, .hub { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(12px, 1.8vw, 24px); }
+.team > p + .tmap { margin-top: 34px; }
+.tmap li, .fmap li { position: relative; border-radius: 18px; background: var(--card-2); border: 1px solid var(--border); }
+.tmap li { padding: 20px 22px; }
+.tmap h3 { font-size: 19px; line-height: 1.35; letter-spacing: -.025em; }
+.tmap li p { margin-top: 6px; font-size: 16px; line-height: 1.5; }
+/* The lines from each role to I approve, between the two rows of the team. */
+.hub { height: 132px; position: relative; align-items: center; }
+.hub span {
+  grid-column: 2; justify-self: center; z-index: 1; background: var(--brand); color: #fff; font-weight: 600;
+  font-size: 19px; line-height: 1.3; border-radius: 99px; padding: 15px 34px;
+}
+.hub i { position: absolute; background: #5c6ae0; }
+.hub .v { width: 2px; top: 0; bottom: 0; }
+.hub .v1 { left: calc(100% / 6 - 6px); }
+.hub .v2 { left: calc(50% - 1px); }
+.hub .v3 { right: calc(100% / 6 - 6px); }
+.hub .h { height: 2px; left: calc(100% / 6 - 6px); right: calc(100% / 6 - 6px); top: 65px; }
+.shot { margin: clamp(26px, 3vw, 42px) 0 0; }
+.shot img {
+  display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px #98a7ff, 0 0 28px #394eff6b;
+}
+.shot figcaption { margin-top: 14px; font-size: 16px; line-height: 1.5; color: #cad4f3; text-wrap: pretty; }
+.flow-sec { padding: clamp(40px, 5vw, 76px) 0; border-top: 1px solid var(--border); }
+.flow-sec:last-child { padding-bottom: calc(clamp(40px, 5vw, 76px) + var(--space)); }
+.fmap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px; margin-top: 30px; }
+.fmap li { padding: 18px 20px 20px; }
+.fmap li + li::before {
+  content: '→'; position: absolute; left: -28px; top: 50%; translate: 0 -50%; color: var(--accent);
+  font-size: 22px; line-height: 1;
+}
+.fmap .n { color: var(--accent); font-weight: 600; font-size: 16px; line-height: 1.4; }
+.fmap h3 { font-size: 19px; line-height: 1.3; letter-spacing: -.025em; margin-top: 4px; }
+.fmap li p { font-size: 15px; line-height: 1.5; margin-top: 6px; }
+.shots.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 2.6vw, 36px); }
+@media (max-width: 1000px) {
+  .fmap { grid-template-columns: 1fr 1fr; }
+  .fmap li:nth-child(3)::before { display: none; }
+}
+@media (max-width: 700px) {
+  .page-head { padding-top: 0; }
+  .pal-card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .pal-card img { width: 150px; }
+  .team { padding-bottom: 40px; }
+  .tmap { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tmap li { padding: 16px; }
+  .tmap li:last-child { grid-column: 1 / -1; }
+  .tmap h3 { font-size: 17px; }
+  .tmap li p { font-size: 15px; }
+  .hub { height: auto; grid-template-columns: 1fr; padding: 18px 0; }
+  .hub span { grid-column: 1; }
+  .hub i { display: none; }
+  .fmap { grid-template-columns: 1fr; gap: 30px; }
+  .fmap li + li::before, .fmap li:nth-child(3)::before {
+    display: block; content: '↓'; left: 50%; top: -27px; translate: -50% 0;
+  }
+  .shots.pair { grid-template-columns: 1fr; }
+  .flow-sec:last-child { padding-bottom: 80px; }
+}
