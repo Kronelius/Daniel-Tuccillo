@@ -1,6 +1,7 @@
 // Offline tests. Never read the keychain or call a live model.
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import projects from '../assets/js/projects.js';
 import { pages as morePages } from './more-work.mjs';
@@ -12,6 +13,15 @@ const message = { context: 'home', question: 'What about follow-ups?', history: 
 const chat = '5b1f0c9e-6a43-4d0e-9d1b-2f7c8a3e4d56';
 const site = 'https://workwithdanielt.com';
 const pages = 'https://kronelius.github.io';
+const formerName = /super[\W_]*clip|clippy/i;
+
+test('Pan Pal is named consistently in the chat, project data and captured screen text', async () => {
+  for (const file of ['../assets/js/pan-pal.js', '../assets/js/projects.js', 'pan-pal.mjs', 'more-work.mjs', 'screen-text.json']) {
+    const source = await readFile(new URL(file, import.meta.url), 'utf8');
+    assert.doesNotMatch(source, formerName, 'Old name in ' + file);
+  }
+});
+
 function chatRequest({ host = site, origin = host, method = 'POST', body = message, type = 'application/json' } = {}) {
   return new Request(host + '/api/chat', {
     method, headers: { origin, 'content-type': type },
@@ -179,8 +189,8 @@ test('the private server serves every page, guards the API and limits requests',
     assert.deepEqual([...html.matchAll(/(?:<img class="clip-art|<source)[^>]*src="([^"]+)"/g)].map(m => new URL(m[1], origin + path).pathname),
       ['sitting.webp', 'wave-still.webp', 'wave.mov', 'wave.webm', 'face.svg'].map(name => '/assets/img/pan-pal/' + name), 'Pan Pal on ' + path);
     assert.match(html, /<video class="waving"[^>]* muted playsinline preload="none"/);
-    // Pan Pal took over from Super Clip (idea #1831). His old name stays out of every page.
-    assert.doesNotMatch(html, /super.?clip|clippy/i, 'Old name on ' + path);
+    // Use Pan Pal throughout the page, including image descriptions and accessible labels.
+    assert.doesNotMatch(html, formerName, 'Old name on ' + path);
     assert.match(html, /class="line-msg reply">I’m Pan Pal, Daniel’s personal assistant/);
     assert.match(html, /I can do the same for your business! What would you like to automate\?/);
     assert.equal(html.match(/<div class="clip-starters"[\s\S]*?<\/div>/)?.[0].match(/<button type="button">/g)?.length, 3);
