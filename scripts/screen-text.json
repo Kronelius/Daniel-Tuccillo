@@ -95,6 +95,49 @@
       "Simulator"
     ]
   },
+  "dead-tread/canyon.webp": {
+    "sha256": "1bb91b215cf845d792e39325dd971acca1dfd1cdc562b059f83f579e797abf6d",
+    "lines": [
+      "Armor",
+      "Tank",
+      "Cannon",
+      "Left track",
+      "Right track",
+      "F",
+      "Top down",
+      "First person",
+      "Clear the outpost",
+      "620"
+    ]
+  },
+  "dead-tread/night.webp": {
+    "sha256": "1992df993a5d3930f21b50dd270bebf42b9e54dfec7a3ab277547260809577fd",
+    "lines": [
+      "Armor",
+      "Tank",
+      "Cannon",
+      "Left track",
+      "Right track",
+      "WASD",
+      "• Drive",
+      "Top down",
+      "First person",
+      "Headlights",
+      "410",
+      "WAS D"
+    ]
+  },
+  "dead-tread/title.webp": {
+    "sha256": "ceb48718afe1bb04f0787f69f443507f70832fa92a6ae242cc264bbbf86c2f67",
+    "lines": [
+      "+DEAD TREAD",
+      "MISSIONS",
+      "SANDBOX",
+      "CO-OP",
+      "VERSUS",
+      "+ DEAD TREAD"
+    ]
+  },
   "dealmate/compare-desktop.webp": {
     "sha256": "3adac38d3bf9cd22dc4591fc5908cdf1885e14776bd52ca466197a6682b525f7",
     "lines": [

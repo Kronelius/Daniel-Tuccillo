@@ -1,5 +1,6 @@
 // Server side only. Ground answers and links in the same catalog that builds the site.
 import projects from '../assets/js/projects.js';
+import { pages } from './more-work.mjs';
 
 const links = projects.flatMap(p => p.features.map((_, i) => p.slug + ':' + i));
 const catalog = projects.map(p => [
@@ -8,9 +9,12 @@ const catalog = projects.map(p => [
   ...p.features.map((f, i) => p.slug + ':' + i + ' | ' + f.tag + ' | ' + f.text)
 ].join('\n')).join('\n\n');
 
+// How each game was made, in the words the Games page shows.
+const made = pages.flatMap(p => p.games ?? []).map(g => `${g.title} runs on ${g.stack.join(', ')}. ${g.technical}`).join(' ');
+
 // The pages under Work in the menu, from scripts/more-work.mjs. The chat has no links to them, so it names them.
 const more = `More of Daniel’s work, on pages under Work in the site’s menu. No link goes to these, so name the page instead:
-Games: Bunker Busters, a game he is still building, playable now in a computer’s browser. Survival and AI Skirmish are open. Multiplayer, Story and Simulator are coming soon.
+Games: two games he is still building, both playable now in a computer’s browser. In Bunker Busters, Survival and AI Skirmish are open. Multiplayer, Story and Simulator are coming soon. In Dead Tread you drive a tank against zombies and raiders. Missions, Sandbox, Co-op and Versus are open, and a friend joins Co-op by a link. In what follows, “I” and “my” are Daniel’s: ${made}
 Agents: you, and the agents he runs in Forge (operations manager, campaigns, socials, client projects, personal assistant and web worker). He approves their work.
 Workflow Automations: four he built and uses. A client call becomes to-dos, builds and a report he sends. A cleaning company’s reply gets a demo of PolishPoint in its own brand. Deals with a next step due get follow-up emails drafted each weekday morning for him to send. One morning digest covers every client project.`;
 

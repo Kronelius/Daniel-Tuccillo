@@ -15,7 +15,7 @@ index.html              Phone splash, desktop portfolio, shared header, contact 
 work.html               Project galleries, process and services
 about.html              Introduction, background and current projects
 contact.html            Booking a call, email and profile links
-games.html              Bunker Busters, with a link to play it
+games.html              Bunker Busters and Dead Tread, each with a link to play it
 agents.html             Pan Pal with Start a chat, and the team of agents in Forge
 automations.html        Four workflows, each as four steps with its screens
 assets/css/styles.css   Design tokens in :root at the top
@@ -73,6 +73,9 @@ from the touch icon because iOS rounds the corners itself.
 [Games](games.html), [Agents](agents.html) and [Workflow Automations](automations.html) are pages of their own
 (December 27, 2026). Three places lead to them: the arrow beside Work in the
 desktop header, the phone menu, and the picture cards after the apps on the homepage and My work.
+
+On Games, each game ends with the same Behind block as a project page: its `stack` and `technical` in
+[scripts/more-work.mjs](scripts/more-work.mjs). Pan Pal reads them from there too.
 
 Each Explore link leads to a separate project page. Screenshots alternate sides on desktop.
 At 760 CSS pixels and below each image sits above its description. Reduced motion shows the
@@ -183,8 +186,8 @@ After pushing to `main`, check the GitHub Pages build and deploy the same commit
 the existing `workwithdanielt` project on Kronelius's Vercel account. Use a fresh export
 directory linked to that project. Put the tracked `index.html`, `work.html`, `about.html`,
 `contact.html`, `games.html`, `agents.html`, `automations.html`, `assets/` and `projects/`
-under `public/`. Include `api/chat.mjs`, `scripts/pan-pal.mjs`, `scripts/forge-bridge.mjs` and `assets/js/projects.js`
-at their original paths outside `public/` for the function. Keep drafts, credentials
+under `public/`. Include `api/chat.mjs`, `scripts/pan-pal.mjs`, `scripts/more-work.mjs`, `scripts/forge-bridge.mjs` and
+`assets/js/projects.js` at their original paths outside `public/` for the function. Keep drafts, credentials
 and local preview scripts out of the export. Run `cx kronelius vercel deploy --prod`
 from the export and verify the homepage, splash destinations, Games, Agents, Workflow Automations, project pages and chat on both hosts.
 

@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Games · Daniel Tuccillo</title>
-  <meta name="description" content="I build games too. This one’s still growing, and you can play it now." />
+  <meta name="description" content="I build games too. They’re both still growing, and you can play them now." />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Games · Daniel Tuccillo" />
-  <meta property="og:description" content="I build games too. This one’s still growing, and you can play it now." />
+  <meta property="og:description" content="I build games too. They’re both still growing, and you can play them now." />
   <meta property="og:image" content="assets/img/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#060815" />
@@ -95,7 +95,7 @@
     <div class="wrap">
       <div class="page-head">
         <h1>Games</h1>
-        <p>I build games too. This one’s still growing, and you can play it now.</p>
+        <p>I build games too. They’re both still growing, and you can play them now.</p>
       </div>
       <div class="game-head">
         <img class="mark" src="assets/img/bunker-busters/icon.svg" width="58" height="58" alt="">
@@ -133,6 +133,57 @@
             <img class="tour-img" src="assets/img/bunker-busters/maps.webp" width="2100" height="1182" alt="The AI Skirmish map picker, with High ground, Snowfield, Build Mode and Undercroft." loading="lazy" decoding="async">
           </figure>
         </section>
+      </div>
+      <div class="technical">
+        <div>
+          <h2>Behind Bunker Busters</h2>
+          <span>TypeScript</span><span>Three.js</span><span>Blender</span><span>Vite</span><span>Vercel</span>
+        </div>
+        <p>My brother Aaron (Stormbringer512) modeled many of the units, rooms and scenery in Blender, and made most of the sounds and the menu music. The other models are made with Blender scripts or drawn in code, and the other sounds come from Stable Audio 3. The rules run apart from the drawing, so tests can play a match without a screen.</p>
+      </div>
+      <div class="game-head">
+        <img class="mark" src="assets/img/dead-tread/icon.png" width="58" height="58" alt="">
+        <h2>Dead Tread</h2>
+        <a class="btn" href="https://dead-tread.vercel.app" target="_blank" rel="noopener">Play it in your browser</a>
+      </div>
+      <div class="feature-feed">
+        <section class="feature-layout" aria-labelledby="heading-4">
+          <div class="feature-copy">
+            <div class="feature-kind kicker">01 · Main menu</div>
+            <h2 id="heading-4">Pick a way to play</h2>
+            <p>Missions, Sandbox, Co-op and Versus are all open. For Co-op, send a friend a link and play together. It’s made for a computer for now.</p>
+          </div>
+          <figure class="stage">
+            <img class="tour-img" src="assets/img/dead-tread/title.webp" width="2100" height="1182" alt="The Dead Tread menu, a painted field map with Missions, Sandbox, Co-op and Versus to press." loading="lazy" decoding="async">
+          </figure>
+        </section>
+        <section class="feature-layout" aria-labelledby="heading-5">
+          <div class="feature-copy">
+            <div class="feature-kind kicker">02 · Canyon</div>
+            <h2 id="heading-5">Clear the outpost</h2>
+            <p>Drive the tank and aim the cannon. The armor wears off first, then a hit can knock out the cannon or either track.</p>
+          </div>
+          <figure class="stage">
+            <img class="tour-img" src="assets/img/dead-tread/canyon.webp" width="2100" height="1182" alt="A small green tank firing at a raider outpost in a canyon, with a soldier in blue behind it." loading="lazy" decoding="async">
+          </figure>
+        </section>
+        <section class="feature-layout" aria-labelledby="heading-6">
+          <div class="feature-copy">
+            <div class="feature-kind kicker">03 · Night drive</div>
+            <h2 id="heading-6">Drive in after dark</h2>
+            <p>T works the headlights. F switches between top down and first person.</p>
+          </div>
+          <figure class="stage">
+            <img class="tour-img" src="assets/img/dead-tread/night.webp" width="2100" height="1182" alt="The tank on a dark road through a field, its headlights lit, with a soldier in blue beside it." loading="lazy" decoding="async">
+          </figure>
+        </section>
+      </div>
+      <div class="technical">
+        <div>
+          <h2>Behind Dead Tread</h2>
+          <span>JavaScript</span><span>Three.js</span><span>Rapier</span><span>PeerJS</span><span>Vite</span><span>Vercel</span>
+        </div>
+        <p>GPT Image 2 painted the menus, the tank and some of the characters, and TRELLIS.2 turned the tank and those characters into 3D models. The soldiers and their guns are built in code. Characters made from paintings move with Quaternius’s free animation library. Most of the sounds are Stable Audio 3 takes I picked by ear. In Co-op, the two browsers talk straight to each other.</p>
       </div>
     </div>
   </main>

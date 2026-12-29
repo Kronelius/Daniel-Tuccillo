@@ -91,6 +91,10 @@ window at 1.5 times (2100 × 1182), on December 27, 2026: the title screen, a Hi
 and the AI Skirmish map picker with no map pointed at. Wait for the counter in the corner to reach 60 fps.
 [icon.svg](bunker-busters/icon.svg) is the game's own favicon.
 
+The [Dead Tread screens](dead-tread/) come from the live game at dead-tread.vercel.app, in the same window at the same
+size, on December 29, 2026: the menu, `#canyon` while driving at the outpost and firing, and `#base` once its opening
+scene ends, with the headlights on. [icon.png](dead-tread/icon.png) is the game's own icon.
+
 The [workflow screens](workflows/) are Forge's built screens with made-up clients, the clock at December 17, 2026 and
 double resolution. The two call screens are cropped to the board (1392 × 1312). Keep the report's questions panel out
 of the picture, and any real client's name out of every one. [demo.webp](workflows/demo.webp) is the PolishPoint demo in

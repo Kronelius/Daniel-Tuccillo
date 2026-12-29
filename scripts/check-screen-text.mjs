@@ -65,7 +65,7 @@ function sitePairs () {
   }
   // Games, Agents and Workflow Automations: each feature and each caption.
   for (const page of morePages) {
-    const shots = [...page.features ?? [], page.team?.shot, ...(page.flows ?? []).flatMap(f => f.shots)].filter(Boolean)
+    const shots = [...(page.games ?? []).flatMap(g => g.features), page.team?.shot, ...(page.flows ?? []).flatMap(f => f.shots)].filter(Boolean)
     for (const shot of shots) {
       pairs.push({
         where: `${page.title} · ${shot.tag ?? shot.caption} (scripts/more-work.mjs)`,
@@ -259,8 +259,9 @@ function checkLayout () {
       problems.push(`${file}: ${issue}. Each feature is its own section with its screenshot, one after another down the page (Daniel's pick, December 18, 2026).`)
     }
   }
-  for (const { file, features } of morePages) {
-    if (!features) continue
+  for (const { file, games } of morePages) {
+    if (!games) continue
+    const features = games.flatMap(g => g.features)
     for (const issue of layoutProblems(html(file), features.length)) problems.push(`${file}: ${issue}. Each feature is its own section with its screenshot.`)
   }
 }

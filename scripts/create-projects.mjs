@@ -61,6 +61,15 @@ ${notes.map(([name, detail]) => `                <div>
           </section>`;
 }
 
+// What it runs on and how it was made: under each project page’s screens, and under each game’s.
+const behind = ({ title, stack, technical }) => `      <div class="technical">
+        <div>
+          <h2>Behind ${text(title)}</h2>
+          ${stack.map(tool => '<span>' + text(tool) + '</span>').join('')}
+        </div>
+        <p>${text(technical)}</p>
+      </div>`;
+
 function render(project, next) {
   const title = text(project.title);
   const intro = text(project.intro);
@@ -80,13 +89,7 @@ function render(project, next) {
       <div class="feature-feed">
 ${project.features.map(feature).join('\n')}
       </div>
-      <div class="technical">
-        <div>
-          <h2>Behind ${title}</h2>
-          ${project.stack.map(tool => '<span>' + text(tool) + '</span>').join('')}
-        </div>
-        <p>${text(project.technical)}</p>
-      </div>
+${behind(project)}
       <div class="end-link">
         ${back}
         <a class="case-next" href="../${next.slug}/index.html">Next · ${text(next.title)}</a>
@@ -168,24 +171,27 @@ const figure = shot => `          <figure class="shot">
             <figcaption>${text(shot.caption)}</figcaption>
           </figure>`;
 
-function gameParts({ game, features }) {
-  return `      <div class="game-head">
+// Each game: its name and link, then its screens numbered from 1. Heading ids count on through the page.
+function gameParts({ games }) {
+  let id = 0;
+  return games.map(game => `      <div class="game-head">
         <img class="mark" src="assets/img/${game.icon}" width="58" height="58" alt="">
         <h2>${text(game.title)}</h2>
         <a class="btn" href="${game.link}" target="_blank" rel="noopener">Play it in your browser</a>
       </div>
       <div class="feature-feed">
-${features.map((f, i) => `        <section class="feature-layout" aria-labelledby="heading-${i + 1}">
+${game.features.map((f, i) => `        <section class="feature-layout" aria-labelledby="heading-${++id}">
           <div class="feature-copy">
             <div class="feature-kind kicker">${String(i + 1).padStart(2, '0')} · ${text(f.tag)}</div>
-            <h2 id="heading-${i + 1}">${text(f.heading)}</h2>
+            <h2 id="heading-${id}">${text(f.heading)}</h2>
             <p>${text(f.text)}</p>
           </div>
           <figure class="stage">
             ${picture(f, 'class="tour-img" ')}
           </figure>
         </section>`).join('\n')}
-      </div>`;
+      </div>
+${behind(game)}`).join('\n');
 }
 
 function agentParts({ chat, team }) {
@@ -235,7 +241,7 @@ for (const page of morePages) {
         <h1>${text(page.title)}</h1>
         <p>${text(page.intro)}</p>
       </div>
-${page.game ? gameParts(page) : page.team ? agentParts(page) : flowParts(page)}
+${page.games ? gameParts(page) : page.team ? agentParts(page) : flowParts(page)}
     </div>
   </main>
 

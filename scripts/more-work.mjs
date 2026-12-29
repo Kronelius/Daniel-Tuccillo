@@ -4,29 +4,63 @@ export const pages = [
   {
     file: 'games.html',
     title: 'Games',
-    intro: 'I build games too. This one’s still growing, and you can play it now.',
-    game: { title: 'Bunker Busters', icon: 'bunker-busters/icon.svg', link: 'https://bunker-busters.vercel.app' },
-    features: [
+    intro: 'I build games too. They’re both still growing, and you can play them now.',
+    games: [
       {
-        tag: 'Title screen',
-        heading: 'Pick a fight',
-        text: 'Survival and AI Skirmish are open now. Multiplayer, Story and Simulator are coming soon. It’s made for a computer for now.',
-        image: 'bunker-busters/title.webp', width: 2100, height: 1182,
-        alt: 'The Bunker Busters title screen on a blue steel door, with Survival and AI Skirmish to press.'
+        title: 'Bunker Busters', icon: 'bunker-busters/icon.svg', link: 'https://bunker-busters.vercel.app',
+        stack: ['TypeScript', 'Three.js', 'Blender', 'Vite', 'Vercel'],
+        technical: 'My brother Aaron (Stormbringer512) modeled many of the units, rooms and scenery in Blender, and made most of the sounds and the menu music. The other models are made with Blender scripts or drawn in code, and the other sounds come from Stable Audio 3. The rules run apart from the drawing, so tests can play a match without a screen.',
+        features: [
+          {
+            tag: 'Title screen',
+            heading: 'Pick a fight',
+            text: 'Survival and AI Skirmish are open now. Multiplayer, Story and Simulator are coming soon. It’s made for a computer for now.',
+            image: 'bunker-busters/title.webp', width: 2100, height: 1182,
+            alt: 'The Bunker Busters title screen on a blue steel door, with Survival and AI Skirmish to press.'
+          },
+          {
+            tag: 'High ground',
+            heading: 'Run the base, send the army',
+            text: 'Attack, Hold or Defend moves the whole army at once. My main is top left on the map, and their main is across the snow.',
+            image: 'bunker-busters/base.webp', width: 2100, height: 1182,
+            alt: 'A blue base in the snow with its army inside the walls, and a map of all five bases.'
+          },
+          {
+            tag: 'Maps',
+            heading: 'Four maps, each its own fight',
+            text: 'High ground has five bases and three outposts to take. In Snowfield: Build Mode, you build your bunker with up to 7 rooms.',
+            image: 'bunker-busters/maps.webp', width: 2100, height: 1182,
+            alt: 'The AI Skirmish map picker, with High ground, Snowfield, Build Mode and Undercroft.'
+          }
+        ]
       },
       {
-        tag: 'High ground',
-        heading: 'Run the base, send the army',
-        text: 'Attack, Hold or Defend moves the whole army at once. My main is top left on the map, and their main is across the snow.',
-        image: 'bunker-busters/base.webp', width: 2100, height: 1182,
-        alt: 'A blue base in the snow with its army inside the walls, and a map of all five bases.'
-      },
-      {
-        tag: 'Maps',
-        heading: 'Four maps, each its own fight',
-        text: 'High ground has five bases and three outposts to take. In Snowfield: Build Mode, you build your bunker with up to 7 rooms.',
-        image: 'bunker-busters/maps.webp', width: 2100, height: 1182,
-        alt: 'The AI Skirmish map picker, with High ground, Snowfield, Build Mode and Undercroft.'
+        title: 'Dead Tread', icon: 'dead-tread/icon.png', link: 'https://dead-tread.vercel.app',
+        stack: ['JavaScript', 'Three.js', 'Rapier', 'PeerJS', 'Vite', 'Vercel'],
+        technical: 'GPT Image 2 painted the menus, the tank and some of the characters, and TRELLIS.2 turned the tank and those characters into 3D models. The soldiers and their guns are built in code. Characters made from paintings move with Quaternius’s free animation library. Most of the sounds are Stable Audio 3 takes I picked by ear. In Co-op, the two browsers talk straight to each other.',
+        features: [
+          {
+            tag: 'Main menu',
+            heading: 'Pick a way to play',
+            text: 'Missions, Sandbox, Co-op and Versus are all open. For Co-op, send a friend a link and play together. It’s made for a computer for now.',
+            image: 'dead-tread/title.webp', width: 2100, height: 1182,
+            alt: 'The Dead Tread menu, a painted field map with Missions, Sandbox, Co-op and Versus to press.'
+          },
+          {
+            tag: 'Canyon',
+            heading: 'Clear the outpost',
+            text: 'Drive the tank and aim the cannon. The armor wears off first, then a hit can knock out the cannon or either track.',
+            image: 'dead-tread/canyon.webp', width: 2100, height: 1182,
+            alt: 'A small green tank firing at a raider outpost in a canyon, with a soldier in blue behind it.'
+          },
+          {
+            tag: 'Night drive',
+            heading: 'Drive in after dark',
+            text: 'T works the headlights. F switches between top down and first person.',
+            image: 'dead-tread/night.webp', width: 2100, height: 1182,
+            alt: 'The tank on a dark road through a field, its headlights lit, with a soldier in blue beside it.'
+          }
+        ]
       }
     ]
   },
